@@ -74,6 +74,19 @@ for fn in fns_<num>:
   brute force, cap n around 1000 and place the answer at the worst-case spot.
 - `%timeit` is a Jupyter line magic — these cells only run inside the notebook.
 
+## PROGRESS.md row
+
+After adding Tests/Timeit for a new problem, append a row to `PROGRESS.md`:
+
+```markdown
+| <LC#> | <Title> | <Topic> | <Pattern> | <Diff> | ⬜ | | |
+```
+
+- **Pattern**: the algorithmic pattern (hashmap, two-pointer, sliding window, etc.)
+- **Diff**: Easy / Medium / Hard
+- **Solo?**: leave as ⬜ — the user fills this in
+- **Note**: link to `notes/` write-up if one was created
+
 ## Notes
 - Run order matters: solution cells must execute before Tests/Timeit cells.
 - If results are interesting (theory vs reality), write a note in `notes/` and

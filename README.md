@@ -4,11 +4,17 @@ Worked solutions to the [NeetCode 150](https://neetcode.io/practice) problems,
 organized as Jupyter notebooks grouped by topic. Each problem documents multiple
 approaches with complexity analysis, correctness tests, and runtime benchmarks.
 
+## Progress
+
+See [PROGRESS.md](PROGRESS.md) for the per-problem tracking sheet and
+weak-pattern index.
+
 ## Layout
 
 ```
 .
 ├── Arrays and Hashing.ipynb   # one notebook per NeetCode topic
+├── PROGRESS.md                # per-problem tracking & weak-pattern index
 ├── notes/                     # deep-dive write-ups, linked from the notebooks
 │   └── lc-242-big-o-vs-reality.md
 ├── .claude/skills/            # repo-specific Claude Code skills
