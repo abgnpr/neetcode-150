@@ -10,6 +10,7 @@ how you find the patterns you keep missing.
 | 242 | Valid Anagram | Arrays & Hashing | Hashmap / counting | Easy | ⬜ | | [big-O vs reality](notes/lc-242-big-o-vs-reality.md) |
 | 1 | Two Sum | Arrays & Hashing | Hashmap complement | Easy | ⬜ | | |
 | 49 | Group Anagrams | Arrays & Hashing | Hashmap by signature | Medium | ⬜ | | |
+| 347 | Top K Frequent Elements | Arrays & Hashing | Heap / Bucket Sort | Medium | ⬜ | | |
 
 ## Weak patterns to drill
 
