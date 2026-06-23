@@ -16,6 +16,14 @@ Timeit cells. Front half of the per-problem workflow; that skill is the back hal
 - **Approaches** — at least one. Each needs a name + time/space complexity. If the
   user only gives one, scaffold that; leave room to add `b`, `c` later.
 
+First check the problem isn't already scaffolded: grep `PROGRESS.md` and the
+topic notebook for the LC number. If a row/cell already exists, stop and tell the
+user rather than appending a duplicate.
+
+If the user asks for "just headings and solution cells" (or otherwise skips
+approach details), use **skeleton mode** — see below. Don't press for names or
+complexities they didn't give.
+
 ## Topic → notebook file
 
 One notebook per topic, at the repo root. Filename = topic in Title Case with
@@ -70,6 +78,21 @@ inserting after the current last cell — never hand-edit the JSON):
    - Variants of one approach: separate code cells named `lc_<num><letter>_i`,
      `lc_<num><letter>_ii`, each under its own complexity sub-heading.
 3. **Tests** and **Timeit** — do not write by hand. Invoke **`lc-tests-timeits`**.
+
+### Skeleton mode
+
+When the user wants only headings + empty solution cells (no approach names or
+complexities yet):
+
+- Heading cell as above (divider + `## LC <num>` + title).
+- One bare approach markdown per approach: `### a.` (no name, no complexity).
+- One stub code cell each: `def lc_<num>a_<slug>(...): pass`. Pick a short slug
+  from the title; leave the signature minimal.
+- **Skip Tests/Timeit** — there's nothing to test yet. Don't chain
+  `lc-tests-timeits`. Offer it for when the solutions are filled in.
+
+The user fills in names, complexities, and bodies later; complexity headings get
+upgraded from `### a.` to `### a. <Approach>: time $O(...)$; space $O(...)$` then.
 
 Rules (from AGENTS.md):
 - Approach headings, `### Tests`, `### Timeit` are always `###`.
