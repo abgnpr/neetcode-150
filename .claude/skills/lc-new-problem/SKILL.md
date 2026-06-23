@@ -32,7 +32,7 @@ One notebook per topic, at the repo root. Filename = topic in Title Case with
 
 ## Creating a new topic notebook
 
-Two cells first:
+Three cells first:
 
 1. markdown title: `# <Topic>`
 2. code imports:
@@ -42,6 +42,13 @@ Two cells first:
    import heapq
    ```
    Trim/extend imports to what the topic needs.
+3. code run-config (the toggles every Tests/Timeit cell checks):
+   ```python
+   # Run config — every Tests / Timeit cell below checks these toggles.
+   # Flip to False to skip that category when you re-run the notebook.
+   RUN_TESTS = True
+   RUN_TIMEITS = True
+   ```
 
 ## Per-problem block (append at end of notebook)
 

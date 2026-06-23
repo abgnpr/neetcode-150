@@ -27,6 +27,11 @@ pick a problem ─► scaffold ─► solve ─► tests + timeits ─► sync t
 Re-run the notebook top-to-bottom afterward to repopulate outputs — `%timeit` is a
 Jupyter magic and only runs inside the notebook.
 
+A run-config cell near the top defines `RUN_TESTS` and `RUN_TIMEITS` (both `True`).
+Every Tests cell obeys `RUN_TESTS`, every Timeit cell obeys `RUN_TIMEITS` — flip a
+toggle and re-run to skip that whole category (e.g. re-run solutions without
+sitting through the benchmarks).
+
 ## Skills
 
 | Skill | Does | Invoke when |

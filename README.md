@@ -35,6 +35,11 @@ Inside a notebook each problem follows a fixed layout:
 - `### Timeit` — `%timeit` benchmarks over a short and a large input for every
   approach.
 
+A run-config cell near the top of each notebook defines `RUN_TESTS` and
+`RUN_TIMEITS` (both `True` by default). Every Tests cell obeys `RUN_TESTS` and
+every Timeit cell obeys `RUN_TIMEITS` — flip a toggle and re-run to skip that
+category notebook-wide (handy to re-run solutions without waiting on benchmarks).
+
 The benchmarks exist to show where textbook big-O and real CPython runtime
 diverge — see [notes/lc-242-big-o-vs-reality.md](notes/lc-242-big-o-vs-reality.md)
 for a worked example.

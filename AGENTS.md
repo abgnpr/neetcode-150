@@ -32,6 +32,12 @@ of the per-question layout matter more than cleverness.
 
 ## Tests and Timeit
 
+Each notebook has a run-config cell after the imports defining `RUN_TESTS` and
+`RUN_TIMEITS` (both default `True`). Every Tests cell is gated on `RUN_TESTS` and
+every Timeit cell on `RUN_TIMEITS`, so the two categories can be skipped
+notebook-wide by flipping a toggle and re-running. `fns_<num>`/`tests_<num>` and
+the input vars stay outside the guard (the Timeit cell reuses `fns_<num>`).
+
 These two cells are standardized and automated by the **`lc-tests-timeits`**
 skill in `.claude/skills/`. Invoke it when adding a new solution or when asked
 for tests/benchmarks. In short:
