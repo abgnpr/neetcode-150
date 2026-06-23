@@ -1,0 +1,60 @@
+# Study Workflow
+
+How a problem moves from "not started" to a finished, benchmarked entry, and the
+Claude Code skills that automate each step. For the repo's hard rules (cell
+layout, naming, tooling) see [AGENTS.md](../AGENTS.md); this is the process around
+them.
+
+## The per-problem loop
+
+```
+pick a problem ─► scaffold ─► solve ─► tests + timeits ─► sync tracker ─► (note)
+                lc-new-problem        lc-tests-timeits   lc-progress-sync
+```
+
+1. **Pick** the next `⬜` problem from [PROGRESS.md](../PROGRESS.md), or re-drill a
+   row under **Weak patterns**.
+2. **Scaffold** — `lc-new-problem`: inserts the `## LC <num>` heading and approach
+   cells into the right topic notebook (creating the notebook if the topic is new).
+3. **Solve** — write each approach as `lc_<num><letter>` with a time/space heading.
+4. **Tests + Timeit** — `lc-tests-timeits`: standard `fns_<num>`/`tests_<num>`
+   block and a short-vs-stress `%timeit` block.
+5. **Sync** — `lc-progress-sync`: ticks the pass column, flags `todo` stubs,
+   recomputes Summary counts from the notebooks.
+6. **Note** (optional) — if something is surprising (e.g. big-O vs real runtime),
+   write `notes/lc-<num>-*.md` and link it from the heading.
+
+Re-run the notebook top-to-bottom afterward to repopulate outputs — `%timeit` is a
+Jupyter magic and only runs inside the notebook.
+
+## Skills
+
+| Skill | Does | Invoke when |
+|-------|------|-------------|
+| [`lc-new-problem`](../.claude/skills/lc-new-problem/SKILL.md) | Scaffolds heading + approach cells; creates the topic notebook if needed; hands off to tests/timeits | starting a new LC question or a new topic |
+| [`lc-tests-timeits`](../.claude/skills/lc-tests-timeits/SKILL.md) | Adds the standardized Tests and Timeit cells | a solution is added, or tests/benchmarks are asked for |
+| [`lc-progress-sync`](../.claude/skills/lc-progress-sync/SKILL.md) | Reconciles PROGRESS.md against the notebooks | after adding problems, or to check the tracker hasn't drifted |
+
+## The tracker
+
+[PROGRESS.md](../PROGRESS.md) lists all 146 problems (echobash printable list),
+grouped by topic, with columns:
+
+`LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note`
+
+- **P1 / P2 / P3** — three passes over the whole set; `✅` when a worked solution
+  exists for that pass, else `⬜`. Set objectively (by `lc-progress-sync`).
+- **Solo?** — the user's honest signal for the latest attempt: `✅` unaided,
+  `⚠️` needed a hint, `❌` looked up. Never auto-filled.
+- **Pattern** — filled on solve, so repeated patterns become visible. When a
+  pattern collects `⚠️`/`❌` rows, move it to **Weak patterns** and re-drill.
+
+The list is 146, not 150: the source PDF trims four 2-D DP problems (Distinct
+Subsequences 115, Edit Distance 72, Burst Balloons 312, Regular Expression
+Matching 10). Add them if you want the full set.
+
+## Topic → notebook naming
+
+One notebook per topic at the repo root. Filename is the topic in Title Case with
+`&` and `/` replaced by `and`, e.g. `Arrays & Hashing` → `Arrays and Hashing.ipynb`,
+`Heap / Priority Queue` → `Heap and Priority Queue.ipynb`.

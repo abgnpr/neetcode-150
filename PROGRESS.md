@@ -1,16 +1,256 @@
 # Progress & Weak-Pattern Index
 
-Tracking sheet for the NeetCode 150. Patterns transfer between problems; this is
-how you find the patterns you keep missing.
+Tracking sheet for the [NeetCode 150 (echobash printable list)](https://github.com/echobash/neetcode-150-with-leetcode-question-numbers/blob/main/Neetcode_150_printable.pdf).
+Patterns transfer between problems; this is how you find the patterns you keep missing.
 
-**Solo?** legend: ✅ solved unaided · ⚠️ needed a hint · ❌ looked up the approach · ⬜ not attempted
+**P1 / P2 / P3** — three passes over the set: ✅ done this pass · ⬜ not yet
+**Solo?** how the latest attempt went — ✅ unaided · ⚠️ needed a hint · ❌ looked up the approach · _(blank = not logged)_
 
-| LC# | Title | Topic | Pattern | Diff | Solo? | Time | Note |
-|-----|-------|-------|---------|------|-------|------|------|
-| 242 | Valid Anagram | Arrays & Hashing | Hashmap / counting | Easy | ⬜ | | [big-O vs reality](notes/lc-242-big-o-vs-reality.md) |
-| 1 | Two Sum | Arrays & Hashing | Hashmap complement | Easy | ⬜ | | |
-| 49 | Group Anagrams | Arrays & Hashing | Hashmap by signature | Medium | ⬜ | | |
-| 347 | Top K Frequent Elements | Arrays & Hashing | Heap / Bucket Sort | Medium | ⬜ | | |
+## Summary
+
+| Pass | Done |
+|------|------|
+| P1 | 4 / 146 |
+| P2 | 0 / 146 |
+| P3 | 0 / 146 |
+
+Topics live one-notebook-per-topic. Started: **Arrays & Hashing**.
+
+## Arrays & Hashing
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 217 | Contains Duplicate | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 242 | Valid Anagram | ✅ | ⬜ | ⬜ | Hashmap / counting | Easy | | | [big-O vs reality](notes/lc-242-big-o-vs-reality.md) |
+| 1 | Two Sum | ✅ | ⬜ | ⬜ | Hashmap complement | Easy | | | |
+| 49 | Group Anagrams | ✅ | ⬜ | ⬜ | Hashmap by signature | Medium | | | |
+| 347 | Top K Frequent Elements | ✅ | ⬜ | ⬜ | Heap / Bucket Sort | Medium | | | heap variant (b) still todo |
+| 659 | Encode and Decode Strings | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 238 | Product of Array Except Self | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 36 | Valid Sudoku | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 128 | Longest Consecutive Sequence | ⬜ | ⬜ | ⬜ | | Medium | | | |
+
+## Two Pointers
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 125 | Valid Palindrome | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 167 | Two Sum II Input Array Is Sorted | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 15 | 3Sum | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 11 | Container With Most Water | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 42 | Trapping Rain Water | ⬜ | ⬜ | ⬜ | | Hard | | | |
+
+## Sliding Window
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 121 | Best Time to Buy And Sell Stock | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 3 | Longest Substring Without Repeating Characters | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 424 | Longest Repeating Character Replacement | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 567 | Permutation In String | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 76 | Minimum Window Substring | ⬜ | ⬜ | ⬜ | | Hard | | | |
+| 239 | Sliding Window Maximum | ⬜ | ⬜ | ⬜ | | Hard | | | |
+
+## Stack
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 20 | Valid Parentheses | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 155 | Min Stack | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 150 | Evaluate Reverse Polish Notation | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 22 | Generate Parentheses | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 739 | Daily Temperatures | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 853 | Car Fleet | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 84 | Largest Rectangle In Histogram | ⬜ | ⬜ | ⬜ | | Hard | | | |
+
+## Binary Search
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 704 | Binary Search | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 74 | Search a 2D Matrix | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 875 | Koko Eating Bananas | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 153 | Find Minimum In Rotated Sorted Array | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 33 | Search In Rotated Sorted Array | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 981 | Time Based Key Value Store | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 4 | Median of Two Sorted Arrays | ⬜ | ⬜ | ⬜ | | Hard | | | |
+
+## Linked List
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 206 | Reverse Linked List | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 21 | Merge Two Sorted Lists | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 141 | Linked List Cycle | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 143 | Reorder List | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 19 | Remove Nth Node From End of List | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 138 | Copy List With Random Pointer | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 2 | Add Two Numbers | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 287 | Find The Duplicate Number | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 146 | LRU Cache | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 23 | Merge K Sorted Lists | ⬜ | ⬜ | ⬜ | | Hard | | | |
+| 25 | Reverse Nodes In K Group | ⬜ | ⬜ | ⬜ | | Hard | | | |
+
+## Trees
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 226 | Invert Binary Tree | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 104 | Maximum Depth of Binary Tree | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 543 | Diameter of Binary Tree | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 110 | Balanced Binary Tree | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 100 | Same Tree | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 572 | Subtree of Another Tree | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 235 | Lowest Common Ancestor of a Binary Search Tree | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 102 | Binary Tree Level Order Traversal | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 199 | Binary Tree Right Side View | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 1448 | Count Good Nodes In Binary Tree | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 98 | Validate Binary Search Tree | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 230 | Kth Smallest Element In a Bst | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 105 | Construct Binary Tree From Preorder And Inorder Traversal | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 124 | Binary Tree Maximum Path Sum | ⬜ | ⬜ | ⬜ | | Hard | | | |
+| 297 | Serialize And Deserialize Binary Tree | ⬜ | ⬜ | ⬜ | | Hard | | | |
+
+## Heap / Priority Queue
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 703 | Kth Largest Element In a Stream | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 1046 | Last Stone Weight | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 973 | K Closest Points to Origin | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 215 | Kth Largest Element In An Array | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 621 | Task Scheduler | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 355 | Design Twitter | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 295 | Find Median From Data Stream | ⬜ | ⬜ | ⬜ | | Hard | | | |
+
+## Backtracking
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 78 | Subsets | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 39 | Combination Sum | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 40 | Combination Sum II | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 46 | Permutations | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 90 | Subsets II | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 79 | Word Search | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 131 | Palindrome Partitioning | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 17 | Letter Combinations of a Phone Number | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 51 | N Queens | ⬜ | ⬜ | ⬜ | | Hard | | | |
+
+## Tries
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 208 | Implement Trie Prefix Tree | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 211 | Design Add And Search Words Data Structure | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 212 | Word Search II | ⬜ | ⬜ | ⬜ | | Hard | | | |
+
+## Graphs
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 200 | Number of Islands | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 133 | Clone Graph | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 695 | Max Area of Island | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 417 | Pacific Atlantic Water Flow | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 130 | Surrounded Regions | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 994 | Rotting Oranges | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 286 | Walls And Gates | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 207 | Course Schedule | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 210 | Course Schedule II | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 684 | Redundant Connection | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 323 | Number of Connected Components In An Undirected Graph | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 261 | Graph Valid Tree | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 127 | Word Ladder | ⬜ | ⬜ | ⬜ | | Hard | | | |
+
+## Advanced Graphs
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 743 | Network Delay Time | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 332 | Reconstruct Itinerary | ⬜ | ⬜ | ⬜ | | Hard | | | |
+| 1584 | Min Cost to Connect All Points | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 778 | Swim In Rising Water | ⬜ | ⬜ | ⬜ | | Hard | | | |
+| 269 | Alien Dictionary | ⬜ | ⬜ | ⬜ | | Hard | | | |
+| 787 | Cheapest Flights Within K Stops | ⬜ | ⬜ | ⬜ | | Medium | | | |
+
+## 1-D DP
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 70 | Climbing Stairs | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 746 | Min Cost Climbing Stairs | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 198 | House Robber | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 213 | House Robber II | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 5 | Longest Palindromic Substring | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 647 | Palindromic Substrings | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 91 | Decode Ways | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 322 | Coin Change | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 152 | Maximum Product Subarray | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 139 | Word Break | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 300 | Longest Increasing Subsequence | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 416 | Partition Equal Subset Sum | ⬜ | ⬜ | ⬜ | | Medium | | | |
+
+## 2-D DP
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 62 | Unique Paths | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 1143 | Longest Common Subsequence | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 309 | Best Time to Buy And Sell Stock With Cooldown | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 518 | Coin Change II | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 494 | Target Sum | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 97 | Interleaving String | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 329 | Longest Increasing Path In a Matrix | ⬜ | ⬜ | ⬜ | | Hard | | | |
+
+## Greedy
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 53 | Maximum Subarray | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 55 | Jump Game | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 45 | Jump Game II | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 134 | Gas Station | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 846 | Hand of Straights | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 1899 | Merge Triplets to Form Target Triplet | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 763 | Partition Labels | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 678 | Valid Parenthesis String | ⬜ | ⬜ | ⬜ | | Medium | | | |
+
+## Intervals
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 57 | Insert Interval | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 56 | Merge Intervals | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 435 | Non Overlapping Intervals | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 252 | Meeting Rooms | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 253 | Meeting Rooms II | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 1851 | Minimum Interval to Include Each Query | ⬜ | ⬜ | ⬜ | | Hard | | | |
+
+## Math & Geometry
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 48 | Rotate Image | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 54 | Spiral Matrix | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 73 | Set Matrix Zeroes | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 202 | Happy Number | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 66 | Plus One | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 50 | Pow(x, n) | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 43 | Multiply Strings | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 2013 | Detect Squares | ⬜ | ⬜ | ⬜ | | Medium | | | |
+
+## Bit Manipulation
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 136 | Single Number | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 191 | Number of 1 Bits | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 338 | Counting Bits | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 190 | Reverse Bits | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 268 | Missing Number | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 371 | Sum of Two Integers | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 7 | Reverse Integer | ⬜ | ⬜ | ⬜ | | Medium | | | |
 
 ## Weak patterns to drill
 
@@ -20,8 +260,17 @@ Update after each session. Move a pattern here the moment a problem needs ⚠️
 
 ## How to use
 
-- One row per problem, in the order you attempt them.
-- Set **Solo?** honestly on first attempt — that's the signal, not the final state.
+- **P1 / P2 / P3** are your three passes: tick ✅ in the active pass when a worked
+  solution lives in a topic notebook.
+- **Solo?** is your honest signal for the latest attempt — leave blank until
+  you've actually attempted it.
+- Fill **Pattern** when you solve it, so repeats become visible.
 - When a pattern collects ⚠️/❌ rows, add it to **Weak patterns** and re-drill a
   fresh problem of that pattern before moving on.
 - Link the `notes/` write-up whenever a problem teaches something non-obvious.
+- Bump the per-pass **Summary** counts as you go.
+
+> Source: echobash NeetCode 150 printable PDF (146 rows). Its 2-D DP section is
+> trimmed — the four standard NeetCode extras not listed here are Distinct
+> Subsequences (115), Edit Distance (72), Burst Balloons (312), and Regular
+> Expression Matching (10). Add them if you want the full 150.

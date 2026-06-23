@@ -76,16 +76,22 @@ for fn in fns_<num>:
 
 ## PROGRESS.md row
 
-After adding Tests/Timeit for a new problem, append a row to `PROGRESS.md`:
+The problem already has a row in `PROGRESS.md` (it lists all 146 upfront, grouped
+by topic). After adding Tests/Timeit, update that row in its topic table:
 
 ```markdown
-| <LC#> | <Title> | <Topic> | <Pattern> | <Diff> | ⬜ | | |
+| <LC#> | <Title> | ✅ | ⬜ | ⬜ | <Pattern> | <Diff> | | | <Note> |
 ```
 
+- Columns: `LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note`.
+- Tick the active pass column (**P1** for a first solve) `✅`; leave later passes `⬜`.
 - **Pattern**: the algorithmic pattern (hashmap, two-pointer, sliding window, etc.)
-- **Diff**: Easy / Medium / Hard
-- **Solo?**: leave as ⬜ — the user fills this in
-- **Note**: link to `notes/` write-up if one was created
+- **Solo?**: leave blank — the user fills this in honestly.
+- **Note**: link to a `notes/` write-up, or flag a `# generated: todo` variant.
+- Bump the per-pass count in the **Summary** table.
+
+Or just run **`lc-progress-sync`** to reconcile the whole tracker from the
+notebooks at once.
 
 ## Notes
 - Run order matters: solution cells must execute before Tests/Timeit cells.

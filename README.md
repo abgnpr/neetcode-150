@@ -1,4 +1,4 @@
-# neetcode-150
+# Neetcode 150
 
 Worked solutions to the [NeetCode 150](https://neetcode.io/practice) problems,
 organized as Jupyter notebooks grouped by topic. Each problem documents multiple
@@ -15,6 +15,8 @@ weak-pattern index.
 .
 ├── Arrays and Hashing.ipynb   # one notebook per NeetCode topic
 ├── PROGRESS.md                # per-problem tracking & weak-pattern index
+├── docs/                      # workflow & contributor docs
+│   └── workflow.md
 ├── notes/                     # deep-dive write-ups, linked from the notebooks
 │   └── lc-242-big-o-vs-reality.md
 ├── .claude/skills/            # repo-specific Claude Code skills
@@ -47,8 +49,33 @@ Then open any notebook and run cells top to bottom (solution cells must run
 before their Tests/Timeit cells). `%timeit` is a Jupyter magic — these cells only
 work inside the notebook.
 
+## Claude Code skills
+
+Three repo-specific skills automate the per-problem loop (full guide:
+[docs/workflow.md](docs/workflow.md)). Invoke a skill in Claude Code by typing
+its slash command:
+
+| Command | Does | When |
+|---------|------|------|
+| `/lc-new-problem` | Scaffold a problem into its topic notebook (creates the notebook if new), then chain tests/timeits | starting a new LC question |
+| `/lc-tests-timeits` | Add the standardized Tests + Timeit cells | a solution was added |
+| `/lc-progress-sync` | Reconcile [PROGRESS.md](PROGRESS.md) against the notebooks | after adding problems, or to check for drift |
+
+### Which model to use
+
+Set it with `/model` before invoking. Cheap model to *track*, Opus to *write*:
+
+| Task | Model |
+|------|-------|
+| `/lc-progress-sync` (mechanical reconcile) | Haiku 4.5 — or Sonnet 4.6 for extra care |
+| `/lc-new-problem` scaffolding | Sonnet 4.6 |
+| Writing solutions + tests/timeits | Opus 4.8 — the intelligence-sensitive part |
+| Hard problems (Hard DP, Advanced Graphs, Median of Two Sorted Arrays) | Fable 5 |
+
 ## Conventions for contributors
 
-New problems follow the structure above. Agents working in this repo should read
-[AGENTS.md](AGENTS.md); the Tests/Timeit pattern is automated by the
-`lc-tests-timeits` skill under `.claude/skills/`.
+New problems follow the structure above. The end-to-end study loop and the skills
+that automate it are documented in [docs/workflow.md](docs/workflow.md). Agents
+working in this repo should read [AGENTS.md](AGENTS.md); the per-problem skills
+(`lc-new-problem`, `lc-tests-timeits`, `lc-progress-sync`) live under
+`.claude/skills/`.

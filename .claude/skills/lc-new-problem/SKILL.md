@@ -1,0 +1,80 @@
+---
+name: lc-new-problem
+description: Scaffold a new LeetCode problem into the right topic notebook in neetcode-150 — heading, approach cells, and (via lc-tests-timeits) Tests/Timeit. Use when adding/starting a new LC question, scaffolding a problem, or beginning a new topic notebook.
+---
+
+# LC New Problem Scaffold
+
+Sets up a fresh LeetCode question in the correct topic notebook, matching the
+fixed per-question layout, then hands off to `lc-tests-timeits` for the Tests and
+Timeit cells. Front half of the per-problem workflow; that skill is the back half.
+
+## Inputs to gather
+
+- **LC number** and **title** (e.g. 238, "Product of Array Except Self").
+- **Topic** — one of the NeetCode topics (see `PROGRESS.md` section headers).
+- **Approaches** — at least one. Each needs a name + time/space complexity. If the
+  user only gives one, scaffold that; leave room to add `b`, `c` later.
+
+## Topic → notebook file
+
+One notebook per topic, at the repo root. Filename = topic in Title Case with
+`&` and `/` replaced by `and`, `.ipynb` extension:
+
+| Topic | File |
+|-------|------|
+| Arrays & Hashing | `Arrays and Hashing.ipynb` |
+| Heap / Priority Queue | `Heap and Priority Queue.ipynb` |
+| Two Pointers | `Two Pointers.ipynb` |
+| 1-D DP | `1-D DP.ipynb` |
+
+(Same rule for the rest.) If the file exists, append to it. If not, create it.
+
+## Creating a new topic notebook
+
+Two cells first:
+
+1. markdown title: `# <Topic>`
+2. code imports:
+   ```python
+   from typing import Dict, List, DefaultDict, Tuple
+   from collections import Counter, defaultdict
+   import heapq
+   ```
+   Trim/extend imports to what the topic needs.
+
+## Per-problem block (append at end of notebook)
+
+Add cells in this order with the **NotebookEdit** tool (`edit_mode: insert`,
+inserting after the current last cell — never hand-edit the JSON):
+
+1. **Heading** (markdown) — divider + LC tag + title, optionally a notes link or
+   variable definitions:
+   ```markdown
+   ---
+
+   ## LC <num>
+
+   <Title> — [optional Note](notes/lc-<num>-...md)
+   ```
+2. For each approach `<letter>` (a, b, c, ...):
+   - markdown: `### <letter>. <Approach>: time $O(...)$; space $O(...)$`
+   - code: `def lc_<num><letter>_...(...):` — the solution.
+   - Variants of one approach: separate code cells named `lc_<num><letter>_i`,
+     `lc_<num><letter>_ii`, each under its own complexity sub-heading.
+3. **Tests** and **Timeit** — do not write by hand. Invoke **`lc-tests-timeits`**.
+
+Rules (from AGENTS.md):
+- Approach headings, `### Tests`, `### Timeit` are always `###`.
+- Function names: `lc_<num><letter>` (+ `_i`, `_ii` for variants).
+- No debug `print()` in solution cells.
+- Solution cells must come before their Tests/Timeit cells.
+
+## After scaffolding
+
+1. Chain **`lc-tests-timeits`** for the Tests + Timeit cells.
+2. Update `PROGRESS.md`: in the problem's topic table tick **P1** ✅, fill
+   **Pattern** and confirm **Diff**, leave **Solo?** blank. Bump the P1 Summary
+   count. Or just run **`lc-progress-sync`** to reconcile everything at once.
+3. `%timeit` is a Jupyter magic — outputs only populate when the user re-runs the
+   notebook. Tell them to re-run; don't claim outputs are current.
