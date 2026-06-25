@@ -5,16 +5,17 @@ Patterns transfer between problems; this is how you find the patterns you keep m
 
 **P1 / P2 / P3** — three passes over the set: ✅ done this pass · ⬜ not yet
 **Solo?** how the latest attempt went — ✅ unaided · ⚠️ needed a hint · ❌ looked up the approach · _(blank = not logged)_
+**🧠** in a Note marks a problem that earned a Socratic deep-dive (carries a reusable principle). Those go in the [Cold re-derive log](#cold-re-derive-log).
 
 ## Summary
 
 | Pass | Done |
 |------|------|
-| P1 | 4 / 146 |
+| P1 | 5 / 146 | (+1 bonus outside the 150: LC 659)
 | P2 | 0 / 146 |
 | P3 | 0 / 146 |
 
-Topics live one-notebook-per-topic. Started: **Arrays & Hashing**.
+Topics live one-notebook-per-topic. Started: **Arrays & Hashing** (Greedy notebook seeded with one bonus problem, LC 659).
 
 ## Arrays & Hashing
 
@@ -25,7 +26,7 @@ Topics live one-notebook-per-topic. Started: **Arrays & Hashing**.
 | 1 | Two Sum | ✅ | ⬜ | ⬜ | Hashmap complement | Easy | | | |
 | 49 | Group Anagrams | ✅ | ⬜ | ⬜ | Hashmap by signature | Medium | | | |
 | 347 | Top K Frequent Elements | ✅ | ⬜ | ⬜ | Heap / Bucket Sort | Medium | | | heap variant (b) still todo |
-| 659 | Encode and Decode Strings | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 271 | Encode and Decode Strings | ✅ | ⬜ | ⬜ | Length-prefix encoding | Medium | | | 🧠 [protocol design](coach/log/LC-271.md) — self-describing format |
 | 238 | Product of Array Except Self | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 36 | Valid Sudoku | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 128 | Longest Consecutive Sequence | ⬜ | ⬜ | ⬜ | | Medium | | | |
@@ -215,6 +216,7 @@ Topics live one-notebook-per-topic. Started: **Arrays & Hashing**.
 | 1899 | Merge Triplets to Form Target Triplet | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 763 | Partition Labels | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 678 | Valid Parenthesis String | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 659 | Split Array into Consecutive Subsequences | ✅ | ⬜ | ⬜ | Greedy: freq + need counting | Medium | | | 🧠 [greedy invariants](coach/log/LC-659.md) — extra, sibling of LC 846 |
 
 ## Intervals
 
@@ -252,6 +254,19 @@ Topics live one-notebook-per-topic. Started: **Arrays & Hashing**.
 | 371 | Sum of Two Integers | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 7 | Reverse Integer | ⬜ | ⬜ | ⬜ | | Medium | | | |
 
+## Cold re-derive log
+
+The real test of a deep-dive isn't the session — it's whether you can rebuild it
+cold, days later, with no notes. Every 🧠 problem lands here. Re-derive from a
+blank editor on/after the **Due** date.
+
+**Result** — ✅ clean (rebuilt unaided) · ⚠️ partial (stalled, recovered) · ❌ blanked (re-study + reset Due)
+
+| LC# | Title | Deep-dive | Due | Result |
+|-----|-------|-----------|-----|--------|
+| 659 | Split Array into Consecutive Subsequences | 2026-06-24 | 2026-07-01 | ⬜ |
+| 271 | Encode and Decode Strings | 2026-06-25 | 2026-07-02 | ⬜ |
+
 ## Weak patterns to drill
 
 Update after each session. Move a pattern here the moment a problem needs ⚠️/❌.
@@ -268,6 +283,12 @@ Update after each session. Move a pattern here the moment a problem needs ⚠️
 - When a pattern collects ⚠️/❌ rows, add it to **Weak patterns** and re-drill a
   fresh problem of that pattern before moving on.
 - Link the `notes/` write-up whenever a problem teaches something non-obvious.
+- Mark a Note with **🧠** when a problem earned a real Socratic deep-dive (it
+  carried a reusable principle, not just a pattern drill). Add it to the **Cold
+  re-derive log** with a Due date one week out.
+- On/after a **Due** date, re-derive that problem from a blank editor — no notes.
+  Log the result; ❌ means re-study and push Due out again. This, not the
+  original session, is the proof it stuck.
 - Bump the per-pass **Summary** counts as you go.
 
 > Source: echobash NeetCode 150 printable PDF (146 rows). Its 2-D DP section is

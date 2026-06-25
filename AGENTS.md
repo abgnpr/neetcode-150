@@ -43,8 +43,11 @@ skill in `.claude/skills/`. Invoke it when adding a new solution or when asked
 for tests/benchmarks. In short:
 
 - Tests: a `fns_<num>` list of every variant, a `tests_<num>` list of
-  `(inputs..., expected)` with a comment per case; loop, assert, print a pass
-  line per function. Normalize output when multiple answers are valid
+  `(inputs..., expected)` with a comment per case; loop fns × cases, **report**
+  each result (`try`/`except`, print ✅ PASS / ❌ FAIL / 💥 ERROR) and end with a
+  per-function `Summary: N passed, M failed`. Never `assert` — a wrong answer or
+  exception is reported, not raised, so one buggy variant can't hide the others.
+  Normalize before comparing when multiple answers are valid
   (e.g. `tuple(sorted(...))` for index pairs).
 - Timeit: define a short input and a large/stress input, then `%timeit` each
   function on both. Cap stress size so O(n^2) solutions don't hang (~n=1000,

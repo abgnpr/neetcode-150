@@ -43,6 +43,11 @@ missing (older notebook), add it. The two blocks below already obey the toggles.
 
 ## Tests block
 
+**Report, don't assert.** Each test is caught and printed (✅ PASS / ❌ FAIL /
+💥 ERROR); a failure or exception does not stop the run — every function gets
+tested against every case and the cell ends with a per-function `Summary` line.
+This way one buggy variant doesn't hide the results of the others.
+
 ```python
 fns_<num> = [lc_<num>a, lc_<num>b, lc_<num>c]   # every variant
 
@@ -55,20 +60,53 @@ if not RUN_TESTS:
     print("RUN_TESTS is off — skipping LC <num> tests")
 else:
     for fn in fns_<num>:
-        for *inputs, expected in tests_<num>:
-            result = fn(*inputs)
-            assert result == expected, f"{fn.__name__}({inputs}) = {result}, expected {expected}"
-        print(f"{fn.__name__}: all tests passed")
+        print(f"\nTesting {fn.__name__}")
+
+        passed = 0
+        failed = 0
+
+        for i, (*inputs, expected) in enumerate(tests_<num>, start=1):
+            try:
+                result = fn(*inputs)
+
+                if result == expected:
+                    passed += 1
+                    print(f"  ✅ Test {i}: PASS")
+                else:
+                    failed += 1
+                    print(
+                        f"  ❌ Test {i}: FAIL\n"
+                        f"     Input:    {inputs!r}\n"
+                        f"     Expected: {expected!r}\n"
+                        f"     Got:      {result!r}"
+                    )
+
+            except Exception as e:
+                failed += 1
+                print(
+                    f"  💥 Test {i}: ERROR\n"
+                    f"     Input: {inputs!r}\n"
+                    f"     {type(e).__name__}: {e}"
+                )
+
+        print(f"\nSummary: {passed} passed, {failed} failed")
 ```
 
 - `fns_<num>` and `tests_<num>` are defined **outside** the `if` — the Timeit
   cell reuses `fns_<num>`, so it must exist even when `RUN_TESTS` is off.
-- Only the assert loop is gated.
+- Only the report loop is gated.
 - One `fns_<num>` list holding every approach/variant function object.
 - One `tests_<num>` list of `(inputs..., expected)` tuples, each with a comment.
-- Loop fns × tests, assert, print a per-function pass line.
-- Normalize output when multiple answers are valid (e.g. `tuple(sorted(fn(...)))`
-  for index pairs, `sorted` for unordered lists, sort groups for group-anagram).
+- Loop fns × tests; `try`/`except` each case; tally `passed`/`failed`; print a
+  per-function `Summary`. **Never `assert`** — a wrong answer must be reported,
+  not raised.
+- Normalize **before comparing** when multiple answers are valid: compute
+  `result` and a normalized `expected` (e.g. `tuple(sorted(...))` for index
+  pairs, `sorted(...)` for unordered lists, a `normalize_groups` helper for
+  group-anagram), then compare and print the normalized forms.
+- For codec/round-trip problems (e.g. LC 271) the loop is over
+  `(encode, decode)` pairs and the test is `decode(encode(strs)) == strs`; same
+  ✅/❌/💥 + `Summary` shape.
 
 ### Edge cases to cover
 basic case, empty input, single element, duplicates, negatives/zeros,
