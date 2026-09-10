@@ -39,7 +39,7 @@ notebook-wide by flipping a toggle and re-running. `fns_<num>`/`tests_<num>` and
 the input vars stay outside the guard (the Timeit cell reuses `fns_<num>`).
 
 These two cells are standardized and automated by the **`lc-tests-timeits`**
-skill in `.claude/skills/`. Invoke it when adding a new solution or when asked
+skill in `.agents/skills/`. Invoke it when adding a new solution or when asked
 for tests/benchmarks. In short:
 
 - Tests: a `fns_<num>` list of every variant, a `tests_<num>` list of
@@ -57,7 +57,19 @@ for tests/benchmarks. In short:
 
 ## Editing notebooks
 
-- Use the NotebookEdit tool, not raw JSON edits.
+- Choose the notebook editing method by agent:
+  - **Claude Code:** use `NotebookEdit` for cell edits when available; otherwise
+    use the `nbformat` branch below.
+  - **Codex:** use Python with `nbformat` to read, edit, and write notebook cells.
+  - **Other agents:** also use Python with `nbformat`.
+- For the `nbformat` branch, use `nbformat.read(path, as_version=4)`, modify only
+  the intended cells, call `nbformat.validate(nb)`, then write with
+  `nbformat.write(nb, path)`. Create new cells with `nbformat.v4` constructors.
+  If unavailable in the environment, run the script with
+  `uv run --with nbformat python <script.py>`.
+- Preserve existing cell IDs, metadata, order, and unrelated outputs. Clear
+  stale outputs and execution counts on code cells whose source you change.
+  Review the diff for unrelated changes. Do not manually edit notebook JSON.
 - Solution cells must execute before their Tests/Timeit cells; preserve order.
 - `%timeit` is a Jupyter magic — those cells run only inside the notebook, not
   via plain `python`.
@@ -73,5 +85,14 @@ write it up in `notes/` and link it from the `## LC <num>` heading. Example:
 ## Environment
 
 - `uv` project, Python 3.12+. `uv sync` to set up. Dependency: `ipykernel`.
-- Communication style for this user lives in the global Claude config: terse,
-  short sentences, no preamble.
+- Communication style: terse, short sentences, no preamble.
+
+## Shared skills
+
+- Canonical skills live in `.agents/skills/<name>/SKILL.md`.
+- `.claude/skills` is a compatibility symlink to `../.agents/skills`; maintain
+  one copy of each skill.
+- In Codex, invoke with `$lc-new-problem`, `$lc-tests-timeits`, or
+  `$lc-progress-sync`. In Claude Code, use the corresponding `/lc-...` command.
+- If an agent cannot invoke another skill directly, read its `SKILL.md` and
+  follow it within the requested task scope.

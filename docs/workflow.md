@@ -1,7 +1,7 @@
 # Study Workflow
 
 How a problem moves from "not started" to a finished, benchmarked entry, and the
-Claude Code skills that automate each step. For the repo's hard rules (cell
+shared agent skills that automate each step. For the repo's hard rules (cell
 layout, naming, tooling) see [AGENTS.md](../AGENTS.md); this is the process around
 them.
 
@@ -17,12 +17,16 @@ pick a problem ─► scaffold ─► solve ─► tests + timeits ─► sync t
 2. **Scaffold** — `lc-new-problem`: inserts the `## LC <num>` heading and approach
    cells into the right topic notebook (creating the notebook if the topic is new).
 3. **Solve** — write each approach as `lc_<num><letter>` with a time/space heading.
+   For guided reasoning, use the [Socratic Algorithm Coach](../coach/socratic-algo-coach.md)
+   following the [coaching guide](../coach/README.md).
 4. **Tests + Timeit** — `lc-tests-timeits`: standard `fns_<num>`/`tests_<num>`
    block and a short-vs-stress `%timeit` block.
 5. **Sync** — `lc-progress-sync`: ticks the pass column, flags `todo` stubs,
    recomputes Summary counts from the notebooks.
 6. **Note** (optional) — if something is surprising (e.g. big-O vs real runtime),
    write `notes/lc-<num>-*.md` and link it from the heading.
+   Keep per-problem coaching reflections in `coach/log/LC-<num>.md` and link them
+   from the relevant tracker entry.
 
 Re-run the notebook top-to-bottom afterward to repopulate outputs — `%timeit` is a
 Jupyter magic and only runs inside the notebook.
@@ -34,11 +38,24 @@ sitting through the benchmarks).
 
 ## Skills
 
+The canonical location is `.agents/skills/`. `.claude/skills` links to it for
+Claude Code compatibility, so edits update one shared copy.
+
+- **Codex:** invoke `$lc-new-problem`, `$lc-tests-timeits`, or `$lc-progress-sync`.
+- **Claude Code:** invoke `/lc-new-problem`, `/lc-tests-timeits`, or `/lc-progress-sync`.
+- **Other agents:** read the relevant `SKILL.md` and follow its instructions.
+
+Notebook editing branches by agent: Claude Code uses `NotebookEdit` when
+available; Codex and other agents use Python with `nbformat`. Claude also falls
+back to `nbformat` if that tool is unavailable. See [AGENTS.md](../AGENTS.md#editing-notebooks)
+for preservation and validation rules. Progress sync reads notebooks and edits
+the Markdown tracker; it does not need a notebook editing tool.
+
 | Skill | Does | Invoke when |
 |-------|------|-------------|
-| [`lc-new-problem`](../.claude/skills/lc-new-problem/SKILL.md) | Scaffolds heading + approach cells; creates the topic notebook if needed; hands off to tests/timeits | starting a new LC question or a new topic |
-| [`lc-tests-timeits`](../.claude/skills/lc-tests-timeits/SKILL.md) | Adds the standardized Tests and Timeit cells | a solution is added, or tests/benchmarks are asked for |
-| [`lc-progress-sync`](../.claude/skills/lc-progress-sync/SKILL.md) | Reconciles PROGRESS.md against the notebooks | after adding problems, or to check the tracker hasn't drifted |
+| [`lc-new-problem`](../.agents/skills/lc-new-problem/SKILL.md) | Scaffolds heading + approach cells; creates the topic notebook if needed; hands off to tests/timeits | starting a new LC question or a new topic |
+| [`lc-tests-timeits`](../.agents/skills/lc-tests-timeits/SKILL.md) | Adds the standardized Tests and Timeit cells | a solution is added, or tests/benchmarks are asked for |
+| [`lc-progress-sync`](../.agents/skills/lc-progress-sync/SKILL.md) | Reconciles PROGRESS.md against the notebooks | after adding problems, or to check the tracker hasn't drifted |
 
 ## The tracker
 

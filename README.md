@@ -15,13 +15,25 @@ weak-pattern index.
 .
 ├── Arrays and Hashing.ipynb   # one notebook per NeetCode topic
 ├── PROGRESS.md                # per-problem tracking & weak-pattern index
-├── docs/                      # workflow & contributor docs
-│   └── workflow.md
+├── coach/                     # coaching prompt & per-problem session logs
+│   ├── README.md              # coaching entry point
+│   ├── socratic-algo-coach.md  # canonical coaching prompt
+│   └── log/                   # LC-<num>.md session notes
+├── docs/                      # study workflow & prep guidance
+│   ├── workflow.md
+│   └── prep-protocol.md
 ├── notes/                     # deep-dive write-ups, linked from the notebooks
 │   └── lc-242-big-o-vs-reality.md
-├── .claude/skills/            # repo-specific Claude Code skills
+├── .agents/skills/            # shared repo skills (canonical)
+├── .claude/skills             # symlink to ../.agents/skills for Claude Code
 └── pyproject.toml             # uv project, Python 3.12+
 ```
+
+## Coaching
+
+Start with the [coaching guide](coach/README.md) and its
+[Socratic Algorithm Coach prompt](coach/socratic-algo-coach.md). Session notes
+live in `coach/log/`; standalone technical write-ups live in `notes/`.
 
 ## Per-question structure
 
@@ -54,11 +66,13 @@ Then open any notebook and run cells top to bottom (solution cells must run
 before their Tests/Timeit cells). `%timeit` is a Jupyter magic — these cells only
 work inside the notebook.
 
-## Claude Code skills
+## Agent skills
 
 Three repo-specific skills automate the per-problem loop (full guide:
-[docs/workflow.md](docs/workflow.md)). Invoke a skill in Claude Code by typing
-its slash command:
+[docs/workflow.md](docs/workflow.md)). Skills live in `.agents/skills/`, with a
+compatibility symlink at `.claude/skills`. Codex uses `$lc-new-problem`,
+`$lc-tests-timeits`, and `$lc-progress-sync`; Claude Code uses the slash commands
+below. Other agents can read the corresponding `SKILL.md` and follow its steps.
 
 | Command | Does | When |
 |---------|------|------|
@@ -66,7 +80,7 @@ its slash command:
 | `/lc-tests-timeits` | Add the standardized Tests + Timeit cells | a solution was added |
 | `/lc-progress-sync` | Reconcile [PROGRESS.md](PROGRESS.md) against the notebooks | after adding problems, or to check for drift |
 
-### Which model to use
+### Claude Code model guidance
 
 Set it with `/model` before invoking. Cheap model to *track*, Opus to *write*:
 
@@ -83,4 +97,4 @@ New problems follow the structure above. The end-to-end study loop and the skill
 that automate it are documented in [docs/workflow.md](docs/workflow.md). Agents
 working in this repo should read [AGENTS.md](AGENTS.md); the per-problem skills
 (`lc-new-problem`, `lc-tests-timeits`, `lc-progress-sync`) live under
-`.claude/skills/`.
+`.agents/skills/`.

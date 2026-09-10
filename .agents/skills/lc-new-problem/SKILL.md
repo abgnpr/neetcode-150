@@ -60,8 +60,13 @@ Three cells first:
 
 ## Per-problem block (append at end of notebook)
 
-Add cells in this order with the **NotebookEdit** tool (`edit_mode: insert`,
-inserting after the current last cell — never hand-edit the JSON):
+Follow the notebook editing branches in the repository's `AGENTS.md`:
+**Claude Code** uses `NotebookEdit` when available (`edit_mode: insert`, after
+the current last cell); **Codex and other agents** use Python with `nbformat`.
+If Claude lacks `NotebookEdit`, use the same `nbformat` fallback. Preserve cell
+IDs and metadata, validate the notebook, and never hand-edit the JSON.
+
+Add cells in this order:
 
 1. **Heading** (markdown) — divider + LC tag + title, optionally a notes link or
    variable definitions:
@@ -77,7 +82,8 @@ inserting after the current last cell — never hand-edit the JSON):
    - code: `def lc_<num><letter>_...(...):` — the solution.
    - Variants of one approach: separate code cells named `lc_<num><letter>_i`,
      `lc_<num><letter>_ii`, each under its own complexity sub-heading.
-3. **Tests** and **Timeit** — do not write by hand. Invoke **`lc-tests-timeits`**.
+3. **Tests** and **Timeit** — follow **`lc-tests-timeits`**. Invoke it if supported;
+   otherwise read `.agents/skills/lc-tests-timeits/SKILL.md` and follow its steps.
 
 ### Skeleton mode
 

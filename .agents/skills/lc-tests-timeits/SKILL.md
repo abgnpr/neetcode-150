@@ -8,6 +8,14 @@ description: Add Tests and Timeit cells for a LeetCode solution in the neetcode-
 Standard structure for every LeetCode question in the neetcode-150 notebooks.
 Match this layout exactly so all questions stay consistent and navigable.
 
+## Notebook editing
+
+Follow the notebook editing branches in the repository's `AGENTS.md`:
+**Claude Code** uses `NotebookEdit` when available; **Codex and other agents**
+use Python with `nbformat`. If Claude lacks `NotebookEdit`, use `nbformat` too.
+Preserve cell IDs, metadata, and unrelated outputs; validate before saving.
+Do not manually edit notebook JSON.
+
 ## Cell layout per question
 
 ```
