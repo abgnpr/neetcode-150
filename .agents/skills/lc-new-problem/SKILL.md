@@ -45,11 +45,12 @@ Three cells first:
 1. markdown title: `# <Topic>`
 2. code imports:
    ```python
-   from typing import Dict, List, DefaultDict, Tuple
-   from collections import Counter, defaultdict
    import heapq
+   from collections import Counter, defaultdict
    ```
-   Trim/extend imports to what the topic needs.
+   Trim/extend imports to what the topic needs. Use built-in generic types
+   (`list`, `dict`, `tuple`) and `collections.defaultdict`, not deprecated
+   `typing` aliases.
 3. code run-config (the toggles every Tests/Timeit cell checks):
    ```python
    # Run config — every Tests / Timeit cell below checks these toggles.
@@ -78,10 +79,16 @@ Add cells in this order:
    <Title> — [optional Note](notes/lc-<num>-...md)
    ```
 2. For each approach `<letter>` (a, b, c, ...):
-   - markdown: `### <letter>. <Approach>: time $O(...)$; space $O(...)$`
+   - one markdown cell:
+     ```markdown
+     ### <letter>. <Approach>
+     - Time: $O(...)$
+     - Space: $O(...)$
+     ```
    - code: `def lc_<num><letter>_...(...):` — the solution.
    - Variants of one approach: separate code cells named `lc_<num><letter>_i`,
-     `lc_<num><letter>_ii`, each under its own complexity sub-heading.
+     `lc_<num><letter>_ii`, each under its own approach heading and complexity
+     bullets when their complexity differs.
 3. **Tests** and **Timeit** — follow **`lc-tests-timeits`**. Invoke it if supported;
    otherwise read `.agents/skills/lc-tests-timeits/SKILL.md` and follow its steps.
 
@@ -97,11 +104,18 @@ complexities yet):
 - **Skip Tests/Timeit** — there's nothing to test yet. Don't chain
   `lc-tests-timeits`. Offer it for when the solutions are filled in.
 
-The user fills in names, complexities, and bodies later; complexity headings get
-upgraded from `### a.` to `### a. <Approach>: time $O(...)$; space $O(...)$` then.
+The user fills in names, complexities, and bodies later; replace `### a.` with
+an approach heading plus its complexity bullets:
+
+```markdown
+### a. <Approach>
+- Time: $O(...)$
+- Space: $O(...)$
+```
 
 Rules (from AGENTS.md):
-- Approach headings, `### Tests`, `### Timeit` are always `###`.
+- Each approach Markdown cell has a `###` heading followed by `- Time:` and
+  `- Space:` bullets. `### Tests` and `### Timeit` are always `###`.
 - Function names: `lc_<num><letter>` (+ `_i`, `_ii` for variants).
 - No debug `print()` in solution cells.
 - Solution cells must come before their Tests/Timeit cells.

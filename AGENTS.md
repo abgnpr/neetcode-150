@@ -14,11 +14,17 @@ of the per-question layout matter more than cleverness.
 
 ```
 ## LC <num>          markdown — title, optional link to a notes/ write-up
-### a. <Approach>: time $O(...)$; space $O(...)$
+### a. <Approach>
+- Time: $O(...)$
+- Space: $O(...)$
 <solution cell — fn named lc_<num>a>
-### b. <Approach>: ...
+### b. <Approach>
+- Time: $O(...)$
+- Space: $O(...)$
 <solution cell(s) — variants lc_<num>b_i, lc_<num>b_ii, ...>
-### c. <Approach>: ...
+### c. <Approach>
+- Time: $O(...)$
+- Space: $O(...)$
 <solution cell>
 ### Tests
 <tests cell>
@@ -26,7 +32,9 @@ of the per-question layout matter more than cleverness.
 <timeit cell>
 ```
 
-- Approach headings, `### Tests`, and `### Timeit` are always `###`.
+- Each approach uses one Markdown cell: a `###` heading followed by `- Time:`
+  and `- Space:` complexity bullets. `### Tests` and `### Timeit` are also
+  always `###`.
 - Solution functions are named `lc_<num><letter>` (variants: `_i`, `_ii`, ...).
 - No debug `print()` calls left in solution cells.
 
@@ -84,7 +92,10 @@ write it up in `notes/` and link it from the `## LC <num>` heading. Example:
 
 ## Environment
 
-- `uv` project, Python 3.12+. `uv sync` to set up. Dependency: `ipykernel`.
+- This is a `uv` project, Python 3.12+. Run every Python, test, and notebook
+  command through `uv run` so it uses the project's locked environment; do not
+  invoke those tools directly. Use `uv sync` only to set up or refresh the
+  environment. Dependency: `ipykernel`.
 - Communication style: terse, short sentences, no preamble.
 
 ## Shared skills

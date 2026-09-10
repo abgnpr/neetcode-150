@@ -20,11 +20,17 @@ Do not manually edit notebook JSON.
 
 ```
 ## LC <num>          (markdown — title, optional link to a note)
-### a. <Approach>: time $O(...)$; space $O(...)$   (markdown)
+### a. <Approach>                                  (markdown)
+- Time: $O(...)$
+- Space: $O(...)$
 <code: lc_<num>a fn>
-### b. <Approach>: ...                              (markdown)
+### b. <Approach>                                  (markdown)
+- Time: $O(...)$
+- Space: $O(...)$
 <code: lc_<num>b fn(s)>   (variants b_i, b_ii, ... each its own cell)
-### c. <Approach>: ...                              (markdown)
+### c. <Approach>                                  (markdown)
+- Time: $O(...)$
+- Space: $O(...)$
 <code: lc_<num>c fn>
 ### Tests                                           (markdown)
 <code: tests block>
@@ -32,7 +38,9 @@ Do not manually edit notebook JSON.
 <code: timeit block>
 ```
 
-- Approach headings are always `###`. So are `### Tests` and `### Timeit`.
+- Each approach uses one Markdown cell: a `###` heading followed by `- Time:`
+  and `- Space:` complexity bullets. `### Tests` and `### Timeit` are also
+  always `###`.
 - Remove debug `print()` calls from solutions before adding tests.
 
 ## Run-config toggles (notebook-wide)
@@ -89,7 +97,7 @@ else:
                         f"     Got:      {result!r}"
                     )
 
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001
                 failed += 1
                 print(
                     f"  💥 Test {i}: ERROR\n"
