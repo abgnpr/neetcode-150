@@ -24,6 +24,9 @@ weak-pattern index.
 │   └── prep-protocol.md
 ├── notes/                     # deep-dive write-ups, linked from the notebooks
 │   └── lc-242-big-o-vs-reality.md
+├── scripts/                   # uv-invoked setup and local-server helpers
+│   ├── bootstrap_java_kernel.py
+│   └── java_notebook_server.py
 ├── .agents/skills/            # shared repo skills (canonical)
 ├── .claude/skills             # symlink to ../.agents/skills for Claude Code
 └── pyproject.toml             # uv project, Python 3.12+
@@ -58,6 +61,8 @@ for a worked example.
 
 ## Setup
 
+### Python notebooks
+
 ```bash
 uv sync
 ```
@@ -65,6 +70,51 @@ uv sync
 Then open any notebook and run cells top to bottom (solution cells must run
 before their Tests/Timeit cells). `%timeit` is a Jupyter magic — these cells only
 work inside the notebook.
+
+### Java notebooks
+
+Java notebooks use [IJava](https://github.com/SpencerPark/IJava), a Jupyter
+kernel backed by JShell. The kernel is installed into this project's `.venv`, so
+it is separate from global Jupyter configuration. You need a JDK (not merely a
+JRE); Java 21 is the version used by this repository.
+
+Run the version-controlled bootstrap script from the repository root:
+
+```bash
+uv run python scripts/bootstrap_java_kernel.py
+```
+
+It checks for `jshell`, runs `uv sync`, downloads pinned IJava `1.3.0`, and
+installs its `java` kernelspec into `.venv`. Re-run it whenever `.venv` is
+deleted or recreated.
+
+#### VS Code
+
+For Python notebooks, select the `neetcode-150` Python environment from the
+kernel picker.
+
+For IJava, VS Code may not surface an environment-local non-Python kernelspec
+in its normal picker. Use the lifecycle script to start the project-local
+Jupyter server:
+
+```bash
+uv run python scripts/java_notebook_server.py start
+```
+
+It prints a unique localhost URL containing a short-lived token. In
+`Test.ipynb`, select **Kernel** → **Select Another Kernel...** → **Existing
+Jupyter Server...**, then paste that URL and choose **Java** from the server's
+kernel list.
+
+Check the URL/status or stop the server when you are done:
+
+```bash
+uv run python scripts/java_notebook_server.py status
+uv run python scripts/java_notebook_server.py stop
+```
+
+The server binds only to localhost. Its state, log, and token are stored in the
+gitignored `.jupyter-java-server/` directory.
 
 ## Agent skills
 
