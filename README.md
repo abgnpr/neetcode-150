@@ -13,7 +13,10 @@ weak-pattern index.
 
 ```
 .
-├── Arrays and Hashing.ipynb   # one notebook per NeetCode topic
+├── notebooks/                 # one notebook per topic and language
+│   ├── <Topic>.ipynb          # Python
+│   ├── <Topic>.java.ipynb     # Java
+│   └── Scratchpad.java.ipynb
 ├── PROGRESS.md                # per-problem tracking & weak-pattern index
 ├── coach/                     # coaching prompt & per-problem session logs
 │   ├── README.md              # coaching entry point
@@ -47,17 +50,17 @@ Inside a notebook each problem follows a fixed layout:
   followed by the solution cell(s). Function names are `lc_<num><letter>`.
 - `### Tests` — a `fns_<num>` list of every approach and a `tests_<num>` list of
   `(inputs..., expected)` cases asserted against each function.
-- `### Timeit` — `%timeit` benchmarks over a short and a large input for every
-  approach.
+- `### Timeit` — short and large-input benchmarks for every approach (`%timeit`
+  in Python; warmups plus `System.nanoTime()` in Java).
 
 A run-config cell near the top of each notebook defines `RUN_TESTS` and
 `RUN_TIMEITS` (both `True` by default). Every Tests cell obeys `RUN_TESTS` and
 every Timeit cell obeys `RUN_TIMEITS` — flip a toggle and re-run to skip that
 category notebook-wide (handy to re-run solutions without waiting on benchmarks).
 
-The benchmarks exist to show where textbook big-O and real CPython runtime
-diverge — see [notes/lc-242-big-o-vs-reality.md](notes/lc-242-big-o-vs-reality.md)
-for a worked example.
+The benchmarks exist to show where textbook big-O and real runtime diverge —
+see [notes/lc-242-big-o-vs-reality.md](notes/lc-242-big-o-vs-reality.md) for a
+worked Python example.
 
 ## Setup
 
@@ -76,7 +79,9 @@ work inside the notebook.
 Java notebooks use [IJava](https://github.com/SpencerPark/IJava), a Jupyter
 kernel backed by JShell. The kernel is installed into this project's `.venv`, so
 it is separate from global Jupyter configuration. You need a JDK (not merely a
-JRE); Java 21 is the version used by this repository.
+JRE); Java 21 is the version used by this repository. See [Java notebook
+notes](docs/java-notebooks.md) for JShell's default imports and imports you must
+write explicitly.
 
 Run the version-controlled bootstrap script from the repository root:
 
@@ -102,9 +107,9 @@ uv run python scripts/java_notebook_server.py start
 ```
 
 It prints a unique localhost URL containing a short-lived token. In
-`Test.ipynb`, select **Kernel** → **Select Another Kernel...** → **Existing
-Jupyter Server...**, then paste that URL and choose **Java** from the server's
-kernel list.
+`notebooks/Scratchpad.java.ipynb`, select **Kernel** → **Select Another
+Kernel...** → **Existing Jupyter Server...**, then paste that URL and choose
+**Java** from the server's kernel list.
 
 Check the URL/status or stop the server when you are done:
 
@@ -126,8 +131,8 @@ below. Other agents can read the corresponding `SKILL.md` and follow its steps.
 
 | Command | Does | When |
 |---------|------|------|
-| `/lc-new-problem` | Scaffold a problem into its topic notebook (creates the notebook if new), then chain tests/timeits | starting a new LC question |
-| `/lc-tests-timeits` | Add the standardized Tests + Timeit cells | a solution was added |
+| `/lc-new-problem` | Ask for Python/Java, scaffold into its language-specific topic notebook, then chain tests/timeits | starting a new LC question |
+| `/lc-tests-timeits` | Ask for Python/Java, then add language-appropriate Tests + Timeit cells | a solution was added |
 | `/lc-progress-sync` | Reconcile [PROGRESS.md](PROGRESS.md) against the notebooks | after adding problems, or to check for drift |
 
 ### Claude Code model guidance
