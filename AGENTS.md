@@ -22,7 +22,7 @@ than cleverness.
 ### b. <Approach>
 - Time: $O(...)$
 - Space: $O(...)$
-<solution cell(s) — variants lc_<num>b_i, lc_<num>b_ii, ...>
+<solution cell — lc_<num>b; a variant gets its own cell: lc_<num>b_i, lc_<num>b_ii, ...>
 ### c. <Approach>
 - Time: $O(...)$
 - Space: $O(...)$
@@ -36,6 +36,15 @@ than cleverness.
 - Each approach uses one Markdown cell: a `###` heading followed by `- Time:`
   and `- Space:` complexity bullets. `### Tests` and `### Timeit` are also
   always `###`.
+- **One approach per code cell**, as a top-level function/method, directly after
+  that approach's `###` heading. Never collect several approaches into a single
+  cell, and in Java never wrap them in a `class LC_<num>` — a wrapper stops
+  approaches being run or edited independently and forces each to be labelled by
+  an in-cell comment instead of its own heading. The only exception is a problem
+  whose API genuinely requires a stateful class (e.g. `LRUCache`); there the
+  registry uses `LC_<num>::lc_<num>a` instead of a lambda.
+- Do not restructure a user's solution cells to suit a harness or a preferred
+  style. If they diverge from this layout, say so and let the user decide.
 - Python functions and Java JShell methods are named `lc_<num><letter>`
   (variants: `_i`, `_ii`, ...).
 - No debug `print()`/`System.out.println()` calls left in solution cells.
@@ -50,7 +59,8 @@ inputs stay outside the guards so later cells can reuse them.
 These two cells are standardized and automated by the **`lc-tests-timeits`**
 skill in `.agents/skills/`. Invoke it when adding a new solution or when asked
 for tests/benchmarks. **`lc-new-problem`** emits the same Tests shape for a
-scaffold, so solving a stub never requires restructuring the harness. In short:
+scaffold — two TODO stubs (`a` and `b`) in their own cells by default — so
+solving a stub never requires restructuring the harness. In short:
 
 - Tests: build from two independent collections — a **registry** of named
   implementations (Python `fns_<num>`, Java `impls_<num>`), where adding an

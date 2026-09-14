@@ -36,31 +36,48 @@ when it does not exist; otherwise append the new problem.
 
 1. A divider, `## LC <num>` heading, and title. Include the LeetCode link when
    it was supplied in the copied prompt.
-2. An approach-placeholder Markdown cell with exactly this shape:
+2. **Two** approach placeholders by default — `a` and `b` — each a Markdown
+   cell with exactly this shape:
    ```markdown
    ### a. _(name your approach)_
    - Time: $O(?)$
    - Space: $O(?)$
    ```
-   These are placeholders for the user, not inferred hints.
-3. One language-appropriate TODO stub named `lc_<num>a`. Infer its signature
-   from the prompt. Its body must be visibly unfinished (`raise
+   ```markdown
+   ### b. _(name your approach)_
+   - Time: $O(?)$
+   - Space: $O(?)$
+   ```
+   These are placeholders for the user, not inferred hints. Most problems here
+   are studied through more than one approach, and scaffolding two establishes
+   the layout so adding `c` is an obvious copy. Scaffold more than two only if
+   the user asks.
+3. One language-appropriate TODO stub per placeholder — `lc_<num>a` and
+   `lc_<num>b` — each a top-level function/method in **its own code cell**,
+   directly after its own placeholder Markdown cell. Infer the signature from
+   the prompt; both stubs share it. Each body must be visibly unfinished (`raise
    NotImplementedError("TODO")` in Python or `UnsupportedOperationException("TODO")`
    in Java).
+
+   One approach per code cell is the repo's canonical layout, so the cells run
+   `### a.` → stub `a` → `### b.` → stub `b`. Approaches stay independently
+   runnable and are labelled by heading rather than by an in-cell comment. When
+   the user later adds `c`, it is one more heading plus one more cell. In Java
+   that means top-level JShell methods, never a `class LC_<num>` wrapper.
 4. `### Tests` and a guarded, reporting test cell, built from two independent
    collections so the user can extend it without a rewrite:
    - a **registry** of named implementations (Python `fns_<num>`, Java
-     `impls_<num>`) holding the single stub — adding an approach later is
+     `impls_<num>`) holding both stubs — adding a further approach is
      **one line**;
    - a **shared case table** (`tests_<num>`) of named cases that every
      registered implementation runs against.
 
    Loop registry × cases and report pass, fail, and exception outcomes per
-   case, ending with `Summary: N passed, M failed`. Never hardcode the stub's
-   name in the harness body, and never hold cases in parallel arrays kept in
+   case, ending with `Summary: N passed, M failed`. Never hardcode a stub name
+   in the harness body, and never hold cases in parallel arrays kept in
    index lockstep. Derive cases from the examples and relevant constraint
-   boundaries, and name each one. The harness calls the TODO stub, so it is
-   expected to report errors until the user replaces it.
+   boundaries, and name each one. The harness calls the TODO stubs, so it is
+   expected to report errors for both until the user replaces them.
 
    This is the same shape `lc-tests-timeits` finalizes later, so a solved
    scaffold needs new cases and a Timeit cell — not a restructured harness.
@@ -69,17 +86,18 @@ Set the Tests code cell metadata to `collapsed: true` and
 `jupyter.source_hidden: true` so it opens collapsed in compatible notebook
 frontends.
 
-Do not add `### Timeit`, a timing cell, additional approaches, or a solution.
+Do not add `### Timeit`, a timing cell, approaches beyond the two placeholders,
+or a solution.
 Do not invoke `lc-tests-timeits` for a scaffold: after a real solution is added,
 that skill finalizes the existing tests and adds benchmarks.
 
 ## Progress and editing
 
-Do not alter `PROGRESS.md`; a TODO stub and tests are not a completed pass.
+Do not alter `PROGRESS.md`; TODO stubs and tests are not a completed pass.
 After the user implements a solution, use `lc-tests-timeits` to add benchmarks
 and `lc-progress-sync` to reconcile the tracker.
 
 Follow `AGENTS.md` for notebook edits: use `nbformat` through `uv run`, retain
 unrelated cells and metadata, clear changed code-cell outputs, and validate the
 notebook before writing. Tell the user to run the notebook after they replace
-the TODO stub.
+the TODO stubs.

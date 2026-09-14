@@ -28,12 +28,23 @@ Every problem keeps this order:
 ### a. <Approach>
 - Time: $O(...)$
 - Space: $O(...)$
-<solution>
+<solution cell — one approach>
+### b. <Approach>
+- Time: $O(...)$
+- Space: $O(...)$
+<solution cell — one approach>
 ### Tests
 <reported tests>
 ### Timeit
 <short and stress benchmarks>
 ```
+
+Every approach is a **top-level function/method in its own code cell**, preceded
+by its own `###` heading. One cell per approach in both languages: never collect
+several approaches into a single cell, and in Java never wrap them in a
+`class LC_<num>` (see [references/java.md](references/java.md)). Approaches must
+stay independently runnable and editable, and labelled by heading rather than by
+an in-cell comment.
 
 - Build every Tests cell from two independent collections so approaches and
   cases grow separately:
@@ -48,6 +59,10 @@ Every problem keeps this order:
 - Include every implemented approach and variant. Register an approach that is
   still unfinished too: a failing row is useful signal. Never write or complete
   a solution body to make a row pass — the user owns the solutions.
+- Adapt the registry to the solution cells as the user wrote them; do not
+  restructure, merge, or re-wrap their solution cells to suit the harness. If
+  the cells diverge from the one-approach-per-cell layout above, say so and let
+  the user decide rather than rewriting them as a side effect.
 - When a scaffold already contains `### Tests`, update its existing test code
   cell in place; preserve useful cases and do not append a duplicate Tests
   heading or cell. Create Tests cells only when they are absent.

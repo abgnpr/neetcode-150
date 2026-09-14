@@ -30,11 +30,23 @@ Use top-level functions named `lc_<num><letter>`; descriptive suffixes already
 used by the notebook may be retained. Variants are `lc_<num><letter>_i`,
 `lc_<num><letter>_ii`, etc. Leave no debug `print()` calls.
 
-Skeleton example:
+Each approach goes in **its own code cell**, directly after that approach's
+`###` Markdown heading, so approaches stay independently runnable and are
+labelled by heading rather than by an in-cell comment. Do not collect several
+approaches into one cell or wrap them in a class.
+
+Scaffold two stubs by default, in two separate cells, sharing one signature:
 
 ```python
-def lc_<num>a_<slug>(...):
-    pass
+# cell after "### a."
+def lc_<num>a(...):
+    raise NotImplementedError("TODO")
+```
+
+```python
+# cell after "### b."
+def lc_<num>b(...):
+    raise NotImplementedError("TODO")
 ```
 
 ## Tests cell
@@ -44,7 +56,7 @@ add approaches without rewriting it. Keep both collections outside the guard.
 
 ```python
 # Registry — add one line per implementation.
-fns_<num> = [lc_<num>a]
+fns_<num> = [lc_<num>a, lc_<num>b]
 
 # Shared cases — every implementation runs against all of these.
 tests_<num> = [
@@ -87,5 +99,5 @@ else:
 Label each case with a trailing comment. Copy mutable inputs at the call site
 if a solution may mutate them, and adapt the comparison to the output type.
 
-Because the stub raises, every case reports 💥 ERROR until the user writes a
-real body. That is expected — do not soften the stub to make tests pass.
+Because both stubs raise, every case reports 💥 ERROR for each until the user
+writes real bodies. That is expected — do not soften a stub to make tests pass.

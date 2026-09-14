@@ -126,11 +126,16 @@ if (!RUN_TESTS) {
 
 ### Method references in the registry
 
-Match the reference to how the solution cell declares the method. Do not
-restructure the user's solution cell to fit a preferred style:
+Solutions are top-level JShell methods, one approach per code cell, so the
+registry entry is `input -> lc_<num>a(input)`.
 
-- Top-level JShell methods: `input -> lc_<num>a(input)`.
-- Methods on a wrapper class (e.g. `class LC_<num>`): `LC_<num>::lc_<num>a`.
+Do not wrap approaches in a `class LC_<num>` and do not restructure the user's
+solution cell into one. A wrapper forces every approach into a single cell,
+which means approaches can no longer be run or edited independently and each
+one has to be labelled in a comment instead of by its own `###` markdown
+heading. The only exception is a problem whose API genuinely requires a
+stateful class (e.g. LC 271's codec pair, `LRUCache`); there, use
+`LC_<num>::lc_<num>a`.
 
 Register every implemented approach and variant, including one that is still
 unfinished — a failing row is the signal the user wants. Never invent or

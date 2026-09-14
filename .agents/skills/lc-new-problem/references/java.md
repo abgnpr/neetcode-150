@@ -56,18 +56,33 @@ used the missing type. See `docs/java-notebooks.md`.
 
 ## Solution cells
 
-IJava accepts JShell top-level methods, so do not wrap each approach in a
-`Solution` class unless the problem API requires a stateful class. Name methods
-`lc_<num><letter>` and variants `lc_<num><letter>_i`,
+IJava accepts JShell top-level methods. Write each approach as a top-level
+method in **its own code cell**, directly after that approach's `###` Markdown
+heading. Name methods `lc_<num><letter>` and variants `lc_<num><letter>_i`,
 `lc_<num><letter>_ii`, etc.
 
-Skeleton example:
+Scaffold two stubs by default, in two separate cells, sharing one signature:
 
 ```java
+// cell after "### a."
 ReturnType lc_<num>a(ArgumentType input) {
     throw new UnsupportedOperationException("TODO");
 }
 ```
+
+```java
+// cell after "### b."
+ReturnType lc_<num>b(ArgumentType input) {
+    throw new UnsupportedOperationException("TODO");
+}
+```
+
+Do **not** wrap approaches in a `class LC_<num>` / `Solution` class. A wrapper
+forces every approach into one cell, so they can no longer be run or edited
+independently and each has to be labelled by an in-cell comment instead of its
+own `###` heading. The only exception is a problem whose API genuinely requires
+a stateful class (e.g. `LRUCache`, a codec pair); there, the registry uses
+`LC_<num>::lc_<num>a` instead of a lambda.
 
 Infer the real Java signature from the LeetCode problem. Use Java collections
 and primitive arrays naturally; do not mechanically translate Python types.
@@ -91,7 +106,8 @@ record NamedFn_<num>(String name, Fn_<num> fn) {}
 record TestCase_<num>(String label, InputType input, ResultType expected) {}
 
 var impls_<num> = List.of(
-    new NamedFn_<num>("lc_<num>a", input -> lc_<num>a(input))
+    new NamedFn_<num>("lc_<num>a", input -> lc_<num>a(input)),
+    new NamedFn_<num>("lc_<num>b", input -> lc_<num>b(input))
 );
 
 // Shared cases — every implementation runs against all of these.
@@ -148,5 +164,5 @@ Adapt to the problem:
 - `.clone()` array inputs at the call site so a mutating solution cannot
   corrupt later cases.
 
-Because the stub throws, every case reports 💥 ERROR until the user writes a
-real body. That is expected — do not soften the stub to make tests pass.
+Because both stubs throw, every case reports 💥 ERROR for each until the user
+writes real bodies. That is expected — do not soften a stub to make tests pass.

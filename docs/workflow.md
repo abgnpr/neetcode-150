@@ -16,9 +16,13 @@ pick a problem ─► scaffold ─► solve ─► tests + timeits ─► sync t
    row under **Weak patterns**.
 2. **Scaffold** — `lc-new-problem`: inserts the `## LC <num>` heading and approach
    cells into the right topic notebook (creating the notebook if the topic is new).
-3. **Solve** — write each approach as `lc_<num><letter>` with a time/space heading.
-   For guided reasoning, use the [Socratic Algorithm Coach](../coach/socratic-algo-coach.md)
-   following the [coaching guide](../coach/README.md).
+   Two placeholders and two TODO stubs (`a` and `b`) by default, each stub in its
+   own cell.
+3. **Solve** — write each approach as `lc_<num><letter>` in its own code cell,
+   under its own time/space heading. A third approach is one more heading plus
+   one more cell. For guided reasoning, use the
+   [Socratic Algorithm Coach](../coach/socratic-algo-coach.md) following the
+   [coaching guide](../coach/README.md).
 4. **Tests + Timeit** — `lc-tests-timeits`: the standard registry
    (`fns_<num>` / `impls_<num>`) plus shared `tests_<num>` case table, and a
    short-vs-stress benchmark block (`%timeit` in Python, warmups plus
@@ -56,7 +60,7 @@ the Markdown tracker; it does not need a notebook editing tool.
 
 | Skill | Does | Invoke when |
 |-------|------|-------------|
-| [`lc-new-problem`](../.agents/skills/lc-new-problem/SKILL.md) | Scaffolds heading + approach cells; creates the topic notebook if needed; hands off to tests/timeits | starting a new LC question or a new topic |
+| [`lc-new-problem`](../.agents/skills/lc-new-problem/SKILL.md) | Scaffolds heading + two approach cells; creates the topic notebook if needed; hands off to tests/timeits | starting a new LC question or a new topic |
 | [`lc-tests-timeits`](../.agents/skills/lc-tests-timeits/SKILL.md) | Adds the standardized Tests and Timeit cells | a solution is added, or tests/benchmarks are asked for |
 | [`lc-progress-sync`](../.agents/skills/lc-progress-sync/SKILL.md) | Reconciles PROGRESS.md against the notebooks | after adding problems, or to check the tracker hasn't drifted |
 

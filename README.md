@@ -48,7 +48,10 @@ Inside a notebook each problem follows a fixed layout:
 
 - `## LC <num>` — title (optionally linking to a `notes/` write-up)
 - `### a. / b. / c. ...` — one heading per approach, with time/space complexity,
-  followed by the solution cell(s). Function names are `lc_<num><letter>`.
+  each followed by a single solution cell holding that one approach as a
+  top-level function/method. Names are `lc_<num><letter>`. Keeping one approach
+  per cell means each can be run and edited on its own, labelled by its heading
+  rather than by an in-cell comment.
 - `### Tests` — a registry of every approach (`fns_<num>` in Python,
   `impls_<num>` in Java) and a shared `tests_<num>` case table run against each
   one. The two lists are independent, so adding an approach is one line.
@@ -136,15 +139,16 @@ below. Other agents can read the corresponding `SKILL.md` and follow its steps.
 
 | Command | Does | When |
 |---------|------|------|
-| `/lc-new-problem` | From a copied prompt, add approach/complexity placeholders, a TODO method, and collapsed Tests; never add a solution, Timeit, or progress tick | starting an unsolved LC question |
-| `/lc-tests-timeits` | Finalize the existing Tests cell and add a collapsed, language-appropriate Timeit cell without duplicating either | after replacing the TODO with a solution |
+| `/lc-new-problem` | From a copied prompt, add approach/complexity placeholders, two TODO stubs (`a` and `b`) in their own cells, and collapsed Tests; never add a solution, Timeit, or progress tick | starting an unsolved LC question |
+| `/lc-tests-timeits` | Finalize the existing Tests cell and add a collapsed, language-appropriate Timeit cell without duplicating either | after replacing the TODO stubs with solutions |
 | `/lc-progress-sync` | Reconcile [PROGRESS.md](PROGRESS.md) against completed notebook solutions | after tests and benchmarks are ready, or to check for drift |
 
 Typical usage:
 
 1. Paste the full problem and invoke `$lc-new-problem` in Codex or
    `/lc-new-problem` in Claude Code. Specify Python or Java.
-2. Fill in the approach name, time/space complexity, and TODO method yourself.
+2. Fill in the approach names, time/space complexity, and TODO stubs yourself.
+   Add a `### c.` heading plus one more cell for any further approach.
 3. Invoke `$lc-tests-timeits` or `/lc-tests-timeits` to finalize tests and add
    benchmarks.
 4. Run the notebook, then invoke `$lc-progress-sync` or `/lc-progress-sync` to
