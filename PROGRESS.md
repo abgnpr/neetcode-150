@@ -11,11 +11,11 @@ Patterns transfer between problems; this is how you find the patterns you keep m
 
 | Pass | Done |
 |------|------|
-| P1 | 5 / 146 | (+1 bonus outside the 150: LC 659)
-| P2 | 0 / 146 |
-| P3 | 0 / 146 |
+| P1 | 5 / 150 (+1 bonus outside the 150: LC 659) |
+| P2 | 0 / 150 |
+| P3 | 0 / 150 |
 
-Topics live one-notebook-per-topic. Started: **Arrays & Hashing** (Greedy notebook seeded with one bonus problem, LC 659).
+Topics live one-notebook-per-topic. Started: **Arrays & Hashing**.
 
 ## Arrays & Hashing
 
@@ -203,6 +203,10 @@ Topics live one-notebook-per-topic. Started: **Arrays & Hashing** (Greedy notebo
 | 494 | Target Sum | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 97 | Interleaving String | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 329 | Longest Increasing Path In a Matrix | ⬜ | ⬜ | ⬜ | | Hard | | | |
+| 115 | Distinct Subsequences | ⬜ | ⬜ | ⬜ | | Hard | | | |
+| 72 | Edit Distance | ⬜ | ⬜ | ⬜ | | Hard | | | |
+| 312 | Burst Balloons | ⬜ | ⬜ | ⬜ | | Hard | | | |
+| 10 | Regular Expression Matching | ⬜ | ⬜ | ⬜ | | Hard | | | |
 
 ## Greedy
 
@@ -292,6 +296,6 @@ Update after each session. Move a pattern here the moment a problem needs ⚠️
 - Bump the per-pass **Summary** counts as you go.
 
 > Source: echobash NeetCode 150 printable PDF (146 rows). Its 2-D DP section is
-> trimmed — the four standard NeetCode extras not listed here are Distinct
+> trimmed, so this tracker includes the four standard NeetCode extras — Distinct
 > Subsequences (115), Edit Distance (72), Burst Balloons (312), and Regular
-> Expression Matching (10). Add them if you want the full 150.
+> Expression Matching (10) — for the full 150.
