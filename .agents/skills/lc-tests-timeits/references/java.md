@@ -12,6 +12,40 @@ boolean RUN_TESTS = true;
 boolean RUN_TIMEITS = true;
 ```
 
+## Check the imports cell first
+
+Before writing any harness, scan the solution cells and the Tests/Timeit code
+you are about to add for types outside IJava's auto-imports. IJava 1.3.0 does
+not use JShell's default imports — its `ijava-jshell-init.jshell` sets exactly:
+
+```java
+java.util.*  java.io.*  java.math.*  java.net.*
+java.util.concurrent.*  java.util.prefs.*  java.util.regex.*
+```
+
+(plus implicit `java.lang.*`). Note what is **absent**: `java.util.stream` and
+`java.util.function`, both of which plain `jshell` does import by default — so
+a snippet that works in a terminal JShell can still fail in the notebook.
+
+`java.util.stream` is the usual miss in this repo — `Collectors`, `IntStream`,
+`Stream` — because `java.util.*` looks like it should cover them. Also common:
+`java.util.function` (`Function`, `BiFunction`) and `java.time`.
+
+Add any missing import to the existing imports cell rather than to the solution
+or Tests cell, and note why:
+
+```java
+// IJava auto-imports java.lang/util/io/math/net — but NOT java.util.stream.
+import java.util.stream.*;
+```
+
+This matters more than it looks. JShell rejects a whole class when any member
+has an unresolved dependency, so one missing import makes *every* approach fail
+at run time with `SPIResolutionException: resolution exception` and
+`Unresolved dependencies` — including correct methods that never touched the
+missing type. Catching it here costs one glance; missing it costs a full
+notebook run and a confusing error. See `docs/java-notebooks.md`.
+
 ## Shape: registry + shared case table
 
 Tests are built from two independent lists so approaches and cases grow

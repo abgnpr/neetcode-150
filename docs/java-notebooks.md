@@ -5,15 +5,24 @@ through JShell. The installed IJava kernel makes these packages available
 automatically:
 
 ```java
-java.lang.*
 java.util.*
 java.io.*
 java.math.*
 java.net.*
+java.util.concurrent.*
+java.util.prefs.*
+java.util.regex.*
 ```
 
-That is why types such as `List`, `ArrayList`, `HashMap`, `File`, `BigInteger`,
-and `URI` work without an explicit `import`.
+plus implicit `java.lang.*`. That is why types such as `List`, `ArrayList`,
+`HashMap`, `File`, `BigInteger`, `URI`, `ConcurrentHashMap`, and `Pattern` work
+without an explicit `import`.
+
+This list comes from IJava's own `ijava-jshell-init.jshell`, which **replaces**
+JShell's defaults rather than extending them. Two packages that plain `jshell`
+imports by default are missing here — `java.util.stream` and
+`java.util.function` — so a snippet that runs in a terminal JShell can still
+fail in a notebook.
 
 ## Imports still needed
 
