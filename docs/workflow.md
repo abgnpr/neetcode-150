@@ -19,8 +19,10 @@ pick a problem ─► scaffold ─► solve ─► tests + timeits ─► sync t
 3. **Solve** — write each approach as `lc_<num><letter>` with a time/space heading.
    For guided reasoning, use the [Socratic Algorithm Coach](../coach/socratic-algo-coach.md)
    following the [coaching guide](../coach/README.md).
-4. **Tests + Timeit** — `lc-tests-timeits`: standard `fns_<num>`/`tests_<num>`
-   block and a short-vs-stress `%timeit` block.
+4. **Tests + Timeit** — `lc-tests-timeits`: the standard registry
+   (`fns_<num>` / `impls_<num>`) plus shared `tests_<num>` case table, and a
+   short-vs-stress benchmark block (`%timeit` in Python, warmups plus
+   `System.nanoTime()` in Java).
 5. **Sync** — `lc-progress-sync`: ticks the pass column, flags `todo` stubs,
    recomputes Summary counts from the notebooks.
 6. **Note** (optional) — if something is surprising (e.g. big-O vs real runtime),
@@ -28,8 +30,9 @@ pick a problem ─► scaffold ─► solve ─► tests + timeits ─► sync t
    Keep per-problem coaching reflections in `coach/log/LC-<num>.md` and link them
    from the relevant tracker entry.
 
-Re-run the notebook top-to-bottom afterward to repopulate outputs — `%timeit` is a
-Jupyter magic and only runs inside the notebook.
+Re-run the notebook top-to-bottom afterward to repopulate outputs — Python
+`%timeit` is a Jupyter magic and Java cells need JShell, so both only run inside
+their notebook kernels.
 
 A run-config cell near the top defines `RUN_TESTS` and `RUN_TIMEITS` (both `True`).
 Every Tests cell obeys `RUN_TESTS`, every Timeit cell obeys `RUN_TIMEITS` — flip a
@@ -59,8 +62,8 @@ the Markdown tracker; it does not need a notebook editing tool.
 
 ## The tracker
 
-[PROGRESS.md](../PROGRESS.md) lists all 146 problems (echobash printable list),
-grouped by topic, with columns:
+[PROGRESS.md](../PROGRESS.md) lists all 150 problems, grouped by topic, with
+columns:
 
 `LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note`
 
@@ -71,9 +74,11 @@ grouped by topic, with columns:
 - **Pattern** — filled on solve, so repeated patterns become visible. When a
   pattern collects `⚠️`/`❌` rows, move it to **Weak patterns** and re-drill.
 
-The list is 146, not 150: the source PDF trims four 2-D DP problems (Distinct
+The source echobash PDF has 146 rows — it trims four 2-D DP problems (Distinct
 Subsequences 115, Edit Distance 72, Burst Balloons 312, Regular Expression
-Matching 10). Add them if you want the full set.
+Matching 10). Those are already added back, so the tracker covers the full 150.
+Problems outside the 150 (e.g. LC 659) are tracked as a bonus alongside the
+count, not inside the denominator.
 
 ## Topic → notebook naming
 

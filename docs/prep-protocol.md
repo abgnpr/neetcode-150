@@ -129,7 +129,7 @@ studies. Your actual method runs slower and varies by gear, so budget by gear:
 
 | Phase | Scope | Estimate |
 |-------|-------|----------|
-| P1, two-gear | all 146 | 3.5–5 months |
+| P1, two-gear | all 150 | 3.5–5 months |
 | P2 (spaced, mostly drill) | weak + 🧠 problems | +1.5–2 mo, overlapping |
 | P3 (timed, interview sim) | full set, fast | +1 month |
 | **Interview-ready** | — | **~6–7 months** |

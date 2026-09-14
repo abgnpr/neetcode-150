@@ -1,7 +1,7 @@
 # Java Tests + Timeit
 
 Use this reference only after Java has been selected. Java notebooks run on
-IJava/JShell and use top-level methods.
+IJava/JShell.
 
 ## Run config
 
@@ -12,59 +12,75 @@ boolean RUN_TESTS = true;
 boolean RUN_TIMEITS = true;
 ```
 
+## Shape: registry + shared case table
+
+Tests are built from two independent lists so approaches and cases grow
+separately:
+
+- `impls_<num>` — the registry. Adding an approach is **one line**.
+- `tests_<num>` — the shared case table. Every implementation runs against
+  every case, so cases stay identical across approaches.
+
+Never write a harness that hardcodes a single method name, and never keep cases
+in parallel arrays held in index lockstep — both force a rewrite when the user
+adds an approach.
+
 ## Tests
 
 Java method references need a functional interface matching the problem's
-signature. Use records/interfaces suffixed with the LC number so later problems
+signature. Suffix the interface and records with the LC number so later problems
 cannot invalidate earlier JShell declarations. Prefer a small problem-specific
-interface over `java.util.function` types, which are not imported by IJava 1.3.0.
-
-One-argument example:
+interface over `java.util.function` types, which are not imported by
+IJava 1.3.0.
 
 ```java
-interface Fn_<num><T, R> {
-    R apply(T input);
+// Registry — add one line per implementation.
+interface Fn_<num> {
+    ResultType apply(InputType input);
 }
 
-record NamedFn_<num><T, R>(String name, Fn_<num><T, R> fn) {}
-record TestCase_<num><T, R>(String label, T input, R expected) {}
+record NamedFn_<num>(String name, Fn_<num> fn) {}
+record TestCase_<num>(String label, InputType input, ResultType expected) {}
 
-var fns_<num> = List.of(
-    new NamedFn_<num><InputType, ResultType>("lc_<num>a", input -> lc_<num>a(input)),
-    new NamedFn_<num><InputType, ResultType>("lc_<num>b", input -> lc_<num>b(input))
+var impls_<num> = List.of(
+    new NamedFn_<num>("lc_<num>a", <ref to a>),
+    new NamedFn_<num>("lc_<num>b", <ref to b>)
 );
 
+// Shared cases — every implementation runs against all of these.
 var tests_<num> = List.of(
-    new TestCase_<num><InputType, ResultType>("basic", inputValue, expectedValue)
+    new TestCase_<num>("basic", inputValue, expectedValue)
 );
 
 if (!RUN_TESTS) {
     System.out.println("RUN_TESTS is off — skipping LC <num> tests");
 } else {
-    for (var namedFn : fns_<num>) {
-        System.out.println("\nTesting " + namedFn.name());
+    for (var impl : impls_<num>) {
+        System.out.printf("%nTesting %s%n", impl.name());
         int passed = 0;
         int failed = 0;
 
         for (int i = 0; i < tests_<num>.size(); i++) {
             var test = tests_<num>.get(i);
             try {
-                var result = namedFn.fn().apply(test.input());
+                var result = impl.fn().apply(test.input());
+
                 if (Objects.equals(result, test.expected())) {
                     passed++;
                     System.out.printf("  ✅ Test %d (%s): PASS%n", i + 1, test.label());
                 } else {
                     failed++;
                     System.out.printf(
-                        "  ❌ Test %d (%s): FAIL%n     Expected: %s%n     Got:      %s%n",
-                        i + 1, test.label(), test.expected(), result
+                        "  ❌ Test %d (%s): FAIL%n     Input:    %s%n     Expected: %s%n     Got:      %s%n",
+                        i + 1, test.label(), test.input(), test.expected(), result
                     );
                 }
             } catch (Exception error) {
                 failed++;
                 System.out.printf(
-                    "  💥 Test %d (%s): ERROR%n     %s: %s%n",
-                    i + 1, test.label(), error.getClass().getSimpleName(), error.getMessage()
+                    "  💥 Test %d (%s): ERROR%n     Input: %s%n     %s: %s%n",
+                    i + 1, test.label(), test.input(),
+                    error.getClass().getSimpleName(), error.getMessage()
                 );
             }
         }
@@ -74,22 +90,36 @@ if (!RUN_TESTS) {
 }
 ```
 
-Adapt the interface to the problem:
+### Method references in the registry
 
-- Define `Fn_<num>` with an `apply(...)` method for multiple arguments or
-  primitive-specialized signatures.
+Match the reference to how the solution cell declares the method. Do not
+restructure the user's solution cell to fit a preferred style:
+
+- Top-level JShell methods: `input -> lc_<num>a(input)`.
+- Methods on a wrapper class (e.g. `class LC_<num>`): `LC_<num>::lc_<num>a`.
+
+Register every implemented approach and variant, including one that is still
+unfinished — a failing row is the signal the user wants. Never invent or
+complete a method body to make a row pass.
+
+### Adapting
+
+- Define `Fn_<num>` with whatever `apply(...)` arity and primitive types the
+  problem needs; a `boolean`/`int[]` signature needs its own interface because
+  generics cannot hold primitives.
 - Use `Arrays.equals`/`Arrays.deepEquals` for array results; `Objects.equals`
-  does not compare array contents.
-- Clone arrays or copy mutable collections before each call if a solution may
-  mutate its input.
+  does not compare array contents. Use `Arrays.toString` when printing arrays.
+- `.clone()` array inputs (or copy mutable collections) at the call site so a
+  mutating approach cannot corrupt later cases.
 - Normalize unordered or multi-answer results before comparison.
-- For codec problems, store named encoder/decoder objects and test the round
-  trip.
+- For codec problems, register named encoder/decoder pairs in `impls_<num>` and
+  assert the round trip.
 
 ## Timeit
 
 IJava 1.3.0 does not provide IPython's `%timeit`. Use a warm-up loop and
-`System.nanoTime()` instead. Give helper names an LC suffix.
+`System.nanoTime()` instead. Give helper names an LC suffix, and iterate the
+same `impls_<num>` registry so benchmarks extend with no extra edit.
 
 ```java
 Object[] benchmarkSink_<num> = new Object[1];
@@ -102,31 +132,35 @@ double benchmark_<num>(Runnable action, int warmups, int iterations) {
 }
 
 InputType shortInput_<num> = ...;
+
+// Worst case: <why this is the worst case>.
 InputType stressInput_<num> = ...;
 
 if (!RUN_TIMEITS) {
     System.out.println("RUN_TIMEITS is off — skipping LC <num> timeits");
 } else {
-    for (var namedFn : fns_<num>) {
+    for (var impl : impls_<num>) {
         double shortNs = benchmark_<num>(
-            () -> benchmarkSink_<num>[0] = namedFn.fn().apply(shortInput_<num>),
+            () -> benchmarkSink_<num>[0] = impl.fn().apply(shortInput_<num>),
             1_000,
             10_000
         );
         double stressNs = benchmark_<num>(
-            () -> benchmarkSink_<num>[0] = namedFn.fn().apply(stressInput_<num>),
+            () -> benchmarkSink_<num>[0] = impl.fn().apply(stressInput_<num>),
             20,
             100
         );
         System.out.printf(
-            "%n--- %s ---%nshort: %,.1f ns/op%nstress: %,.1f ns/op%n",
-            namedFn.name(), shortNs, stressNs
+            "%n--- %s ---%nshort:  %,.1f ns/op%nstress: %,.1f ns/op%n",
+            impl.name(), shortNs, stressNs
         );
     }
 }
 ```
 
-Adjust warmups/iterations so the whole cell finishes promptly. If inputs are
-mutable, create a fresh copy inside the timed action and accept that copying is
-part of the measured operation, or document and measure setup separately. These
-numbers are lightweight comparisons, not JMH-quality JVM microbenchmarks.
+Build the stress input so no approach can early-exit (e.g. for a
+duplicate-detection problem, all-distinct values), and comment why. Adjust
+warmups/iterations so the whole cell finishes promptly. If inputs are mutable,
+create a fresh copy inside the timed action and accept that copying is part of
+the measured operation. These numbers are lightweight comparisons, not
+JMH-quality JVM microbenchmarks.

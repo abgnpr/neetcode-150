@@ -56,3 +56,81 @@ ReturnType lc_<num>a(ArgumentType input) {
 Infer the real Java signature from the LeetCode problem. Use Java collections
 and primitive arrays naturally; do not mechanically translate Python types.
 Leave no debug `System.out.println` calls in solution methods.
+
+## Tests cell
+
+Scaffold the harness in the registry + shared-case-table shape so the user can
+add approaches without rewriting it. Suffix the interface and records with the
+LC number so later problems cannot invalidate earlier JShell declarations.
+Prefer a small problem-specific interface over `java.util.function` types,
+which are not imported by IJava 1.3.0.
+
+```java
+// Registry — add one line per implementation.
+interface Fn_<num> {
+    ResultType apply(InputType input);
+}
+
+record NamedFn_<num>(String name, Fn_<num> fn) {}
+record TestCase_<num>(String label, InputType input, ResultType expected) {}
+
+var impls_<num> = List.of(
+    new NamedFn_<num>("lc_<num>a", input -> lc_<num>a(input))
+);
+
+// Shared cases — every implementation runs against all of these.
+var tests_<num> = List.of(
+    new TestCase_<num>("<case label>", inputValue, expectedValue)
+);
+
+if (!RUN_TESTS) {
+    System.out.println("RUN_TESTS is off — skipping LC <num> tests");
+} else {
+    for (var impl : impls_<num>) {
+        System.out.printf("%nTesting %s%n", impl.name());
+        int passed = 0;
+        int failed = 0;
+
+        for (int i = 0; i < tests_<num>.size(); i++) {
+            var test = tests_<num>.get(i);
+            try {
+                var result = impl.fn().apply(test.input());
+
+                if (Objects.equals(result, test.expected())) {
+                    passed++;
+                    System.out.printf("  ✅ Test %d (%s): PASS%n", i + 1, test.label());
+                } else {
+                    failed++;
+                    System.out.printf(
+                        "  ❌ Test %d (%s): FAIL%n     Input:    %s%n     Expected: %s%n     Got:      %s%n",
+                        i + 1, test.label(), test.input(), test.expected(), result
+                    );
+                }
+            } catch (Exception error) {
+                failed++;
+                System.out.printf(
+                    "  💥 Test %d (%s): ERROR%n     Input: %s%n     %s: %s%n",
+                    i + 1, test.label(), test.input(),
+                    error.getClass().getSimpleName(), error.getMessage()
+                );
+            }
+        }
+
+        System.out.printf("%nSummary: %d passed, %d failed%n", passed, failed);
+    }
+}
+```
+
+Adapt to the problem:
+
+- Give `Fn_<num>` whatever `apply(...)` arity and primitive types the signature
+  needs; generics cannot hold primitives, so e.g. a `boolean`/`int[]` problem
+  needs its own interface.
+- Use `Arrays.equals`/`Arrays.deepEquals` for array results and
+  `Arrays.toString` when printing them; `Objects.equals` does not compare array
+  contents.
+- `.clone()` array inputs at the call site so a mutating solution cannot
+  corrupt later cases.
+
+Because the stub throws, every case reports 💥 ERROR until the user writes a
+real body. That is expected — do not soften the stub to make tests pass.

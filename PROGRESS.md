@@ -220,7 +220,12 @@ Topics live one-notebook-per-topic. Started: **Arrays & Hashing**.
 | 1899 | Merge Triplets to Form Target Triplet | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 763 | Partition Labels | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 678 | Valid Parenthesis String | ⬜ | ⬜ | ⬜ | | Medium | | | |
-| 659 | Split Array into Consecutive Subsequences | ✅ | ⬜ | ⬜ | Greedy: freq + need counting | Medium | | | 🧠 [greedy invariants](coach/log/LC-659.md) — extra, sibling of LC 846 |
+
+**Bonus — outside the NeetCode 150** (not counted in the Summary totals):
+
+| LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
+|-----|-------|----|----|----|---------|------|-------|------|------|
+| 659 | Split Array into Consecutive Subsequences | ✅ | ⬜ | ⬜ | Greedy: freq + need counting | Medium | | | 🧠 [greedy invariants](coach/log/LC-659.md) — sibling of LC 846 |
 
 ## Intervals
 

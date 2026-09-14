@@ -15,8 +15,7 @@ weak-pattern index.
 .
 ├── notebooks/                 # one notebook per topic and language
 │   ├── <Topic>.ipynb          # Python
-│   ├── <Topic>.java.ipynb     # Java
-│   └── Scratchpad.java.ipynb
+│   └── <Topic>.java.ipynb     # Java
 ├── PROGRESS.md                # per-problem tracking & weak-pattern index
 ├── coach/                     # coaching prompt & per-problem session logs
 │   ├── README.md              # coaching entry point
@@ -24,7 +23,9 @@ weak-pattern index.
 │   └── log/                   # LC-<num>.md session notes
 ├── docs/                      # study workflow & prep guidance
 │   ├── workflow.md
-│   └── prep-protocol.md
+│   ├── prep-protocol.md
+│   ├── interview-coverage-boundary.md
+│   └── java-notebooks.md
 ├── notes/                     # deep-dive write-ups, linked from the notebooks
 │   └── lc-242-big-o-vs-reality.md
 ├── scripts/                   # uv-invoked setup and local-server helpers
@@ -48,8 +49,9 @@ Inside a notebook each problem follows a fixed layout:
 - `## LC <num>` — title (optionally linking to a `notes/` write-up)
 - `### a. / b. / c. ...` — one heading per approach, with time/space complexity,
   followed by the solution cell(s). Function names are `lc_<num><letter>`.
-- `### Tests` — a `fns_<num>` list of every approach and a `tests_<num>` list of
-  `(inputs..., expected)` cases reported against each function.
+- `### Tests` — a registry of every approach (`fns_<num>` in Python,
+  `impls_<num>` in Java) and a shared `tests_<num>` case table run against each
+  one. The two lists are independent, so adding an approach is one line.
 - `### Timeit` — short and large-input benchmarks for every approach (`%timeit`
   in Python; warmups plus `System.nanoTime()` in Java).
 
@@ -109,8 +111,8 @@ Jupyter server:
 uv run python scripts/java_notebook_server.py start
 ```
 
-It prints a unique localhost URL containing a short-lived token. In
-`notebooks/Scratchpad.java.ipynb`, select **Kernel** → **Select Another
+It prints a unique localhost URL containing a short-lived token. In any
+`<Topic>.java.ipynb` notebook, select **Kernel** → **Select Another
 Kernel...** → **Existing Jupyter Server...**, then paste that URL and choose
 **Java** from the server's kernel list.
 
@@ -150,14 +152,15 @@ Typical usage:
 
 ### Claude Code model guidance
 
-Set it with `/model` before invoking. Cheap model to *track*, Opus to *write*:
+Set it with `/model` before invoking. Cheap tier to *track*, top tier to
+*write* — pick whichever current model sits in each tier:
 
-| Task | Model |
-|------|-------|
-| `/lc-progress-sync` (mechanical reconcile) | Haiku 4.5 — or Sonnet 4.6 for extra care |
-| `/lc-new-problem` scaffolding | Sonnet 4.6 |
-| Writing solutions + tests/timeits | Opus 4.8 — the intelligence-sensitive part |
-| Hard problems (Hard DP, Advanced Graphs, Median of Two Sorted Arrays) | Fable 5 |
+| Task | Tier |
+|------|------|
+| `/lc-progress-sync` (mechanical reconcile) | fastest/cheapest — or mid-tier for extra care |
+| `/lc-new-problem` scaffolding | mid-tier |
+| Writing solutions + tests/timeits | most capable — the intelligence-sensitive part |
+| Hard problems (Hard DP, Advanced Graphs, Median of Two Sorted Arrays) | most capable, with extended thinking |
 
 ## Conventions for contributors
 

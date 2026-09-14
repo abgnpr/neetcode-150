@@ -47,10 +47,23 @@ when it does not exist; otherwise append the new problem.
    from the prompt. Its body must be visibly unfinished (`raise
    NotImplementedError("TODO")` in Python or `UnsupportedOperationException("TODO")`
    in Java).
-4. `### Tests` and a guarded, reporting test cell. Derive cases from the
-   examples and relevant constraint boundaries; name each case and report pass,
-   fail, and exception outcomes. The test harness may call the TODO stub, so it
-   is expected to report an error until the user replaces the stub.
+4. `### Tests` and a guarded, reporting test cell, built from two independent
+   collections so the user can extend it without a rewrite:
+   - a **registry** of named implementations (Python `fns_<num>`, Java
+     `impls_<num>`) holding the single stub — adding an approach later is
+     **one line**;
+   - a **shared case table** (`tests_<num>`) of named cases that every
+     registered implementation runs against.
+
+   Loop registry × cases and report pass, fail, and exception outcomes per
+   case, ending with `Summary: N passed, M failed`. Never hardcode the stub's
+   name in the harness body, and never hold cases in parallel arrays kept in
+   index lockstep. Derive cases from the examples and relevant constraint
+   boundaries, and name each one. The harness calls the TODO stub, so it is
+   expected to report errors until the user replaces it.
+
+   This is the same shape `lc-tests-timeits` finalizes later, so a solved
+   scaffold needs new cases and a Timeit cell — not a restructured harness.
 
 Set the Tests code cell metadata to `collapsed: true` and
 `jupyter.source_hidden: true` so it opens collapsed in compatible notebook

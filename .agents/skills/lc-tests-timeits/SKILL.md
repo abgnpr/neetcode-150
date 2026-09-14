@@ -35,7 +35,19 @@ Every problem keeps this order:
 <short and stress benchmarks>
 ```
 
-- Include every implemented approach and variant.
+- Build every Tests cell from two independent collections so approaches and
+  cases grow separately:
+  - a **registry** of named implementations (Python `fns_<num>`, Java
+    `impls_<num>`) where adding an approach is **one line**;
+  - a **shared case table** (`tests_<num>`) that every implementation is run
+    against, so cases stay identical across approaches.
+  Loop registry × cases. Never hardcode a single implementation name in the
+  harness, and never hold cases in parallel arrays kept in index lockstep —
+  both force a rewrite when the user adds an approach. The Timeit cell iterates
+  the same registry, so it extends with no extra edit.
+- Include every implemented approach and variant. Register an approach that is
+  still unfinished too: a failing row is useful signal. Never write or complete
+  a solution body to make a row pass — the user owns the solutions.
 - When a scaffold already contains `### Tests`, update its existing test code
   cell in place; preserve useful cases and do not append a duplicate Tests
   heading or cell. Create Tests cells only when they are absent.
@@ -51,6 +63,7 @@ Every problem keeps this order:
 - Default `RUN_TESTS` and `RUN_TIMEITS` to enabled in the notebook-wide config.
 - Use tiny and large/stress inputs. Keep stress around `n=1000` when a
   quadratic approach exists, with the answer at the worst-case position.
+  Build stress inputs so no approach can early-exit, and comment why.
 - Remove debug output from solution cells before adding the harness.
 - Set the Tests and Timeit code-cell metadata to `collapsed: true` and
   `jupyter.source_hidden: true` so they open collapsed in compatible notebook

@@ -9,7 +9,7 @@ and benchmarks maintained here.
 
 | Interview ground | Home | Practice format |
 |---|---|---|
-| Algorithms and data structures | `~/Programs/neetcode-150` | Python notebooks, multiple approaches, complexity, tests, `%timeit` |
+| Algorithms and data structures | `~/Programs/neetcode-150` | Python and Java notebooks, multiple approaches, complexity, tests, benchmarks |
 | Java language and assessment fluency | `~/Programs/learning-java` | Self-testing Java challenges and concurrency stations |
 | Low-level design and machine coding | `~/Programs/learning-lld` | Language-neutral contracts with a Java implementation lane |
 | System design | `~/Programs/learning-system-design` | Architecture method, fundamentals, and design problems |

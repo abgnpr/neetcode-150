@@ -42,9 +42,16 @@ and `generated: todo` markers are not done — flag them instead.
    - Leave **Solo?** exactly as the user set it — never fabricate it.
    - Fill **Pattern**/**Diff** only if obvious and currently blank.
 
-3. **Recompute the Summary** table — count `✅` per pass column across all tables
-   and write `P1 <n> / 146`, `P2 ...`, `P3 ...`. Update the "Started:" topic line
-   to list topics that have any solved problem.
+3. **Recompute the Summary** table — count `✅` per pass column across the
+   per-topic mainline tables and write `P1 <n> / 150`, `P2 ...`, `P3 ...`.
+   Exclude from the count:
+   - the **Cold re-derive log**, which repeats LC numbers already counted;
+   - any **Bonus — outside the NeetCode 150** subtable, which follows its
+     topic's mainline table. Tally those separately and append them to the P1
+     cell as `(+<n> bonus outside the 150: LC <nums>)`.
+
+   Update the "Started:" topic line to list topics that have any solved problem,
+   bonus-only topics included.
 
 4. **Report a diff**: which rows changed, which `todo` stubs remain, and any LC
    number in a notebook that's missing from `PROGRESS.md` (or vice-versa).
@@ -53,5 +60,9 @@ and `generated: todo` markers are not done — flag them instead.
 
 - Objective only: a row changes because the notebook proves it, not by guess.
 - Never overwrite the user's **Solo?** or a higher pass they've already ticked.
-- The tracker has 146 rows (echobash list). If a notebook has an LC not in the
-  table, surface it — don't silently add unless asked.
+- The tracker's mainline is the NeetCode 150: the echobash printable list
+  (146 rows) plus four 2-D DP extras (115, 72, 312, 10). Problems outside that
+  set live in a **Bonus — outside the NeetCode 150** subtable under their topic
+  and never enter the denominator. If a notebook has an LC not in any table,
+  surface it — don't silently add unless asked. When the user calls a problem a
+  bonus, move its row into that topic's bonus subtable rather than deleting it.

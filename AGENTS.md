@@ -49,13 +49,19 @@ inputs stay outside the guards so later cells can reuse them.
 
 These two cells are standardized and automated by the **`lc-tests-timeits`**
 skill in `.agents/skills/`. Invoke it when adding a new solution or when asked
-for tests/benchmarks. In short:
+for tests/benchmarks. **`lc-new-problem`** emits the same Tests shape for a
+scaffold, so solving a stub never requires restructuring the harness. In short:
 
-- Tests: keep every variant and named edge case in typed/language-appropriate
-  collections; loop implementations × cases, **report** ✅ PASS / ❌ FAIL /
-  💥 ERROR, and end with `Summary: N passed, M failed`. Never assert. Normalize
-  multi-answer outputs; use content equality for Java arrays.
-- Timeit: define short and large/stress inputs. Python uses `%timeit`; Java uses
+- Tests: build from two independent collections — a **registry** of named
+  implementations (Python `fns_<num>`, Java `impls_<num>`), where adding an
+  approach is one line, and a **shared case table** (`tests_<num>`) every
+  implementation runs against. Loop registry × cases, **report** ✅ PASS /
+  ❌ FAIL / 💥 ERROR, and end with `Summary: N passed, M failed`. Never assert.
+  Never hardcode one implementation name in the harness or keep cases in
+  parallel index-locked arrays. Normalize multi-answer outputs; use content
+  equality for Java arrays.
+- Timeit: iterate the same registry so benchmarks extend with no extra edit.
+  Define short and large/stress inputs. Python uses `%timeit`; Java uses
   warmups plus `System.nanoTime()` because IJava does not provide IPython's
   timing magic. Cap stress size so quadratic solutions do not hang (~n=1000,
   answer at the worst-case position).
