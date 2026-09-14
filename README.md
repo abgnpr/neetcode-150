@@ -49,9 +49,12 @@ Inside a notebook each problem follows a fixed layout:
 - `### a. / b. / c. ...` — one heading per approach, with time/space complexity,
   followed by the solution cell(s). Function names are `lc_<num><letter>`.
 - `### Tests` — a `fns_<num>` list of every approach and a `tests_<num>` list of
-  `(inputs..., expected)` cases asserted against each function.
+  `(inputs..., expected)` cases reported against each function.
 - `### Timeit` — short and large-input benchmarks for every approach (`%timeit`
   in Python; warmups plus `System.nanoTime()` in Java).
+
+Tests and Timeit code cells are collapsed by default in compatible notebook
+frontends; expand them when you want to inspect or edit the harness.
 
 A run-config cell near the top of each notebook defines `RUN_TESTS` and
 `RUN_TIMEITS` (both `True` by default). Every Tests cell obeys `RUN_TESTS` and
@@ -131,9 +134,19 @@ below. Other agents can read the corresponding `SKILL.md` and follow its steps.
 
 | Command | Does | When |
 |---------|------|------|
-| `/lc-new-problem` | Ask for Python/Java, scaffold into its language-specific topic notebook, then chain tests/timeits | starting a new LC question |
-| `/lc-tests-timeits` | Ask for Python/Java, then add language-appropriate Tests + Timeit cells | a solution was added |
-| `/lc-progress-sync` | Reconcile [PROGRESS.md](PROGRESS.md) against the notebooks | after adding problems, or to check for drift |
+| `/lc-new-problem` | From a copied prompt, add approach/complexity placeholders, a TODO method, and collapsed Tests; never add a solution, Timeit, or progress tick | starting an unsolved LC question |
+| `/lc-tests-timeits` | Finalize the existing Tests cell and add a collapsed, language-appropriate Timeit cell without duplicating either | after replacing the TODO with a solution |
+| `/lc-progress-sync` | Reconcile [PROGRESS.md](PROGRESS.md) against completed notebook solutions | after tests and benchmarks are ready, or to check for drift |
+
+Typical usage:
+
+1. Paste the full problem and invoke `$lc-new-problem` in Codex or
+   `/lc-new-problem` in Claude Code. Specify Python or Java.
+2. Fill in the approach name, time/space complexity, and TODO method yourself.
+3. Invoke `$lc-tests-timeits` or `/lc-tests-timeits` to finalize tests and add
+   benchmarks.
+4. Run the notebook, then invoke `$lc-progress-sync` or `/lc-progress-sync` to
+   update the shared tracker.
 
 ### Claude Code model guidance
 

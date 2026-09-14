@@ -1,96 +1,72 @@
 ---
 name: lc-new-problem
-description: Scaffold a new Python or Java LeetCode problem into the correct topic notebook in neetcode-150, then add language-appropriate Tests and Timeit cells. Use when adding, starting, or scaffolding an LC question or topic notebook.
+description: Scaffold an unsolved Python or Java LeetCode problem from a copied prompt, adding only TODO solution skeletons and test cases. Use when starting a new practice problem; do not use to implement a solution.
 ---
 
 # LC New Problem Scaffold
 
-Create a fresh LeetCode question in the correct language-specific topic
-notebook, matching the repository layout, then hand off to `lc-tests-timeits`.
+Create a language-specific practice scaffold. The user owns the solution: never
+provide an algorithm, approach name, complexity analysis, or working method
+body.
 
-## Establish the language first
+## Required inputs
 
-Language is a required input. If the current request does not explicitly choose
-**Java** or **Python**, ask the user which one to use and wait for the answer
-before editing. Do not infer it from the active notebook, existing solutions, or
-the language used for the previous problem. Do not ask again when the user
-already chose a language in the current request.
+- A copied LeetCode prompt, including its LC number, title, examples, and
+  constraints when available.
+- Language: Java or Python. Ask when it is not explicit.
 
-After the language is established, read exactly one scaffold reference:
+Use the matching `PROGRESS.md` topic. Check the target-language notebook for an
+existing `## LC <num>` heading and stop rather than duplicate it. An
+implementation in the other language is allowed.
+
+After selecting the language, read exactly one reference:
 
 - Python: [references/python.md](references/python.md)
 - Java: [references/java.md](references/java.md)
 
-## Other inputs
+## Notebook location
 
-- **LC number** and **title**.
-- **Topic** — use the matching `PROGRESS.md` section.
-- **Approaches** — at least one name with time/space complexity unless the user
-  requests skeleton mode.
+All topic notebooks live under `notebooks/`. Convert the topic to Title Case
+and replace `&` and `/` with `and`. For example, Arrays & Hashing uses
+`notebooks/Arrays and Hashing.ipynb` for Python and
+`notebooks/Arrays and Hashing.java.ipynb` for Java. Create the target notebook
+when it does not exist; otherwise append the new problem.
 
-Check `PROGRESS.md` and the target-language notebook before editing. An LC
-problem already present in the target-language notebook is a duplicate: stop
-and report it. The same problem in the other language is allowed.
+## What to add
 
-## Topic notebook names
-
-All topic notebooks live in `notebooks/`. Convert the topic to Title Case and
-replace `&` and `/` with `and`:
-
-| Topic | Python | Java |
-|---|---|---|
-| Arrays & Hashing | `notebooks/Arrays and Hashing.ipynb` | `notebooks/Arrays and Hashing.java.ipynb` |
-| Heap / Priority Queue | `notebooks/Heap and Priority Queue.ipynb` | `notebooks/Heap and Priority Queue.java.ipynb` |
-| Two Pointers | `notebooks/Two Pointers.ipynb` | `notebooks/Two Pointers.java.ipynb` |
-| 1-D DP | `notebooks/1-D DP.ipynb` | `notebooks/1-D DP.java.ipynb` |
-
-Use the same rule for other topics. Append when the target notebook exists;
-otherwise create it using the selected language reference.
-
-## Shared per-problem layout
-
-Append cells in this order:
-
-1. Markdown heading:
+1. A divider, `## LC <num>` heading, and title. Include the LeetCode link when
+   it was supplied in the copied prompt.
+2. An approach-placeholder Markdown cell with exactly this shape:
    ```markdown
-   ---
-
-   ## LC <num>
-
-   <Title> — [optional Note](../notes/lc-<num>-...md)
+   ### a. _(name your approach)_
+   - Time: $O(?)$
+   - Space: $O(?)$
    ```
-2. For each approach, one Markdown cell:
-   ```markdown
-   ### <letter>. <Approach>
-   - Time: $O(...)$
-   - Space: $O(...)$
-   ```
-   followed by its solution code cell. Use `_i`, `_ii`, etc. for variants.
-3. `### Tests`, a language-appropriate test cell, `### Timeit`, and a
-   language-appropriate benchmark cell by following `lc-tests-timeits`.
+   These are placeholders for the user, not inferred hints.
+3. One language-appropriate TODO stub named `lc_<num>a`. Infer its signature
+   from the prompt. Its body must be visibly unfinished (`raise
+   NotImplementedError("TODO")` in Python or `UnsupportedOperationException("TODO")`
+   in Java).
+4. `### Tests` and a guarded, reporting test cell. Derive cases from the
+   examples and relevant constraint boundaries; name each case and report pass,
+   fail, and exception outcomes. The test harness may call the TODO stub, so it
+   is expected to report an error until the user replaces the stub.
 
-Use notebook-relative `../notes/...` links because notebooks are under
-`notebooks/`.
+Set the Tests code cell metadata to `collapsed: true` and
+`jupyter.source_hidden: true` so it opens collapsed in compatible notebook
+frontends.
 
-## Skeleton mode
+Do not add `### Timeit`, a timing cell, additional approaches, or a solution.
+Do not invoke `lc-tests-timeits` for a scaffold: after a real solution is added,
+that skill finalizes the existing tests and adds benchmarks.
 
-When the user asks only for headings and empty solution cells:
+## Progress and editing
 
-- Add the problem heading.
-- Add `### a.` (and further requested bare approach headings).
-- Add language-appropriate TODO stubs from the selected reference.
-- Skip Tests/Timeit and offer `lc-tests-timeits` after implementations exist.
+Do not alter `PROGRESS.md`; a TODO stub and tests are not a completed pass.
+After the user implements a solution, use `lc-tests-timeits` to add benchmarks
+and `lc-progress-sync` to reconcile the tracker.
 
-## Notebook editing
-
-Follow `AGENTS.md`. Codex and other agents use Python `nbformat` through
-`uv run`; preserve cell IDs, metadata, ordering, unrelated outputs, and validate
-before writing. Clear outputs/execution counts only for changed code cells.
-
-## After scaffolding
-
-1. Apply `lc-tests-timeits` using the already-selected language; do not ask the
-   language a second time within this chained workflow.
-2. Update the problem's `PROGRESS.md` row. A solution in either language counts
-   for the same pass; never double-count a Python and Java implementation.
-3. Tell the user to re-run the notebook to populate outputs.
+Follow `AGENTS.md` for notebook edits: use `nbformat` through `uv run`, retain
+unrelated cells and metadata, clear changed code-cell outputs, and validate the
+notebook before writing. Tell the user to run the notebook after they replace
+the TODO stub.
