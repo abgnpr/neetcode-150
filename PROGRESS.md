@@ -11,7 +11,7 @@ Patterns transfer between problems; this is how you find the patterns you keep m
 
 | Pass | Done |
 |------|------|
-| P1 | 7 / 150 (+1 bonus outside the 150: LC 659) |
+| P1 | 8 / 150 (+1 bonus outside the 150: LC 659) |
 | P2 | 0 / 150 |
 | P3 | 0 / 150 |
 
@@ -28,7 +28,7 @@ Topics live one-notebook-per-topic. Started: **Arrays & Hashing**, **Greedy** (b
 | 347 | Top K Frequent Elements | ✅ | ⬜ | ⬜ | Heap / Bucket Sort | Medium | | | heap variant (b) still todo |
 | 271 | Encode and Decode Strings | ✅ | ⬜ | ⬜ | Length-prefix encoding | Medium | | | 🧠 [protocol design](coach/log/LC-271.md) — self-describing format |
 | 238 | Product of Array Except Self | ✅ | ⬜ | ⬜ | Prefix / suffix products | Medium | | | |
-| 36 | Valid Sudoku | ⬜ | ⬜ | ⬜ | | Medium | | | approaches (a), (b) still TODO |
+| 36 | Valid Sudoku | ✅ | ⬜ | ⬜ | Hash sets per row, column, and sub-box | Medium | | | |
 | 128 | Longest Consecutive Sequence | ⬜ | ⬜ | ⬜ | | Medium | | | |
 
 ## Two Pointers

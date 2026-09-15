@@ -28,6 +28,7 @@ STATE_FILE = REPO_ROOT / ".jupyter-java-server" / "server.json"
 
 @dataclass(frozen=True)
 class Action:
+    icon: str
     label: str
     detail: str
     command: tuple[str, ...] | None
@@ -35,22 +36,33 @@ class Action:
 
 ACTIONS = (
     Action(
+        "▶",
         "Start Java Jupyter server",
         "Start the project-local server with IJava enabled.",
         ("uv", "run", "python", "scripts/java_notebook_server.py", "start"),
     ),
     Action(
+        "●",
         "Server status",
         "Print the connection URL when the server is running.",
         ("uv", "run", "python", "scripts/java_notebook_server.py", "status"),
     ),
     Action(
+        "■",
         "Stop Java Jupyter server",
         "Stop only this repository's project-local server.",
         ("uv", "run", "python", "scripts/java_notebook_server.py", "stop"),
     ),
-    Action("Quit", "Leave this menu.", None),
+    Action("×", "Quit", "Leave this menu.", None),
 )
+
+
+APP_TITLE = "NEETCODE 150"
+APP_SUBTITLE = "JAVA NOTEBOOK LAB"
+ANSI_RESET = "\033[0m"
+ANSI_CYAN = "\033[38;5;45m"
+ANSI_GREEN = "\033[38;5;82m"
+ANSI_MUTED = "\033[38;5;245m"
 
 
 def process_is_running(pid: int) -> bool:
@@ -86,10 +98,10 @@ def process_is_running(pid: int) -> bool:
     return True
 
 
-def server_summary() -> str:
-    """Return a quick state-file summary; the Status action remains authoritative."""
+def server_state() -> tuple[str, str]:
+    """Return a compact status label and detail from the local state file."""
     if not STATE_FILE.exists():
-        return "Java Jupyter server: not running"
+        return "OFFLINE", "Java Jupyter server is not running"
     try:
         state = json.loads(STATE_FILE.read_text())
         pid = state["pid"]
@@ -97,14 +109,21 @@ def server_summary() -> str:
         if not isinstance(pid, int) or not isinstance(port, int) or not process_is_running(pid):
             raise ValueError("invalid or stale server state")
     except (KeyError, ValueError, OSError, json.JSONDecodeError):
-        return "Java Jupyter server: state is stale or unavailable"
-    return f"Java Jupyter server: running on port {port} (PID {pid})"
+        return "UNKNOWN", "Server state is stale or unavailable"
+    return "ONLINE", f"Listening on port {port}  •  PID {pid}"
+
+
+def server_summary() -> str:
+    """Return a one-line state summary; the Status action remains authoritative."""
+    status, detail = server_state()
+    return f"{status}  •  {detail}"
 
 
 def execute_action(action: Action) -> str:
     """Run an existing helper script and keep its normal output visible."""
     assert action.command is not None
-    print(f"\n== {action.label} ==")
+    rule = "─" * 64
+    print(f"\n{rule}\n  {action.icon}  {action.label}\n{rule}\n")
     try:
         completed = subprocess.run(action.command, cwd=REPO_ROOT, check=False)
     except OSError as error:
@@ -112,7 +131,7 @@ def execute_action(action: Action) -> str:
     else:
         status = "completed" if completed.returncode == 0 else f"exit {completed.returncode}"
         result = f"{action.label}: {status}"
-    print(result)
+    print(f"\n{rule}\n  {result}\n{rule}\n")
     return result
 
 
@@ -126,7 +145,8 @@ def wait_for_return() -> None:
 def fzf_entries() -> str:
     """Encode menu actions so fzf displays text while returning a stable index."""
     return "\n".join(
-        f"{index}\t{action.label} — {action.detail}" for index, action in enumerate(ACTIONS)
+        f"{index}\t{action.icon}  {action.label}\t{action.detail}"
+        for index, action in enumerate(ACTIONS)
     )
 
 
@@ -134,26 +154,33 @@ def run_fzf_menu() -> bool:
     """Run the fzf menu, returning False only when fzf itself cannot run."""
     last_result = ""
     while True:
-        header = server_summary()
+        status, detail = server_state()
+        header = f"  {status}  •  {detail}"
         if last_result:
-            header = f"{header}  |  {last_result}"
+            header = f"{header}\n  {last_result}"
         try:
             completed = subprocess.run(
                 [
                     "fzf",
-                    "--height=12",
-                    "--reverse",
+                    "--height=70%",
+                    "--min-height=16",
+                    "--layout=reverse",
                     "--no-multi",
-                    "--info=inline",
-                    "--pointer=›",
-                    "--prompt=NeetCode 150 › ",
+                    "--no-sort",
+                    "--info=hidden",
+                    "--pointer=▸",
+                    "--prompt=  Choose an action  › ",
+                    "--border=rounded",
+                    f"--border-label= {APP_TITLE} · {APP_SUBTITLE} ",
+                    "--padding=1,2",
+                    "--color=border:#00d7d7,label:#00d7d7,prompt:#00d7d7,pointer:#5fff87,hl:#5fff87,header:#a8a8a8",
                     f"--header={header}",
                     "--delimiter=\t",
-                    "--with-nth=2..",
+                    "--with-nth=2,3",
                 ],
                 cwd=REPO_ROOT,
                 input=fzf_entries(),
-                capture_output=True,
+                stdout=subprocess.PIPE,
                 text=True,
                 check=False,
             )
@@ -177,48 +204,113 @@ def run_fzf_menu() -> bool:
         wait_for_return()
 
 
-def section_for(index: int) -> str | None:
-    if index == 0:
-        return "Jupyter server"
-    if index == len(ACTIONS) - 1:
-        return ""
-    return None
-
-
 if os.name != "nt":
 
-    def add_line(screen: curses.window, row: int, text: str, attributes: int = 0) -> None:
+    COLOR_ACCENT = 1
+    COLOR_SUCCESS = 2
+    COLOR_WARNING = 3
+    COLOR_MUTED = 4
+
+
+    def initialize_colors() -> None:
+        if not curses.has_colors():
+            return
+        curses.start_color()
+        try:
+            curses.use_default_colors()
+        except curses.error:
+            pass
+        background = -1
+        try:
+            curses.init_pair(COLOR_ACCENT, curses.COLOR_CYAN, background)
+            curses.init_pair(COLOR_SUCCESS, curses.COLOR_GREEN, background)
+            curses.init_pair(COLOR_WARNING, curses.COLOR_YELLOW, background)
+            curses.init_pair(COLOR_MUTED, curses.COLOR_WHITE, background)
+        except curses.error:
+            pass
+
+    def add_line(
+        screen: curses.window, row: int, text: str, attributes: int = 0, column: int = 0
+    ) -> None:
         """Write one clipped line without failing on narrow terminal windows."""
         height, width = screen.getmaxyx()
-        if 0 <= row < height and width > 1:
-            screen.addnstr(row, 0, text, width - 1, attributes)
+        if 0 <= row < height and 0 <= column < width - 1:
+            try:
+                screen.addnstr(row, column, text, width - column - 1, attributes)
+            except curses.error:
+                pass
+
+
+    def color(pair: int) -> int:
+        return curses.color_pair(pair) if curses.has_colors() else 0
 
 
     def draw_curses(screen: curses.window, selected: int, last_result: str) -> None:
         screen.erase()
-        add_line(screen, 0, "NeetCode 150", curses.A_BOLD)
-        add_line(screen, 1, server_summary())
-        add_line(screen, 3, "↑/↓ select  •  Enter run  •  r refresh  •  q/Esc quit")
+        height, width = screen.getmaxyx()
+        if width < 40 or height < 19:
+            add_line(screen, 0, APP_TITLE, curses.A_BOLD | color(COLOR_ACCENT))
+            add_line(screen, 2, "Terminal is too small for the menu.")
+            add_line(screen, 3, "Resize to at least 40 × 19.  Press q to quit.", curses.A_DIM)
+            screen.refresh()
+            return
+        panel_width = min(76, max(36, width - 4))
+        left = max(0, (width - panel_width) // 2)
+        inner = panel_width - 2
+        accent = color(COLOR_ACCENT)
+        muted = color(COLOR_MUTED) | curses.A_DIM
 
-        row = 5
+        add_line(screen, 1, "╭" + "─" * inner + "╮", accent, left)
+        title = f"  ◆  {APP_TITLE}"
+        subtitle = APP_SUBTITLE
+        gap = max(1, inner - len(title) - len(subtitle) - 2)
+        add_line(screen, 2, f"│{title}{' ' * gap}{subtitle}  │", curses.A_BOLD, left)
+        add_line(screen, 3, "├" + "─" * inner + "┤", accent, left)
+
+        status, detail = server_state()
+        status_color = color(COLOR_SUCCESS if status == "ONLINE" else COLOR_WARNING)
+        add_line(screen, 4, "│", accent, left)
+        add_line(screen, 4, f"  ● {status}", status_color | curses.A_BOLD, left + 1)
+        add_line(screen, 4, f"•  {detail}", muted, left + 16)
+        add_line(screen, 4, "│", accent, left + panel_width - 1)
+        add_line(screen, 5, "├" + "─" * inner + "┤", accent, left)
+        add_line(screen, 6, "│  SERVER CONTROL", accent | curses.A_BOLD, left)
+        add_line(screen, 6, "│", accent, left + panel_width - 1)
+
+        row = 7
         for index, action in enumerate(ACTIONS):
-            section = section_for(index)
-            if section is not None:
-                row += 1
-                if section:
-                    add_line(screen, row, section, curses.A_BOLD)
-                    row += 1
-            prefix = "› " if index == selected else "  "
-            attributes = curses.A_REVERSE if index == selected else 0
-            add_line(screen, row, f"{prefix}{action.label}", attributes)
+            is_selected = index == selected
+            marker = "▸" if is_selected else " "
+            attributes = (curses.A_BOLD | accent) if is_selected else 0
+            if action.command is None and not is_selected:
+                attributes |= muted
+            add_line(screen, row, "│", accent, left)
+            add_line(
+                screen,
+                row,
+                f" {marker}  {action.icon}  {action.label}",
+                attributes,
+                left + 1,
+            )
+            add_line(screen, row, "│", accent, left + panel_width - 1)
             row += 1
-            if index == selected:
-                add_line(screen, row, f"    {action.detail}")
-                row += 1
+            add_line(screen, row, "│", accent, left)
+            detail_text = f"       {action.detail}" if is_selected else ""
+            add_line(screen, row, detail_text, muted, left + 1)
+            add_line(screen, row, "│", accent, left + panel_width - 1)
+            row += 1
 
-        height, _ = screen.getmaxyx()
-        if last_result:
-            add_line(screen, height - 2, last_result)
+        add_line(screen, row, "├" + "─" * inner + "┤", accent, left)
+        footer = (
+            "  ↑↓ / jk  Navigate    Enter  Select    r  Refresh    q  Quit"
+            if inner >= 62
+            else "  ↑↓ Move   Enter Select   r Refresh   q Quit"
+        )
+        add_line(screen, row + 1, f"│{footer:<{inner}}│", muted, left)
+        add_line(screen, row + 2, "╰" + "─" * inner + "╯", accent, left)
+        if last_result and row + 4 < height:
+            message = f"✓  {last_result}" if "completed" in last_result else last_result
+            add_line(screen, row + 4, message, color(COLOR_SUCCESS), left + 2)
         screen.refresh()
 
 
@@ -242,6 +334,7 @@ if os.name != "nt":
 
 
     def run_curses_menu(screen: curses.window) -> None:
+        initialize_colors()
         try:
             curses.curs_set(0)
         except curses.error:
@@ -299,24 +392,66 @@ def clear_windows_console(ansi_enabled: bool) -> None:
     sys.stdout.flush()
 
 
+def ansi(text: str, code: str, enabled: bool) -> str:
+    return f"{code}{text}{ANSI_RESET}" if enabled else text
+
+
 def draw_windows(selected: int, last_result: str, ansi_enabled: bool) -> None:
     clear_windows_console(ansi_enabled)
-    print("NeetCode 150")
-    print(server_summary())
-    print("Up/Down select  •  Enter run  •  r refresh  •  q/Esc quit")
-    print()
+    columns = shutil.get_terminal_size((80, 24)).columns
+    if columns < 40:
+        print(APP_TITLE)
+        print("Terminal is too small for the menu. Resize to at least 40 columns.")
+        return
+    width = min(76, columns - 4)
+    inner = width - 2
+    border = ANSI_CYAN if ansi_enabled else ""
+    status, detail = server_state()
+
+    def fit(text: str) -> str:
+        return text[:inner]
+
+    def edge(text: str) -> None:
+        print(ansi(text, border, ansi_enabled))
+
+    edge("╭" + "─" * inner + "╮")
+    heading = f"  ◆  {APP_TITLE}"
+    subtitle = APP_SUBTITLE
+    gap = max(1, inner - len(heading) - len(subtitle) - 2)
+    heading_line = fit(f"{heading}{' ' * gap}{subtitle}  ")
+    print(f"│{heading_line:<{inner}}│")
+    edge("├" + "─" * inner + "┤")
+    status_text = ansi(f"● {status}", ANSI_GREEN, ansi_enabled)
+    status_detail = f"•  {detail}" if inner >= 62 else ""
+    plain_status = f"  ● {status}     {status_detail}"
+    color_status = (
+        f"  {status_text}     {ansi(status_detail, ANSI_MUTED, ansi_enabled)}"
+    )
+    padding = " " * max(0, inner - len(plain_status))
+    print(f"│{color_status}{padding}│")
+    edge("├" + "─" * inner + "┤")
+    label = "  SERVER CONTROL"
+    print(f"│{ansi(label, ANSI_CYAN, ansi_enabled)}{' ' * (inner - len(label))}│")
     for index, action in enumerate(ACTIONS):
-        section = section_for(index)
-        if section is not None:
-            print()
-            if section:
-                print(section)
-        prefix = ">" if index == selected else " "
-        print(f"{prefix} {action.label}")
-        if index == selected:
-            print(f"    {action.detail}")
+        is_selected = index == selected
+        prefix = "▸" if is_selected else " "
+        item = f"  {prefix}  {action.icon}  {action.label}"
+        styled_item = ansi(item, ANSI_CYAN, ansi_enabled) if is_selected else item
+        print(f"│{styled_item}{' ' * max(0, inner - len(item))}│")
+        item_detail = fit(f"       {action.detail}" if is_selected else "")
+        styled_detail = ansi(item_detail, ANSI_MUTED, ansi_enabled)
+        print(f"│{styled_detail}{' ' * max(0, inner - len(item_detail))}│")
+    edge("├" + "─" * inner + "┤")
+    footer = (
+        "  ↑↓ / jk  Navigate    Enter  Select    r  Refresh    q  Quit"
+        if inner >= 62
+        else "  ↑↓ Move   Enter Select   r Refresh   q Quit"
+    )
+    footer = fit(footer)
+    print(f"│{ansi(footer, ANSI_MUTED, ansi_enabled)}{' ' * max(0, inner - len(footer))}│")
+    edge("╰" + "─" * inner + "╯")
     if last_result:
-        print(f"\n{last_result}")
+        print(f"\n  {ansi(last_result, ANSI_GREEN, ansi_enabled)}")
 
 
 def read_windows_key() -> str:
