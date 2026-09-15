@@ -126,6 +126,17 @@ uv run python scripts/java_notebook_server.py status
 uv run python scripts/java_notebook_server.py stop
 ```
 
+For an arrow-key terminal menu for the local Java Jupyter server on any
+platform, run:
+
+```bash
+uv run python menu.py
+```
+
+It uses [`fzf`](https://github.com/junegunn/fzf) when available on `PATH`, with
+the built-in arrow-key interface as a dependency-free fallback. Add `--no-fzf`
+to force the fallback.
+
 The server binds only to localhost. Its state, log, and token are stored in the
 gitignored `.jupyter-java-server/` directory.
 

@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import ctypes
 import json
 import os
 import secrets
+import shutil
 import signal
 import subprocess
 import sys
@@ -44,10 +46,33 @@ def read_state() -> dict[str, object] | None:
 def write_state(state: dict[str, object]) -> None:
     STATE_DIRECTORY.mkdir(mode=0o700, exist_ok=True)
     STATE_FILE.write_text(json.dumps(state, indent=2) + "\n")
-    STATE_FILE.chmod(0o600)
+    if os.name != "nt":
+        STATE_FILE.chmod(0o600)
 
 
 def process_is_running(pid: int) -> bool:
+    if os.name == "nt":
+        process_query_limited_information = 0x1000
+        still_active = 259
+        from ctypes import wintypes
+
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+        kernel32.OpenProcess.restype = wintypes.HANDLE
+        kernel32.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
+        kernel32.GetExitCodeProcess.restype = wintypes.BOOL
+        kernel32.CloseHandle.argtypes = (wintypes.HANDLE,)
+        kernel32.CloseHandle.restype = wintypes.BOOL
+        handle = kernel32.OpenProcess(process_query_limited_information, False, pid)
+        if not handle:
+            return False
+        try:
+            exit_code = wintypes.DWORD()
+            if not kernel32.GetExitCodeProcess(handle, ctypes.byref(exit_code)):
+                return False
+            return exit_code.value == still_active
+        finally:
+            kernel32.CloseHandle(handle)
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
@@ -57,14 +82,41 @@ def process_is_running(pid: int) -> bool:
     return True
 
 
+def process_command_line(pid: int) -> str | None:
+    """Return a process command line using the platform's available mechanism."""
+    proc_command_line = Path(f"/proc/{pid}/cmdline")
+    if proc_command_line.exists():
+        return proc_command_line.read_bytes().decode(errors="replace")
+
+    if os.name == "nt":
+        powershell = shutil.which("powershell") or shutil.which("pwsh")
+        if powershell is None:
+            return None
+        command = f"(Get-CimInstance Win32_Process -Filter 'ProcessId = {pid}').CommandLine"
+        result = subprocess.run(
+            [powershell, "-NoProfile", "-NonInteractive", "-Command", command],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        return result.stdout.strip() if result.returncode == 0 else None
+
+    result = subprocess.run(
+        ["ps", "-ww", "-p", str(pid), "-o", "command="],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
 def process_is_our_server(state: dict[str, object]) -> bool:
     pid = state.get("pid")
     if not isinstance(pid, int) or not process_is_running(pid):
         return False
-    command_line_path = Path(f"/proc/{pid}/cmdline")
-    if not command_line_path.exists():
+    command_line = process_command_line(pid)
+    if command_line is None:
         return False
-    command_line = command_line_path.read_bytes().decode(errors="replace")
     return "jupyter" in command_line and "server" in command_line and str(REPO_ROOT) in command_line
 
 
@@ -91,6 +143,19 @@ def wait_until_ready(state: dict[str, object], timeout: float = 10) -> bool:
     return False
 
 
+def terminate_process(pid: int) -> None:
+    """Terminate the managed process without relying on POSIX-only signals."""
+    if os.name == "nt":
+        subprocess.run(
+            ["taskkill", "/PID", str(pid), "/T"],
+            check=False,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return
+    os.kill(pid, signal.SIGTERM)
+
+
 def start(port: int) -> None:
     state = read_state()
     if state and process_is_our_server(state):
@@ -106,6 +171,15 @@ def start(port: int) -> None:
     state = {"pid": None, "port": port, "token": token}
     STATE_DIRECTORY.mkdir(mode=0o700, exist_ok=True)
     with LOG_FILE.open("w") as log_file:
+        popen_options: dict[str, object] = {
+            "cwd": REPO_ROOT,
+            "stdout": log_file,
+            "stderr": subprocess.STDOUT,
+        }
+        if os.name == "nt":
+            popen_options["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
+        else:
+            popen_options["start_new_session"] = True
         process = subprocess.Popen(
             [
                 "uv",
@@ -118,10 +192,7 @@ def start(port: int) -> None:
                 f"--IdentityProvider.token={token}",
                 "--PasswordIdentityProvider.hashed_password=",
             ],
-            cwd=REPO_ROOT,
-            stdout=log_file,
-            stderr=subprocess.STDOUT,
-            start_new_session=True,
+            **popen_options,
         )
     state["pid"] = process.pid
     write_state(state)
@@ -130,7 +201,7 @@ def start(port: int) -> None:
         return
 
     if process_is_running(process.pid):
-        os.kill(process.pid, signal.SIGTERM)
+        terminate_process(process.pid)
     STATE_FILE.unlink(missing_ok=True)
     raise SystemExit(f"Java Jupyter server did not start. See {LOG_FILE}")
 
@@ -147,7 +218,7 @@ def stop() -> None:
 
     pid = state["pid"]
     assert isinstance(pid, int)
-    os.kill(pid, signal.SIGTERM)
+    terminate_process(pid)
     for _ in range(50):
         if not process_is_running(pid):
             STATE_FILE.unlink(missing_ok=True)
