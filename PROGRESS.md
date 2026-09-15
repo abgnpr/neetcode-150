@@ -11,7 +11,7 @@ Patterns transfer between problems; this is how you find the patterns you keep m
 
 | Pass | Done |
 |------|------|
-| P1 | 8 / 150 (+1 bonus outside the 150: LC 659) |
+| P1 | 9 / 150 (+1 bonus outside the 150: LC 659) |
 | P2 | 0 / 150 |
 | P3 | 0 / 150 |
 
@@ -29,7 +29,7 @@ Topics live one-notebook-per-topic. Started: **Arrays & Hashing**, **Greedy** (b
 | 271 | Encode and Decode Strings | ✅ | ⬜ | ⬜ | Length-prefix encoding | Medium | | | 🧠 [protocol design](coach/log/LC-271.md) — self-describing format |
 | 238 | Product of Array Except Self | ✅ | ⬜ | ⬜ | Prefix / suffix products | Medium | | | |
 | 36 | Valid Sudoku | ✅ | ⬜ | ⬜ | Hash sets per row, column, and sub-box | Medium | | | |
-| 128 | Longest Consecutive Sequence | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 128 | Longest Consecutive Sequence | ✅ | ⬜ | ⬜ | Hash set run starts | Medium | | | 🧠 seed selection and integer bounds |
 
 ## Two Pointers
 
@@ -275,6 +275,7 @@ blank editor on/after the **Due** date.
 |-----|-------|-----------|-----|--------|
 | 659 | Split Array into Consecutive Subsequences | 2026-06-24 | 2026-07-01 | ⬜ |
 | 271 | Encode and Decode Strings | 2026-06-25 | 2026-07-02 | ⬜ |
+| 128 | Longest Consecutive Sequence | 2026-09-16 | 2026-09-23 | ⬜ |
 
 ## Weak patterns to drill
 
