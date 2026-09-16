@@ -11,11 +11,11 @@ Patterns transfer between problems; this is how you find the patterns you keep m
 
 | Pass | Done |
 |------|------|
-| P1 | 9 / 150 (+1 bonus outside the 150: LC 659) |
+| P1 | 10 / 150 (+1 bonus outside the 150: LC 659) |
 | P2 | 0 / 150 |
 | P3 | 0 / 150 |
 
-Topics live one-notebook-per-topic. Started: **Arrays & Hashing**, **Greedy** (bonus only).
+Topics live one-notebook-per-topic. Started: **Arrays & Hashing**, **Two Pointers**, **Greedy** (bonus only).
 
 ## Arrays & Hashing
 
@@ -35,7 +35,7 @@ Topics live one-notebook-per-topic. Started: **Arrays & Hashing**, **Greedy** (b
 
 | LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
 |-----|-------|----|----|----|---------|------|-------|------|------|
-| 125 | Valid Palindrome | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 125 | Valid Palindrome | ✅ | ⬜ | ⬜ | Two pointers, skip non-alphanumeric | Easy | | | Java |
 | 167 | Two Sum II Input Array Is Sorted | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 15 | 3Sum | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 11 | Container With Most Water | ⬜ | ⬜ | ⬜ | | Medium | | | |
