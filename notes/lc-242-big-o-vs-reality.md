@@ -21,10 +21,10 @@ Given two strings `s` and `t`, return `True` if `t` is an anagram of `s`.
 | Solution | Time |
 |----------|------|
 | **a (sorted)** | **613 ns** |
+| b_i (Counter) | 3.27 us |
 | b_ii (dict, early exit) | 1.04 us |
 | b_iii (dict, single-pass) | 1.26 us |
 | c (fixed array) | 2.01 us |
-| b_i (Counter) | 3.27 us |
 
 ### Long strings (20k chars): `"a"*10000 + "b"*10000` shuffled
 
@@ -32,9 +32,9 @@ Given two strings `s` and `t`, return `True` if `t` is an anagram of `s`.
 |----------|------|
 | **a (sorted)** | **369 us** |
 | b_i (Counter) | 1.30 ms |
+| b_ii (dict, early exit) | 2.58 ms |
 | b_iii (dict, single-pass) | 2.00 ms |
 | c (fixed array) | 2.54 ms |
-| b_ii (dict, early exit) | 2.58 ms |
 
 ## Key Observation
 

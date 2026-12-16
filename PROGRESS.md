@@ -1,5 +1,38 @@
 # Progress & Weak-Pattern Index
 
+<div align="center">
+
+## `10 / 150` problems complete
+
+`██░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **7%**
+
+P1 · excludes bonus problems
+
+</div>
+
+```text
+Arrays & Hashing       ██████████████████               9/9
+Two Pointers           ██░░░░░░░░                       1/5
+Sliding Window         ░░░░░░░░░░░░                     0/6
+Stack                  ░░░░░░░░░░░░░░                   0/7
+Binary Search          ░░░░░░░░░░░░░░                   0/7
+Linked List            ░░░░░░░░░░░░░░░░░░░░░░           0/11
+Trees                  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0/15
+Heap / Priority Queue  ░░░░░░░░░░░░░░                   0/7
+Backtracking           ░░░░░░░░░░░░░░░░░░               0/9
+Tries                  ░░░░░░                           0/3
+Graphs                 ░░░░░░░░░░░░░░░░░░░░░░░░░░       0/13
+Advanced Graphs        ░░░░░░░░░░░░                     0/6
+1-D DP                 ░░░░░░░░░░░░░░░░░░░░░░░░         0/12
+2-D DP                 ░░░░░░░░░░░░░░░░░░░░░░           0/11
+Greedy                 ░░░░░░░░░░░░░░░░                 0/8
+Intervals              ░░░░░░░░░░░░                     0/6
+Math & Geometry        ░░░░░░░░░░░░░░░░                 0/8
+Bit Manipulation       ░░░░░░░░░░░░░░                   0/7
+```
+
+---
+
 Tracking sheet for the [NeetCode 150 (echobash printable list)](https://github.com/echobash/neetcode-150-with-leetcode-question-numbers/blob/main/Neetcode_150_printable.pdf).
 Patterns transfer between problems; this is how you find the patterns you keep missing.
 
