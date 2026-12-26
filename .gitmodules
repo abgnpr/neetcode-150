@@ -1,0 +1,3 @@
+[submodule "data/leetcode-company-wise-problems"]
+	path = data/leetcode-company-wise-problems
+	url = https://github.com/liquidslr/leetcode-company-wise-problems.git
