@@ -1,0 +1,187 @@
+{
+ "target_section": "# Sliding Window",
+ "insertion_instructions": {
+  "insert_after_cell_id": "ff4e3b8d",
+  "replace_empty_cell_id": "8a19c5a0",
+  "insert_before_cell_id": "35329cc1",
+  "setup_cells_note": "Cells '7b512f8d' (imports) and '2fce7b74' (RUN_TESTS / RUN_TIMEITS flags) currently sit under '# Binary Search' (after cell '35329cc1'). Move those two setup cells to the very top of the notebook (before '# Sliding Window', cell 'ff4e3b8d') so RUN_TESTS and RUN_TIMEITS are defined before LC 121 executes.",
+  "preservation_note": "Preserve each cell's exact id, metadata (including jupyter.source_hidden: true on Tests and Timeit cells), and source lines when splicing 'cells' into the target .ipynb."
+ },
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "908e9ab9",
+   "metadata": {},
+   "source": [
+    "---\n",
+    "\n",
+    "## LC 121 — Best Time to Buy and Sell Stock (Easy)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "73b452dd",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "// LC 121 — TODO\n",
+    "\n",
+    "int lc_121(int[] prices) {\n",
+    "    return 0;\n",
+    "}"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "a08b8102",
+   "metadata": {},
+   "source": [
+    "### Tests"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a8ba2558",
+   "metadata": {
+    "jupyter": {
+     "source_hidden": true
+    }
+   },
+   "outputs": [],
+   "source": [
+    "// LC 121 — Tests\n",
+    "\n",
+    "interface Fn_121 {\n",
+    "    int apply(int[] prices);\n",
+    "}\n",
+    "\n",
+    "record NamedFn_121(String name, Fn_121 fn) {}\n",
+    "record TestCase_121(String label, int[] prices, int expected) {}\n",
+    "\n",
+    "var impls_121 = List.of(\n",
+    "    new NamedFn_121(\"lc_121\", prices -> lc_121(prices))\n",
+    ");\n",
+    "\n",
+    "var tests_121 = List.of(\n",
+    "    new TestCase_121(\"example 1\", new int[]{7, 1, 5, 3, 6, 4}, 5),\n",
+    "    new TestCase_121(\"example 2 (strictly decreasing)\", new int[]{7, 6, 4, 3, 1}, 0),\n",
+    "    new TestCase_121(\"single day\", new int[]{5}, 0),\n",
+    "    new TestCase_121(\"two days profit\", new int[]{1, 5}, 4),\n",
+    "    new TestCase_121(\"two days loss\", new int[]{5, 1}, 0),\n",
+    "    new TestCase_121(\"two days equal\", new int[]{3, 3}, 0),\n",
+    "    new TestCase_121(\"all identical\", new int[]{4, 4, 4, 4, 4}, 0),\n",
+    "    new TestCase_121(\"strictly increasing\", new int[]{1, 2, 3, 4, 5}, 4),\n",
+    "    new TestCase_121(\"min on last day\", new int[]{2, 4, 1}, 2),\n",
+    "    new TestCase_121(\"max on first day\", new int[]{10, 2, 5, 1, 3}, 3),\n",
+    "    new TestCase_121(\"best profit before global min\", new int[]{3, 10, 1, 5}, 7),\n",
+    "    new TestCase_121(\"best profit after global min\", new int[]{5, 8, 1, 9}, 8),\n",
+    "    new TestCase_121(\"all zeros\", new int[]{0, 0, 0}, 0),\n",
+    "    new TestCase_121(\"constraint bounds\", new int[]{0, 10_000}, 10_000)\n",
+    ");\n",
+    "\n",
+    "if (!RUN_TESTS) {\n",
+    "    System.out.println(\"RUN_TESTS is off — skipping LC 121 tests\");\n",
+    "} else {\n",
+    "    for (var impl : impls_121) {\n",
+    "        System.out.printf(\"%nTesting %s%n\", impl.name());\n",
+    "        int passed = 0;\n",
+    "        int failed = 0;\n",
+    "\n",
+    "        for (int i = 0; i < tests_121.size(); i++) {\n",
+    "            var test = tests_121.get(i);\n",
+    "            try {\n",
+    "                int result = impl.fn().apply(test.prices().clone());\n",
+    "\n",
+    "                if (result == test.expected()) {\n",
+    "                    passed++;\n",
+    "                    System.out.printf(\"  ✅ Test %d (%s): PASS%n\", i + 1, test.label());\n",
+    "                } else {\n",
+    "                    failed++;\n",
+    "                    System.out.printf(\n",
+    "                        \"  ❌ Test %d (%s): FAIL%n     Input:    %s%n     Expected: %d%n     Got:      %d%n\",\n",
+    "                        i + 1, test.label(), Arrays.toString(test.prices()), test.expected(), result\n",
+    "                    );\n",
+    "                }\n",
+    "            } catch (Exception error) {\n",
+    "                failed++;\n",
+    "                System.out.printf(\n",
+    "                    \"  💥 Test %d (%s): ERROR%n     Input: %s%n     %s: %s%n\",\n",
+    "                    i + 1, test.label(), Arrays.toString(test.prices()),\n",
+    "                    error.getClass().getSimpleName(), error.getMessage()\n",
+    "                );\n",
+    "            }\n",
+    "        }\n",
+    "\n",
+    "        System.out.printf(\"%nSummary: %d passed, %d failed%n\", passed, failed);\n",
+    "    }\n",
+    "}"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "730f305b",
+   "metadata": {},
+   "source": [
+    "### Timeit"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "d7233689",
+   "metadata": {
+    "jupyter": {
+     "source_hidden": true
+    }
+   },
+   "outputs": [],
+   "source": [
+    "// LC 121 — Timeits\n",
+    "\n",
+    "int[] benchmarkSink_121 = new int[1];\n",
+    "\n",
+    "double benchmark_121(Runnable action, int warmups, int iterations) {\n",
+    "    for (int i = 0; i < warmups; i++) action.run();\n",
+    "    long started = System.nanoTime();\n",
+    "    for (int i = 0; i < iterations; i++) action.run();\n",
+    "    return (System.nanoTime() - started) / (double) iterations;\n",
+    "}\n",
+    "\n",
+    "int[] prices_short_121 = {7, 1, 5, 3, 6, 4};\n",
+    "\n",
+    "// Worst case: max constraint n = 100,000 with values in [0, 10_000],\n",
+    "// gradually falling baseline with sawtooth spikes and true max profit at the end,\n",
+    "// forcing full O(n) traversal with frequent min-price and max-profit updates.\n",
+    "int[] prices_stress_121 = new int[100_000];\n",
+    "for (int i = 0; i < 100_000; i++) {\n",
+    "    prices_stress_121[i] = 9_900 - (i * 9_900 / 100_000) + ((i * 31) % 101);\n",
+    "}\n",
+    "prices_stress_121[99_998] = 0;\n",
+    "prices_stress_121[99_999] = 10_000;\n",
+    "\n",
+    "if (!RUN_TIMEITS) {\n",
+    "    System.out.println(\"RUN_TIMEITS is off — skipping LC 121 timeits\");\n",
+    "} else {\n",
+    "    for (var impl : impls_121) {\n",
+    "        double shortNs = benchmark_121(\n",
+    "            () -> benchmarkSink_121[0] = impl.fn().apply(prices_short_121),\n",
+    "            1_000,\n",
+    "            100_000\n",
+    "        );\n",
+    "        double stressNs = benchmark_121(\n",
+    "            () -> benchmarkSink_121[0] = impl.fn().apply(prices_stress_121),\n",
+    "            500,\n",
+    "            5_000\n",
+    "        );\n",
+    "        System.out.printf(\n",
+    "            \"%n--- %s ---%nshort:  %,.1f ns/op%nstress: %,.1f ns/op%n\",\n",
+    "            impl.name(), shortNs, stressNs\n",
+    "        );\n",
+    "    }\n",
+    "}"
+   ]
+  }
+ ]
+}
