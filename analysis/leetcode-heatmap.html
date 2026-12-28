@@ -55,9 +55,7 @@
       --shadow: 0 10px 28px rgba(31, 35, 40, 0.16);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -68,10 +66,7 @@
       padding: 28px 20px 56px;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1120px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -82,24 +77,10 @@
       margin-bottom: 20px;
     }
 
-    h1 {
-      margin: 0;
-      font-size: 1.55rem;
-      letter-spacing: -0.02em;
-    }
+    h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
 
-    .subtitle {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     button, .toggle-label {
       appearance: none;
@@ -116,21 +97,9 @@
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    button:hover, .toggle-label:hover {
-      background: var(--surface-2);
-    }
-
-    button.active {
-      border-color: var(--accent);
-      background: var(--surface-2);
-      font-weight: 600;
-    }
-
-    .toggle-label input {
-      accent-color: var(--uncommitted);
-      margin: 0;
-      cursor: pointer;
-    }
+    button:hover, .toggle-label:hover { background: var(--surface-2); }
+    button.active { border-color: var(--accent); background: var(--surface-2); font-weight: 600; }
+    .toggle-label input { accent-color: var(--uncommitted); margin: 0; cursor: pointer; }
 
     .stats-grid {
       display: grid;
@@ -146,25 +115,9 @@
       padding: 14px 16px;
     }
 
-    .stat-label {
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .stat-value {
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-top: 2px;
-      letter-spacing: -0.02em;
-    }
-
-    .stat-detail {
-      color: var(--muted);
-      font-size: 0.78rem;
-      margin-top: 2px;
-    }
+    .stat-label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-value { font-size: 1.6rem; font-weight: 700; margin-top: 2px; letter-spacing: -0.02em; }
+    .stat-detail { color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
 
     .card {
       background: var(--surface);
@@ -183,36 +136,12 @@
       margin-bottom: 14px;
     }
 
-    .card-title {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 600;
-    }
+    .card-title { margin: 0; font-size: 0.98rem; font-weight: 600; }
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; }
+    .filter-pill { padding: 4px 10px; font-size: 0.78rem; border-radius: 999px; }
+    .filter-pill.active { border-color: var(--accent); color: var(--text); }
 
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .filter-pill {
-      padding: 4px 10px;
-      font-size: 0.78rem;
-      border-radius: 999px;
-    }
-
-    .filter-pill.active {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .heatmap-scroll {
-      overflow-x: auto;
-      padding-bottom: 6px;
-    }
-
+    .heatmap-scroll { overflow-x: auto; padding-bottom: 6px; }
     .heatmap-grid-wrap {
       display: inline-grid;
       grid-template-columns: 34px auto;
@@ -221,19 +150,8 @@
       min-width: fit-content;
     }
 
-    .months-row {
-      grid-column: 2;
-      position: relative;
-      height: 18px;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .month-label {
-      position: absolute;
-      top: 0;
-      white-space: nowrap;
-    }
+    .months-row { grid-column: 2; position: relative; height: 18px; font-size: 0.75rem; color: var(--muted); }
+    .month-label { position: absolute; top: 0; white-space: nowrap; }
 
     .day-labels {
       display: grid;
@@ -264,36 +182,14 @@
       transition: transform 0.08s ease, outline-color 0.12s ease;
     }
 
-    .cell.out-of-range {
-      background: transparent;
-      outline: none;
-      cursor: default;
-      pointer-events: none;
-    }
-
+    .cell.out-of-range { background: transparent; outline: none; cursor: default; pointer-events: none; }
     .cell.lvl-1 { background: var(--lvl-1); }
     .cell.lvl-2 { background: var(--lvl-2); }
     .cell.lvl-3 { background: var(--lvl-3); }
     .cell.lvl-4 { background: var(--lvl-4); }
-
-    .cell.has-uncommitted {
-      outline: 2px dashed var(--uncommitted);
-      outline-offset: -1px;
-    }
-
-    .cell.selected {
-      outline: 2px solid var(--link);
-      outline-offset: 1px;
-      z-index: 2;
-    }
-
-    .cell:not(.out-of-range):hover {
-      transform: scale(1.12);
-      outline: 2px solid var(--text);
-      outline-offset: 0;
-      position: relative;
-      z-index: 3;
-    }
+    .cell.has-uncommitted { outline: 2px dashed var(--uncommitted); outline-offset: -1px; }
+    .cell.selected { outline: 2px solid var(--link); outline-offset: 1px; z-index: 2; }
+    .cell:not(.out-of-range):hover { transform: scale(1.12); outline: 2px solid var(--text); outline-offset: 0; position: relative; z-index: 3; }
 
     .heatmap-footer {
       display: flex;
@@ -306,160 +202,41 @@
       color: var(--muted);
     }
 
-    .legend {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .legend { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-swatch { width: 13px; height: 13px; border-radius: 3px; outline: 1px solid var(--cell-outline); outline-offset: -1px; }
+    .legend-swatch.uncommitted { background: var(--lvl-1); outline: 2px dashed var(--uncommitted); outline-offset: -1px; }
 
-    .legend-swatch {
-      width: 13px;
-      height: 13px;
-      border-radius: 3px;
-      outline: 1px solid var(--cell-outline);
-      outline-offset: -1px;
-    }
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    @media (max-width: 780px) { .split-grid { grid-template-columns: 1fr; } }
 
-    .legend-swatch.uncommitted {
-      background: var(--lvl-1);
-      outline: 2px dashed var(--uncommitted);
-      outline-offset: -1px;
-    }
-
-    .split-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 780px) {
-      .split-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .bar-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .bar-row {
-      display: grid;
-      grid-template-columns: 145px 1fr 32px;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
-    }
-
-    .bar-name {
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .bar-track {
-      height: 9px;
-      background: var(--lvl-0);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--lvl-3);
-      transition: width 0.25s ease;
-    }
-
+    .bar-list { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: 155px 1fr 32px; align-items: center; gap: 10px; font-size: 0.84rem; }
+    .bar-name { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-track { height: 9px; background: var(--lvl-0); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--lvl-3); transition: width 0.25s ease; }
     .bar-fill.easy { background: var(--easy); }
     .bar-fill.medium { background: var(--medium); }
     .bar-fill.hard { background: var(--hard); }
+    .bar-count { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.82rem; }
 
-    .bar-count {
-      text-align: right;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.82rem;
-    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-2); }
 
-    .table-wrap {
-      overflow-x: auto;
-    }
+    .lc-num { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-    }
-
-    th, td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: middle;
-    }
-
-    th {
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    tbody tr:hover {
-      background: var(--surface-2);
-    }
-
-    .lc-num {
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.73rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.73rem; font-weight: 600; white-space: nowrap; }
     .badge-easy { color: var(--easy); background: var(--easy-bg); }
     .badge-medium { color: var(--medium); background: var(--medium-bg); }
     .badge-hard { color: var(--hard); background: var(--hard-bg); }
-    .badge-wip {
-      color: var(--uncommitted);
-      background: rgba(240, 183, 47, 0.14);
-      margin-left: 6px;
-    }
-
-    .badge-lang {
-      border: 1px solid var(--border);
-      color: var(--muted);
-      background: transparent;
-      font-weight: 500;
-    }
-
-    .note-text {
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
+    .badge-unknown { color: var(--muted); background: var(--surface-2); }
+    .badge-wip { color: var(--uncommitted); background: rgba(240, 183, 47, 0.14); margin-left: 6px; }
+    .badge-lang { border: 1px solid var(--border); color: var(--muted); background: transparent; font-weight: 500; margin-right: 4px; }
+    .note-text { color: var(--muted); font-size: 0.78rem; }
 
     .tooltip {
       position: fixed;
@@ -477,69 +254,20 @@
       transition: opacity 0.08s ease;
     }
 
-    .tooltip.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .tooltip-date {
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .tooltip-count {
-      color: var(--muted);
-      font-size: 0.76rem;
-      margin-bottom: 6px;
-    }
-
-    .tooltip-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .tooltip-item {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      line-height: 1.35;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      transform: translateY(-1px);
-    }
-
+    .tooltip.visible { opacity: 1; transform: translateY(0); }
+    .tooltip-date { font-weight: 700; margin-bottom: 2px; }
+    .tooltip-count { color: var(--muted); font-size: 0.76rem; margin-bottom: 6px; }
+    .tooltip-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .tooltip-item { display: flex; align-items: baseline; gap: 6px; line-height: 1.35; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; transform: translateY(-1px); }
     .dot.easy { background: var(--easy); }
     .dot.medium { background: var(--medium); }
     .dot.hard { background: var(--hard); }
+    .dot.unknown { background: var(--muted); }
 
-    footer {
-      color: var(--muted);
-      font-size: 0.78rem;
-      line-height: 1.6;
-      margin-top: 8px;
-    }
-
-    .empty-row {
-      color: var(--muted);
-      text-align: center;
-      padding: 20px;
-    }
-
-    .clear-btn {
-      font-size: 0.76rem;
-      padding: 3px 9px;
-      border-color: var(--link);
-      color: var(--link);
-    }
+    footer { color: var(--muted); font-size: 0.78rem; line-height: 1.6; margin-top: 8px; }
+    .empty-row { color: var(--muted); text-align: center; padding: 20px; }
+    .clear-btn { font-size: 0.76rem; padding: 3px 9px; border-color: var(--link); color: var(--link); }
   </style>
 </head>
 <body>
@@ -547,14 +275,14 @@
     <header>
       <div>
         <h1>LeetCode Activity Heatmap</h1>
-        <p class="subtitle">Derived from <code>neetcode-150</code> git commit history (2026-06-16 to 2026-12-26)</p>
+        <p class="subtitle" id="subtitle"></p>
       </div>
       <div class="controls">
-        <button id="range-active" class="active" type="button">Jun–Dec 2026</button>
-        <button id="range-full" type="button">Full 2026</button>
-        <label class="toggle-label">
+        <button id="range-active" class="active" type="button"></button>
+        <button id="range-full" type="button"></button>
+        <label class="toggle-label" id="uncommitted-wrap">
           <input id="toggle-uncommitted" type="checkbox" checked>
-          Include uncommitted (LC 121)
+          <span id="uncommitted-label">Include uncommitted</span>
         </label>
         <button id="toggle-theme" type="button" aria-label="Toggle light or dark theme">Light mode</button>
       </div>
@@ -593,15 +321,11 @@
 
     <section class="split-grid">
       <div class="card" style="margin-bottom: 0;">
-        <div class="card-header">
-          <h2 class="card-title">By topic</h2>
-        </div>
+        <div class="card-header"><h2 class="card-title">By topic</h2></div>
         <div class="bar-list" id="topic-bars"></div>
       </div>
       <div class="card" style="margin-bottom: 0;">
-        <div class="card-header">
-          <h2 class="card-title">By difficulty &amp; month</h2>
-        </div>
+        <div class="card-header"><h2 class="card-title">By difficulty &amp; month</h2></div>
         <div class="bar-list" id="diff-bars" style="margin-bottom: 16px;"></div>
         <div class="bar-list" id="month-bars"></div>
       </div>
@@ -621,7 +345,7 @@
               <th>Difficulty</th>
               <th>Topic</th>
               <th>Lang</th>
-              <th>Date</th>
+              <th>First Solved</th>
               <th>Commit</th>
               <th>Notes</th>
             </tr>
@@ -631,42 +355,18 @@
       </div>
     </section>
 
-    <footer>
-      Dates are commit dates (upper bounds on when a problem was actually solved, especially batched commits like <code>cc0cd17</code> on 2026-12-16).<br>
-      Excluded (TODO/WIP stubs only in git history): LC 11, 15, 42, 81, 154.
-    </footer>
+    <footer id="footer"></footer>
   </div>
 
   <div class="tooltip" id="tooltip" role="tooltip"></div>
 
   <script>
-    const PROBLEMS = [
-      { lc: 1,    title: "Two Sum",                                    diff: "Easy",   topic: "Arrays & Hashing", lang: "Python", date: "2026-06-16", commit: "e171c7d", note: "Expanded to 3 approaches on 2026-06-18", committed: true },
-      { lc: 242,  title: "Valid Anagram",                              diff: "Easy",   topic: "Arrays & Hashing", lang: "Python", date: "2026-06-18", commit: "bd4ddd3", note: "5 approaches", committed: true },
-      { lc: 49,   title: "Group Anagrams",                             diff: "Medium", topic: "Arrays & Hashing", lang: "Python", date: "2026-06-19", commit: "70af7f9", note: "4 approaches", committed: true },
-      { lc: 347,  title: "Top K Frequent Elements",                    diff: "Medium", topic: "Arrays & Hashing", lang: "Python", date: "2026-06-23", commit: "8d396b6", note: "5 approaches", committed: true },
-      { lc: 271,  title: "Encode and Decode Strings",                  diff: "Medium", topic: "Arrays & Hashing", lang: "Python", date: "2026-06-25", commit: "bb714f0", note: "Updated 2026-09-11", committed: true },
-      { lc: 659,  title: "Split Array into Consecutive Subsequences",  diff: "Medium", topic: "Greedy (Bonus)",   lang: "Python", date: "2026-06-25", commit: "bb714f0", note: "Deep-dive logged 2026-06-24", committed: true },
-      { lc: 217,  title: "Contains Duplicate",                         diff: "Easy",   topic: "Arrays & Hashing", lang: "Java",   date: "2026-09-14", commit: "ee20528", note: "3 approaches", committed: true },
-      { lc: 238,  title: "Product of Array Except Self",               diff: "Medium", topic: "Arrays & Hashing", lang: "Java",   date: "2026-09-15", commit: "01c4cdb", note: "5 approaches", committed: true },
-      { lc: 36,   title: "Valid Sudoku",                               diff: "Medium", topic: "Arrays & Hashing", lang: "Java",   date: "2026-09-15", commit: "ff7e446", note: "9/9 passing", committed: true },
-      { lc: 128,  title: "Longest Consecutive Sequence",               diff: "Medium", topic: "Arrays & Hashing", lang: "Java",   date: "2026-09-16", commit: "bea182f", note: "2 approaches", committed: true },
-      { lc: 125,  title: "Valid Palindrome",                           diff: "Easy",   topic: "Two Pointers",     lang: "Java",   date: "2026-09-16", commit: "8da791b", note: "3 approaches", committed: true },
-      { lc: 167,  title: "Two Sum II - Input Array Is Sorted",         diff: "Medium", topic: "Two Pointers",     lang: "Java",   date: "2026-12-16", commit: "cc0cd17", note: "lc_167a passes 29/29; lc_167b TODO", committed: true },
-      { lc: 704,  title: "Binary Search",                              diff: "Easy",   topic: "Binary Search",    lang: "Java",   date: "2026-12-16", commit: "cc0cd17", note: "2 approaches", committed: true },
-      { lc: 367,  title: "Valid Perfect Square",                       diff: "Easy",   topic: "Binary Search",    lang: "Java",   date: "2026-12-16", commit: "cc0cd17", note: "11/11 passing", committed: true },
-      { lc: 153,  title: "Find Minimum in Rotated Sorted Array",       diff: "Medium", topic: "Binary Search",    lang: "Java",   date: "2026-12-16", commit: "cc0cd17", note: "11/11 passing", committed: true },
-      { lc: 33,   title: "Search in Rotated Sorted Array",             diff: "Medium", topic: "Binary Search",    lang: "Java",   date: "2026-12-21", commit: "957b7b1", note: "11/11 passing", committed: true },
-      { lc: 852,  title: "Peak Index in a Mountain Array",             diff: "Medium", topic: "Binary Search",    lang: "Java",   date: "2026-12-21", commit: "957b7b1", note: "8/8 passing", committed: true },
-      { lc: 162,  title: "Find Peak Element",                          diff: "Medium", topic: "Binary Search",    lang: "Java",   date: "2026-12-21", commit: "957b7b1", note: "10/10 passing", committed: true },
-      { lc: 540,  title: "Single Element in a Sorted Array",           diff: "Medium", topic: "Binary Search",    lang: "Java",   date: "2026-12-21", commit: "957b7b1", note: "2 approaches", committed: true },
-      { lc: 1095, title: "Find in Mountain Array",                     diff: "Hard",   topic: "Binary Search",    lang: "Java",   date: "2026-12-22", commit: "e7ccd5c", note: "10/10 passing", committed: true },
-      { lc: 981,  title: "Time Based Key-Value Store",                 diff: "Medium", topic: "Binary Search",    lang: "Java",   date: "2026-12-23", commit: "7513587", note: "Added 2026-12-22, fixed 2026-12-23", committed: true },
-      { lc: 121,  title: "Best Time to Buy and Sell Stock",            diff: "Easy",   topic: "Sliding Window",   lang: "Java",   date: "2026-12-26", commit: "working tree", note: "Uncommitted; 14/14 passing", committed: false }
-    ];
+    const DATA = {"generatedAt": "2026-12-29", "problems": [{"lc": 1, "title": "Two Sum", "diff": "Easy", "topic": "Arrays & Hashing", "langs": ["Python", "Java"], "lang": "Python, Java", "date": "2026-06-16", "commit": "e171c7d", "note": "3 approaches · Java added 2026-09-11", "committed": true}, {"lc": 49, "title": "Group Anagrams", "diff": "Medium", "topic": "Arrays & Hashing", "langs": ["Python", "Java"], "lang": "Python, Java", "date": "2026-06-18", "commit": "bd4ddd3", "note": "4 approaches · Java added 2026-12-29", "committed": true}, {"lc": 242, "title": "Valid Anagram", "diff": "Easy", "topic": "Arrays & Hashing", "langs": ["Python", "Java"], "lang": "Python, Java", "date": "2026-06-18", "commit": "bd4ddd3", "note": "5 approaches · Java added 2026-12-29", "committed": true}, {"lc": 347, "title": "Top K Frequent Elements", "diff": "Medium", "topic": "Arrays & Hashing", "langs": ["Python", "Java"], "lang": "Python, Java", "date": "2026-06-23", "commit": "8d396b6", "note": "5 approaches · 2 TODO variants · Java added 2026-12-29", "committed": true}, {"lc": 271, "title": "Encode and Decode Strings", "diff": "Medium", "topic": "Arrays & Hashing", "langs": ["Python", "Java"], "lang": "Python, Java", "date": "2026-06-25", "commit": "bb714f0", "note": "3 approaches · Java added 2026-12-29", "committed": true}, {"lc": 659, "title": "Split Array into Consecutive Subsequences", "diff": "Medium", "topic": "Greedy (Bonus)", "langs": ["Python"], "lang": "Python", "date": "2026-06-25", "commit": "bb714f0", "note": "4 approaches", "committed": true}, {"lc": 217, "title": "Contains Duplicate", "diff": "Easy", "topic": "Arrays & Hashing", "langs": ["Java"], "lang": "Java", "date": "2026-09-14", "commit": "ee20528", "note": "3 approaches · Updated 2026-09-15", "committed": true}, {"lc": 36, "title": "Valid Sudoku", "diff": "Medium", "topic": "Arrays & Hashing", "langs": ["Java"], "lang": "Java", "date": "2026-09-15", "commit": "ff7e446", "note": "", "committed": true}, {"lc": 238, "title": "Product of Array Except Self", "diff": "Medium", "topic": "Arrays & Hashing", "langs": ["Java"], "lang": "Java", "date": "2026-09-15", "commit": "01c4cdb", "note": "5 approaches", "committed": true}, {"lc": 125, "title": "Valid Palindrome", "diff": "Easy", "topic": "Two Pointers", "langs": ["Java"], "lang": "Java", "date": "2026-09-16", "commit": "8da791b", "note": "3 approaches · Updated 2026-12-29", "committed": true}, {"lc": 128, "title": "Longest Consecutive Sequence", "diff": "Medium", "topic": "Arrays & Hashing", "langs": ["Java"], "lang": "Java", "date": "2026-09-16", "commit": "bea182f", "note": "2 approaches · Updated 2026-12-16", "committed": true}, {"lc": 153, "title": "Find Minimum in Rotated Sorted Array", "diff": "Medium", "topic": "Binary Search", "langs": ["Java"], "lang": "Java", "date": "2026-12-16", "commit": "cc0cd17", "note": "", "committed": true}, {"lc": 167, "title": "Two Sum II - Input Array Is Sorted", "diff": "Medium", "topic": "Two Pointers", "langs": ["Java"], "lang": "Java", "date": "2026-12-16", "commit": "cc0cd17", "note": "", "committed": true}, {"lc": 367, "title": "Valid Perfect Square", "diff": "Easy", "topic": "Binary Search (Bonus)", "langs": ["Java"], "lang": "Java", "date": "2026-12-16", "commit": "cc0cd17", "note": "", "committed": true}, {"lc": 704, "title": "Binary Search", "diff": "Easy", "topic": "Binary Search", "langs": ["Java"], "lang": "Java", "date": "2026-12-16", "commit": "cc0cd17", "note": "2 approaches · Updated 2026-12-21", "committed": true}, {"lc": 33, "title": "Search in Rotated Sorted Array", "diff": "Medium", "topic": "Binary Search", "langs": ["Java"], "lang": "Java", "date": "2026-12-21", "commit": "957b7b1", "note": "", "committed": true}, {"lc": 162, "title": "Find Peak Element", "diff": "Medium", "topic": "Binary Search (Bonus)", "langs": ["Java"], "lang": "Java", "date": "2026-12-21", "commit": "957b7b1", "note": "", "committed": true}, {"lc": 540, "title": "Single Element in a Sorted Array", "diff": "Medium", "topic": "Binary Search (Bonus)", "langs": ["Java"], "lang": "Java", "date": "2026-12-21", "commit": "957b7b1", "note": "2 approaches", "committed": true}, {"lc": 852, "title": "Peak Index in a Mountain Array", "diff": "Medium", "topic": "Binary Search (Bonus)", "langs": ["Java"], "lang": "Java", "date": "2026-12-21", "commit": "957b7b1", "note": "", "committed": true}, {"lc": 981, "title": "Time Based Key-Value Store", "diff": "Medium", "topic": "Binary Search", "langs": ["Java"], "lang": "Java", "date": "2026-12-22", "commit": "eef32a8", "note": "Updated 2026-12-23", "committed": true}, {"lc": 1095, "title": "Find in Mountain Array", "diff": "Hard", "topic": "Binary Search (Bonus)", "langs": ["Java"], "lang": "Java", "date": "2026-12-22", "commit": "e7ccd5c", "note": "", "committed": true}, {"lc": 15, "title": "3Sum", "diff": "Medium", "topic": "Two Pointers", "langs": ["Java"], "lang": "Java", "date": "2026-12-29", "commit": "f1f845b", "note": "2 approaches", "committed": true}, {"lc": 121, "title": "Best Time to Buy and Sell Stock", "diff": "Easy", "topic": "Sliding Window", "langs": ["Java"], "lang": "Java", "date": "2026-12-29", "commit": "7ff0cf1", "note": "", "committed": true}], "excludedTodos": [11, 42, 81, 154]};
+    const PROBLEMS = DATA.problems;
+    const EXCLUDED_TODOS = DATA.excludedTodos;
 
     const state = {
-      range: "active", // "active" (Jun-Dec 2026) | "full" (Jan-Dec 2026)
+      range: "active",
       includeUncommitted: true,
       diffFilter: "All",
       topicFilter: "All",
@@ -674,15 +374,13 @@
     };
 
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const DAYS_LONG = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const DAY_MS = 86400000;
 
     function toISO(ms) {
       const d = new Date(ms);
-      const y = d.getUTCFullYear();
-      const m = String(d.getUTCMonth() + 1).padStart(2, "0");
-      const day = String(d.getUTCDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
     }
 
     function parseISO(iso) {
@@ -695,6 +393,19 @@
       return `${DAYS_LONG[d.getUTCDay()]}, ${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
     }
 
+    function monthLabel(ym, longFmt = false) {
+      const [y, m] = ym.split("-").map(Number);
+      return `${(longFmt ? MONTHS_LONG : MONTHS)[m - 1]} ${y}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function getFilteredProblems() {
       return PROBLEMS.filter(p => {
         if (!state.includeUncommitted && !p.committed) return false;
@@ -702,6 +413,51 @@
         if (state.topicFilter !== "All" && p.topic !== state.topicFilter) return false;
         return true;
       });
+    }
+
+    function getBounds() {
+      const dates = PROBLEMS.map(p => p.date).sort();
+      const firstIso = dates[0] || DATA.generatedAt;
+      const lastIso = dates[dates.length - 1] || DATA.generatedAt;
+      const firstDate = new Date(parseISO(firstIso));
+      const lastDate = new Date(parseISO(lastIso));
+      const startYear = firstDate.getUTCFullYear();
+      const endYear = lastDate.getUTCFullYear();
+      const activeStart = Date.UTC(startYear, firstDate.getUTCMonth(), 1);
+      const activeEnd = Date.UTC(endYear, lastDate.getUTCMonth() + 1, 0);
+      const fullStart = Date.UTC(startYear, 0, 1);
+      const fullEnd = Date.UTC(endYear, 11, 31);
+      return { firstIso, lastIso, startYear, endYear, activeStart, activeEnd, fullStart, fullEnd };
+    }
+
+    function initChrome() {
+      const b = getBounds();
+      document.getElementById("subtitle").innerHTML =
+        `Derived from <code>neetcode-150</code> git history (${b.firstIso} to ${b.lastIso}) · generated ${escapeHtml(DATA.generatedAt)}`;
+
+      const activeBtn = document.getElementById("range-active");
+      const fullBtn = document.getElementById("range-full");
+      const aStart = new Date(b.activeStart);
+      const aEnd = new Date(b.activeEnd);
+      activeBtn.textContent = b.startYear === b.endYear
+        ? `${MONTHS[aStart.getUTCMonth()]}–${MONTHS[aEnd.getUTCMonth()]} ${b.endYear}`
+        : `${MONTHS[aStart.getUTCMonth()]} ${b.startYear}–${MONTHS[aEnd.getUTCMonth()]} ${b.endYear}`;
+      fullBtn.textContent = b.startYear === b.endYear ? `Full ${b.startYear}` : `${b.startYear}–${b.endYear}`;
+
+      const uncommitted = PROBLEMS.filter(p => !p.committed);
+      const wrap = document.getElementById("uncommitted-wrap");
+      if (uncommitted.length === 0) {
+        wrap.style.display = "none";
+      } else {
+        document.getElementById("uncommitted-label").textContent =
+          `Include uncommitted (${uncommitted.map(p => `LC ${p.lc}`).join(", ")})`;
+      }
+
+      const todoNote = EXCLUDED_TODOS.length
+        ? `Excluded (TODO/WIP stubs only): ${EXCLUDED_TODOS.map(n => `LC ${n}`).join(", ")}.`
+        : "No TODO-only stubs excluded.";
+      document.getElementById("footer").innerHTML =
+        `Dates reflect the first commit containing a working solution (upper bounds for batched commits).<br>${escapeHtml(todoNote)}`;
     }
 
     function levelForCount(n) {
@@ -717,9 +473,7 @@
       let bestLen = 1, bestStart = sortedDates[0], bestEnd = sortedDates[0];
       let curLen = 1, curStart = sortedDates[0];
       for (let i = 1; i < sortedDates.length; i++) {
-        const prev = parseISO(sortedDates[i - 1]);
-        const curr = parseISO(sortedDates[i]);
-        if (curr - prev === DAY_MS) {
+        if (parseISO(sortedDates[i]) - parseISO(sortedDates[i - 1]) === DAY_MS) {
           curLen++;
         } else {
           curLen = 1;
@@ -732,14 +486,6 @@
         }
       }
       return { len: bestLen, start: bestStart, end: bestEnd };
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
     }
 
     function renderFilters() {
@@ -774,16 +520,13 @@
       const uncommittedCount = items.filter(p => !p.committed).length;
       const bestDay = activeDates.reduce((best, d) => {
         const count = byDate.get(d).length;
-        if (!best || count > best.count) return { date: d, count };
-        return best;
+        return !best || count > best.count ? { date: d, count } : best;
       }, null);
-      const bestDaysAll = bestDay
-        ? activeDates.filter(d => byDate.get(d).length === bestDay.count)
-        : [];
+      const bestDaysAll = bestDay ? activeDates.filter(d => byDate.get(d).length === bestDay.count) : [];
       const streak = computeLongestStreak(activeDates);
 
-      const pyCount = items.filter(p => p.lang === "Python").length;
-      const javaCount = items.filter(p => p.lang === "Java").length;
+      const pyCount = items.filter(p => p.langs.includes("Python")).length;
+      const javaCount = items.filter(p => p.langs.includes("Java")).length;
 
       document.getElementById("stats-grid").innerHTML = `
         <div class="stat-card">
@@ -807,57 +550,51 @@
           <div class="stat-detail">${streak.start ? `${streak.start.slice(5)} → ${streak.end.slice(5)}` : "—"}</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Languages</div>
+          <div class="stat-label">Coverage</div>
           <div class="stat-value">${javaCount}J / ${pyCount}P</div>
-          <div class="stat-detail">Java ${javaCount} · Python ${pyCount}</div>
+          <div class="stat-detail">Java ${javaCount} · Python ${pyCount} (overlap ok)</div>
         </div>
       `;
     }
 
     function renderHeatmap(byDate) {
+      const b = getBounds();
       const wrap = document.getElementById("heatmap-wrap");
       const isActiveRange = state.range === "active";
-      const cellSize = isActiveRange ? 24 : 14;
-      const cellGap = isActiveRange ? 5 : 4;
+      const startMs = isActiveRange ? b.activeStart : b.fullStart;
+      const endMs = isActiveRange ? b.activeEnd : b.fullEnd;
+
+      const approxWeeks = Math.ceil((endMs - startMs) / (7 * DAY_MS)) + 1;
+      const cellSize = approxWeeks <= 34 ? 22 : approxWeeks <= 56 ? 14 : 11;
+      const cellGap = approxWeeks <= 34 ? 5 : 4;
       wrap.style.setProperty("--cell-size", `${cellSize}px`);
       wrap.style.setProperty("--cell-gap", `${cellGap}px`);
 
-      const startMs = Date.UTC(2026, isActiveRange ? 5 : 0, 1);
-      const endMs = Date.UTC(2026, 11, 31);
-
-      const startDow = new Date(startMs).getUTCDay();
-      const gridStartMs = startMs - startDow * DAY_MS;
-      const endDow = new Date(endMs).getUTCDay();
-      const gridEndMs = endMs + (6 - endDow) * DAY_MS;
-
-      const totalDays = Math.round((gridEndMs - gridStartMs) / DAY_MS) + 1;
-      const numWeeks = Math.ceil(totalDays / 7);
+      const gridStartMs = startMs - new Date(startMs).getUTCDay() * DAY_MS;
+      const gridEndMs = endMs + (6 - new Date(endMs).getUTCDay()) * DAY_MS;
+      const numWeeks = Math.ceil((Math.round((gridEndMs - gridStartMs) / DAY_MS) + 1) / 7);
 
       const monthPositions = [];
-      let prevMonth = -1;
+      let prevKey = "";
       for (let w = 0; w < numWeeks; w++) {
-        for (let dow = 0; dow < 7; dow++) {
-          const ms = gridStartMs + (w * 7 + dow) * DAY_MS;
-          if (ms < startMs || ms > endMs) continue;
-          const m = new Date(ms).getUTCMonth();
-          if (m !== prevMonth && new Date(ms).getUTCDate() <= 7) {
-            monthPositions.push({ month: MONTHS[m], week: w });
-            prevMonth = m;
-          }
-          break;
+        const ms = gridStartMs + w * 7 * DAY_MS;
+        const sampleMs = ms < startMs ? startMs : ms;
+        if (sampleMs > endMs) break;
+        const d = new Date(sampleMs);
+        const key = `${d.getUTCFullYear()}-${d.getUTCMonth()}`;
+        if (key !== prevKey && (d.getUTCDate() <= 7 || w === 0)) {
+          const text = b.startYear !== b.endYear && d.getUTCMonth() === 0
+            ? `${MONTHS[0]} '${String(d.getUTCFullYear()).slice(2)}`
+            : MONTHS[d.getUTCMonth()];
+          monthPositions.push({ text, week: w });
+          prevKey = key;
         }
       }
-      // Ensure the very first visible month label is placed at week 0
-      if (monthPositions.length === 0 || monthPositions[0].week > 1) {
-        monthPositions.unshift({ month: MONTHS[new Date(startMs).getUTCMonth()], week: 0 });
-      }
 
-      const monthHtml = monthPositions.map(({ month, week }) =>
-        `<span class="month-label" style="left: ${week * (cellSize + cellGap)}px;">${month}</span>`
+      const monthHtml = monthPositions.map(({ text, week }) =>
+        `<span class="month-label" style="left: ${week * (cellSize + cellGap)}px;">${text}</span>`
       ).join("");
-
-      const dayLabelsHtml = ["", "Mon", "", "Wed", "", "Fri", ""]
-        .map(lbl => `<span>${lbl}</span>`).join("");
+      const dayLabelsHtml = ["", "Mon", "", "Wed", "", "Fri", ""].map(l => `<span>${l}</span>`).join("");
 
       const cellsHtml = [];
       for (let w = 0; w < numWeeks; w++) {
@@ -870,11 +607,10 @@
           const iso = toISO(ms);
           const list = byDate.get(iso) || [];
           const lvl = levelForCount(list.length);
-          const hasUncommitted = list.some(p => !p.committed);
           const cls = [
             "cell",
             lvl ? `lvl-${lvl}` : "",
-            hasUncommitted ? "has-uncommitted" : "",
+            list.some(p => !p.committed) ? "has-uncommitted" : "",
             state.selectedDate === iso ? "selected" : ""
           ].filter(Boolean).join(" ");
           cellsHtml.push(`<div class="${cls}" data-date="${iso}" aria-label="${iso}: ${list.length} solved"></div>`);
@@ -891,7 +627,7 @@
       wrap.querySelectorAll(".cell[data-date]").forEach(cell => {
         const iso = cell.dataset.date;
         cell.addEventListener("mouseenter", e => showTooltip(e, iso, byDate.get(iso) || []));
-        cell.addEventListener("mousemove", e => moveTooltip(e));
+        cell.addEventListener("mousemove", moveTooltip);
         cell.addEventListener("mouseleave", () => tooltip.classList.remove("visible"));
         cell.addEventListener("click", () => {
           state.selectedDate = state.selectedDate === iso ? null : iso;
@@ -902,20 +638,16 @@
 
     function showTooltip(event, iso, list) {
       const tooltip = document.getElementById("tooltip");
-      const countText = list.length === 0
-        ? "No problems solved"
-        : `${list.length} ${list.length === 1 ? "problem" : "problems"}`;
-      const itemsHtml = list.length === 0
-        ? ""
-        : `<ul class="tooltip-list">${list.map(p => `
-            <li class="tooltip-item">
-              <span class="dot ${p.diff.toLowerCase()}"></span>
-              <span>
-                <strong>LC ${p.lc}</strong> · ${escapeHtml(p.title)}
-                <span style="color: var(--muted);">(${p.lang}${p.committed ? "" : ", uncommitted"})</span>
-              </span>
-            </li>
-          `).join("")}</ul>`;
+      const countText = list.length === 0 ? "No problems solved" : `${list.length} ${list.length === 1 ? "problem" : "problems"}`;
+      const itemsHtml = list.length === 0 ? "" : `<ul class="tooltip-list">${list.map(p => `
+        <li class="tooltip-item">
+          <span class="dot ${p.diff.toLowerCase()}"></span>
+          <span>
+            <strong>LC ${p.lc}</strong> · ${escapeHtml(p.title)}
+            <span style="color: var(--muted);">(${escapeHtml(p.lang)}${p.committed ? "" : ", uncommitted"})</span>
+          </span>
+        </li>
+      `).join("")}</ul>`;
       tooltip.innerHTML = `
         <div class="tooltip-date">${formatDisplayDate(iso)}</div>
         <div class="tooltip-count">${countText}</div>
@@ -931,21 +663,15 @@
       const rect = tooltip.getBoundingClientRect();
       let x = event.clientX + pad;
       let y = event.clientY + pad;
-      if (x + rect.width > window.innerWidth - 10) {
-        x = event.clientX - rect.width - pad;
-      }
-      if (y + rect.height > window.innerHeight - 10) {
-        y = event.clientY - rect.height - pad;
-      }
+      if (x + rect.width > window.innerWidth - 10) x = event.clientX - rect.width - pad;
+      if (y + rect.height > window.innerHeight - 10) y = event.clientY - rect.height - pad;
       tooltip.style.left = `${Math.max(8, x)}px`;
       tooltip.style.top = `${Math.max(8, y)}px`;
     }
 
     function renderBars(items) {
       const topicCounts = new Map();
-      for (const p of items) {
-        topicCounts.set(p.topic, (topicCounts.get(p.topic) || 0) + 1);
-      }
+      for (const p of items) topicCounts.set(p.topic, (topicCounts.get(p.topic) || 0) + 1);
       const topicEntries = [...topicCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
       const maxTopic = Math.max(1, ...topicEntries.map(e => e[1]));
       document.getElementById("topic-bars").innerHTML = topicEntries.length
@@ -969,9 +695,8 @@
         </div>
       `).join("");
 
-      const monthKeys = ["2026-06", "2026-09", "2026-12"];
-      const monthNames = { "2026-06": "June 2026", "2026-09": "September 2026", "2026-12": "December 2026" };
-      const monthCounts = monthKeys.map(k => [monthNames[k], items.filter(p => p.date.startsWith(k)).length]);
+      const monthKeys = [...new Set(items.map(p => p.date.slice(0, 7)))].sort();
+      const monthCounts = monthKeys.map(k => [monthLabel(k, true), items.filter(p => p.date.startsWith(k)).length]);
       const maxMonth = Math.max(1, ...monthCounts.map(e => e[1]));
       document.getElementById("month-bars").innerHTML = monthCounts.map(([name, count]) => `
         <div class="bar-row">
@@ -985,9 +710,7 @@
     function renderTable(items) {
       const titleEl = document.getElementById("table-title");
       const clearBtn = document.getElementById("clear-date");
-      const rows = state.selectedDate
-        ? items.filter(p => p.date === state.selectedDate)
-        : items;
+      const rows = state.selectedDate ? items.filter(p => p.date === state.selectedDate) : items;
 
       if (state.selectedDate) {
         titleEl.textContent = `Solved on ${formatDisplayDate(state.selectedDate)} (${rows.length})`;
@@ -1007,9 +730,9 @@
         <tr>
           <td class="lc-num">LC ${p.lc}</td>
           <td>${escapeHtml(p.title)}${p.committed ? "" : `<span class="badge badge-wip">Uncommitted</span>`}</td>
-          <td><span class="badge badge-${p.diff.toLowerCase()}">${p.diff}</span></td>
+          <td><span class="badge badge-${p.diff.toLowerCase()}">${escapeHtml(p.diff)}</span></td>
           <td>${escapeHtml(p.topic)}</td>
-          <td><span class="badge badge-lang">${p.lang}</span></td>
+          <td>${p.langs.map(l => `<span class="badge badge-lang">${escapeHtml(l)}</span>`).join("")}</td>
           <td class="mono">${p.date}</td>
           <td class="mono">${escapeHtml(p.commit)}</td>
           <td class="note-text">${escapeHtml(p.note)}</td>
@@ -1062,6 +785,7 @@
       e.target.textContent = next === "dark" ? "Light mode" : "Dark mode";
     });
 
+    initChrome();
     render();
   </script>
 </body>

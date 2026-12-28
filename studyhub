@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT_DIR"
+
+SRC_DIR="$ROOT_DIR/tools/studyhub"
+BIN="$ROOT_DIR/bin/studyhub"
+SUBMODULE_DIR="data/leetcode-company-wise-problems"
+
+build_bin() {
+    echo "Building studyhub..."
+    mkdir -p "$(dirname "$BIN")"
+    (cd "$SRC_DIR" && go build -o "$BIN" .)
+}
+
+ensure_bin() {
+    if [[ ! -x "$BIN" ]]; then
+        build_bin
+        return
+    fi
+    # Rebuild automatically if any Go source or module file is newer than the binary
+    if find "$SRC_DIR" \( -name '*.go' -o -name 'go.mod' -o -name 'go.sum' \) -newer "$BIN" -print -quit | grep -q .; then
+        build_bin
+    fi
+}
+
+usage() {
+    cat <<'EOF'
+Usage: ./studyhub <command> [args]
+
+Workflow commands:
+  init                 Initialize submodule (if needed), build, fetch metadata, and ingest DB
+  update               Pull latest submodule CSVs, refresh LC metadata, and re-ingest DB
+  build                Force-rebuild bin/studyhub from tools/studyhub
+
+Query & server commands:
+  <lc_number>          Shortcut for `lookup <lc_number>` (e.g. ./studyhub 153)
+  lookup [flags] <k>   Look up companies by LC# or slug (alias: l)
+  serve [flags]        Start the local REST API server on :8080 (alias: s)
+  sync-meta [flags]    Download/refresh data/lc_metadata.json
+  ingest [flags]       Parse submodule CSVs into study.db
+
+Examples:
+  ./studyhub init
+  ./studyhub 153
+  ./studyhub lookup -tf 6m 153
+  ./studyhub lookup -tf 30d two-sum
+  ./studyhub serve -addr :8080
+  ./studyhub update
+EOF
+}
+
+if [[ $# -eq 0 ]]; then
+    usage
+    exit 1
+fi
+
+cmd="$1"
+shift
+
+case "$cmd" in
+    -h|--help|help)
+        usage
+        ;;
+    build)
+        build_bin
+        ;;
+    init)
+        if [[ ! -d "$SUBMODULE_DIR/.git" && ! -f "$SUBMODULE_DIR/.git" ]]; then
+            echo "Initializing submodule..."
+            git submodule update --init --depth 1 "$SUBMODULE_DIR"
+        fi
+        build_bin
+        "$BIN" sync-meta
+        "$BIN" ingest
+        ;;
+    update)
+        echo "Updating company problems submodule..."
+        git submodule update --remote --merge "$SUBMODULE_DIR"
+        ensure_bin
+        "$BIN" sync-meta
+        "$BIN" ingest
+        echo "Update complete. Run 'git status' if you want to commit the new submodule pointer."
+        ;;
+    l|lookup)
+        ensure_bin
+        exec "$BIN" lookup "$@"
+        ;;
+    s|serve)
+        ensure_bin
+        exec "$BIN" serve "$@"
+        ;;
+    sync-meta|ingest)
+        ensure_bin
+        exec "$BIN" "$cmd" "$@"
+        ;;
+    *)
+        # Bare LC number shortcut: `./studyhub 153`
+        if [[ "$cmd" =~ ^[0-9]+$ ]]; then
+            ensure_bin
+            exec "$BIN" lookup "$cmd" "$@"
+        fi
+        echo "Unknown command: $cmd" >&2
+        echo "" >&2
+        usage >&2
+        exit 1
+        ;;
+esac
