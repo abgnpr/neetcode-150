@@ -1,0 +1,37 @@
+# Compiled binaries & shared libraries
+/studyhub
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go test & coverage artifacts
+*.test
+*.out
+coverage.txt
+coverage.html
+profile.cov
+
+# Local Go workspaces
+go.work
+go.work.sum
+
+# Local SQLite files (if run from inside tools/studyhub)
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite*
+
+# Future frontend (Vite / React / Next.js)
+node_modules/
+dist/
+.vite/
+*.local
+
+# Environment & OS files
+.env
+.env.*
+!.env.example
+.DS_Store

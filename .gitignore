@@ -217,3 +217,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# studyhub runtime & build outputs
+/bin/
+study.db
+study.db-wal
+study.db-shm
+study.db-journal
+data/lc_metadata.json

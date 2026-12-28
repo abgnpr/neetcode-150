@@ -1,6 +1,7 @@
 package ingest
 
 import (
+	"database/sql"
 	"encoding/csv"
 	"encoding/json"
 	"fmt"
@@ -197,8 +198,121 @@ func Run(store *db.Store, repoDir, metaPath string) (Stats, error) {
 	return stats, nil
 }
 
-func ingestCSV(path, company, timeframe string, stmtProb, stmtTopic, stmtAppear interface{ Exec(...any) (interface{ RowsAffected() (int64, error) }, error) }) (int, error) {
-	// Unused helper signature avoided below; use *sql.Stmt directly
-	return 0, nil
+func ingestCSV(path, company, timeframe string, stmtProb, stmtTopic, stmtAppear *sql.Stmt) (int, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return 0, err
+	}
+	defer f.Close()
+
+	r := csv.NewReader(f)
+	r.FieldsPerRecord = -1
+
+	header, err := r.Read()
+	if err != nil {
+		if err == io.EOF {
+			return 0, nil
+		}
+		return 0, err
+	}
+
+	idx := map[string]int{}
+	for i, col := range header {
+		idx[strings.ToLower(strings.TrimSpace(strings.TrimPrefix(col, "\ufeff")))] = i
+	}
+	iDiff, okDiff := idx["difficulty"]
+	iTitle, okTitle := idx["title"]
+	iFreq, okFreq := idx["frequency"]
+	iLink, okLink := idx["link"]
+	iTopics, okTopics := idx["topics"]
+	if !okDiff || !okTitle || !okFreq || !okLink {
+		return 0, fmt.Errorf("missing expected columns in header %v", header)
+	}
+
+	count := 0
+	for {
+		rec, err := r.Read()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			return count, err
+		}
+		if len(rec) <= iLink {
+			continue
+		}
+
+		slug := extractSlug(rec[iLink])
+		if slug == "" {
+			continue
+		}
+		title := strings.TrimSpace(rec[iTitle])
+		diff := strings.ToUpper(strings.TrimSpace(rec[iDiff]))
+		freq, _ := strconv.ParseFloat(strings.TrimSpace(rec[iFreq]), 64)
+
+		if _, err := stmtProb.Exec(slug, title, diff); err != nil {
+			return count, err
+		}
+
+		if okTopics && iTopics < len(rec) && rec[iTopics] != "" {
+			for _, rawTopic := range strings.Split(rec[iTopics], ",") {
+				if topic := strings.TrimSpace(rawTopic); topic != "" {
+					if _, err := stmtTopic.Exec(slug, topic); err != nil {
+						return count, err
+					}
+				}
+			}
+		}
+
+		if _, err := stmtAppear.Exec(slug, company, timeframe, freq); err != nil {
+			return count, err
+		}
+		count++
+	}
+	return count, nil
 }
 
+func extractSlug(rawLink string) string {
+	u, err := url.Parse(strings.TrimSpace(rawLink))
+	if err != nil {
+		return ""
+	}
+	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
+	for i, p := range parts {
+		if p == "problems" && i+1 < len(parts) {
+			return strings.ToLower(parts[i+1])
+		}
+	}
+	return ""
+}
+
+func parseTimeframe(filename string) string {
+	lower := strings.ToLower(filename)
+	switch {
+	case strings.HasPrefix(lower, "1.") || strings.Contains(lower, "thirty"):
+		return "30d"
+	case strings.HasPrefix(lower, "2.") || strings.Contains(lower, "three"):
+		return "3m"
+	case strings.HasPrefix(lower, "4.") || strings.Contains(lower, "more"):
+		return ">6m"
+	case strings.HasPrefix(lower, "3.") || strings.Contains(lower, "six"):
+		return "6m"
+	case strings.HasPrefix(lower, "5.") || strings.Contains(lower, "all"):
+		return "all"
+	default:
+		return ""
+	}
+}
+
+func levelToDiff(level int) string {
+	switch level {
+	case 1:
+		return "EASY"
+	case 2:
+		return "MEDIUM"
+	case 3:
+		return "HARD"
+	default:
+		return "UNKNOWN"
+	}
+}
