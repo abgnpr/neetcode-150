@@ -7,7 +7,17 @@ approaches with complexity analysis, correctness tests, and runtime benchmarks.
 ## Progress
 
 See [PROGRESS.md](PROGRESS.md) for the per-problem tracking sheet and
-weak-pattern index.
+weak-pattern index, and open [analysis/leetcode-heatmap.html](analysis/leetcode-heatmap.html)
+in a browser for the interactive offline solve activity heatmap.
+
+Refresh the heatmap from git history, topic notebooks, `PROGRESS.md`, and
+`data/lc_metadata.json` with:
+
+```bash
+uv run python .agents/skills/lc-heatmap/scripts/generate_heatmap.py
+```
+
+(Also available via the `lc-heatmap` skill.)
 
 ## Layout
 
@@ -17,17 +27,26 @@ weak-pattern index.
 │   ├── <Topic>.ipynb          # Python
 │   └── <Topic>.java.ipynb     # Java
 ├── PROGRESS.md                # per-problem tracking & weak-pattern index
+├── analysis/
+│   └── leetcode-heatmap.html  # interactive offline solve activity heatmap
 ├── coach/                     # coaching prompt & per-problem session logs
 │   ├── README.md              # coaching entry point
-│   ├── socratic-algo-coach.md  # canonical coaching prompt
+│   ├── socratic-algo-coach.md # canonical coaching prompt
 │   └── log/                   # LC-<num>.md session notes
+├── data/
+│   ├── leetcode-company-wise-problems/  # read-only company CSV submodule
+│   └── lc_metadata.json                 # cached LeetCode ID <-> slug map
 ├── docs/                      # study workflow & prep guidance
 │   ├── workflow.md
 │   ├── prep-protocol.md
 │   ├── interview-coverage-boundary.md
 │   └── java-notebooks.md
 ├── notes/                     # deep-dive write-ups, linked from the notebooks
-│   └── lc-242-big-o-vs-reality.md
+│   ├── lc-242-big-o-vs-reality.md
+│   └── java_map_compute_vs_computeifabsent_vs_computeifpresent.md
+├── lcdb                       # wrapper script for the local LC database CLI/API
+├── collapse_tests_timeits.py  # collapse Tests/Timeit code cells in notebooks
+├── tools/lcdb/                # Go CLI, SQLite store, ingest & REST API
 ├── scripts/                   # uv-invoked setup and local-server helpers
 │   ├── bootstrap_java_kernel.py
 │   └── java_notebook_server.py
@@ -39,7 +58,8 @@ weak-pattern index.
 ## Coaching
 
 Start with the [coaching guide](coach/README.md) and its
-[Socratic Algorithm Coach prompt](coach/socratic-algo-coach.md). Session notes
+[Socratic Algorithm Coach prompt](coach/socratic-algo-coach.md) (also packaged
+as the `socratic-algorithm-coach` skill under `.agents/skills/`). Session notes
 live in `coach/log/`; standalone technical write-ups live in `notes/`.
 
 ## Per-question structure
@@ -59,7 +79,15 @@ Inside a notebook each problem follows a fixed layout:
   in Python; warmups plus `System.nanoTime()` in Java).
 
 Tests and Timeit code cells are collapsed by default in compatible notebook
-frontends; expand them when you want to inspect or edit the harness.
+frontends; expand them when you want to inspect or edit the harness. To collapse
+them across one or more notebooks (matching `### Tests`, `### Timeit`, or
+`### Timeits` headings, setting `metadata.collapsed` and
+`metadata.jupyter.source_hidden` to `true`, validating via `nbformat`, and
+writing only changed files):
+
+```bash
+uv run python collapse_tests_timeits.py "notebooks/Binary Search.java.ipynb"
+```
 
 A run-config cell near the top of each notebook defines `RUN_TESTS` and
 `RUN_TIMEITS` (both `True` by default). Every Tests cell obeys `RUN_TESTS` and
@@ -140,13 +168,39 @@ to force the fallback.
 The server binds only to localhost. Its state, log, and token are stored in the
 gitignored `.jupyter-java-server/` directory.
 
+## Company lookup database (`lcdb`)
+
+`lcdb` is a local-first Go CLI and REST API (`tools/lcdb/`, full docs in
+[tools/lcdb/README.md](tools/lcdb/README.md)) built on the read-only
+`data/leetcode-company-wise-problems` Git submodule
+([`liquidslr/leetcode-company-wise-problems`](https://github.com/liquidslr/leetcode-company-wise-problems))
+and cached problem metadata (`data/lc_metadata.json`). It ingests company-tagged
+CSVs into a local SQLite database (`study.db`) using pure-Go SQLite (no CGO).
+
+From the repo root (requires Go):
+
+```bash
+# First-time setup: init submodule, build bin/lcdb, sync metadata, ingest study.db
+./lcdb init
+
+# Lookups and local API
+./lcdb 153                      # all-time companies for LC #153
+./lcdb lookup -tf 6m 153        # timeframes: 30d, 3m, 6m, >6m, all
+./lcdb serve                    # REST API on http://localhost:8080
+
+# Refresh submodule CSVs, metadata, and study.db (preserves user_progress)
+./lcdb update
+```
+
+`bin/lcdb` and `study.db` are gitignored local build and runtime outputs.
+
 ## Agent skills
 
-Three repo-specific skills automate the per-problem loop (full guide:
-[docs/workflow.md](docs/workflow.md)). Skills live in `.agents/skills/`, with a
-compatibility symlink at `.claude/skills`. Codex uses `$lc-new-problem`,
-`$lc-tests-timeits`, and `$lc-progress-sync`; Claude Code uses the slash commands
-below. Other agents can read the corresponding `SKILL.md` and follow its steps.
+Seven repo-specific skills live in `.agents/skills/`, with a compatibility
+symlink at `.claude/skills`. Three automate the per-problem loop (full guide:
+[docs/workflow.md](docs/workflow.md)). Codex uses `$<skill-name>`; Claude Code
+uses `/<skill-name>`. Other agents can read the corresponding `SKILL.md` and
+follow its steps.
 
 | Command | Does | When |
 |---------|------|------|
@@ -165,6 +219,15 @@ Typical usage:
 4. Run the notebook, then invoke `$lc-progress-sync` or `/lc-progress-sync` to
    update the shared tracker.
 
+Additional skills in `.agents/skills/`:
+
+| Command | Does | When |
+|---------|------|------|
+| `/lc-heatmap` | Regenerate [analysis/leetcode-heatmap.html](analysis/leetcode-heatmap.html) from git history, notebooks, `PROGRESS.md`, and `data/lc_metadata.json` | refreshing or rebuilding the solve heatmap |
+| `/leetcode-java-harness` | Generate a verified 6-cell nbformat 4.5 Java IJava/JShell stub, hidden Tests, and hidden Timeit JSON harness (`./lc_<N>_harness.json`) | preparing a Java harness to splice into a notebook |
+| `/leetcode-submission-analyzer` | Post-submission review (Approach, Efficiency, Code Style, Edge Cases, Language Idioms), with optional raw JSON output | reviewing or grading a DSA solution |
+| `/socratic-algorithm-coach` | Socratic interview coaching with spoiler protection, graduated hints, and first-principles feedback | working through a problem or practicing interviews |
+
 ### Claude Code model guidance
 
 Set it with `/model` before invoking. Cheap tier to *track*, top tier to
@@ -181,6 +244,5 @@ Set it with `/model` before invoking. Cheap tier to *track*, top tier to
 
 New problems follow the structure above. The end-to-end study loop and the skills
 that automate it are documented in [docs/workflow.md](docs/workflow.md). Agents
-working in this repo should read [AGENTS.md](AGENTS.md); the per-problem skills
-(`lc-new-problem`, `lc-tests-timeits`, `lc-progress-sync`) live under
+working in this repo should read [AGENTS.md](AGENTS.md); repo skills live under
 `.agents/skills/`.
