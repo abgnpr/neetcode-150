@@ -1,4 +1,4 @@
-module studyhub
+module lcdb
 
 go 1.27.5
 

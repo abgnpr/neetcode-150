@@ -218,7 +218,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# studyhub runtime & build outputs
+# lcdb runtime & build outputs
 /bin/
 study.db
 study.db-wal

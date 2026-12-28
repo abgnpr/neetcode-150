@@ -1,5 +1,5 @@
 # Compiled binaries & shared libraries
-/studyhub
+/lcdb
 *.exe
 *.exe~
 *.dll
@@ -17,7 +17,7 @@ profile.cov
 go.work
 go.work.sum
 
-# Local SQLite files (if run from inside tools/studyhub)
+# Local SQLite files (if run from inside tools/lcdb)
 *.db
 *.db-wal
 *.db-shm

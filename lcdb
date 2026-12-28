@@ -4,12 +4,12 @@ set -euo pipefail
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
 
-SRC_DIR="$ROOT_DIR/tools/studyhub"
-BIN="$ROOT_DIR/bin/studyhub"
+SRC_DIR="$ROOT_DIR/tools/lcdb"
+BIN="$ROOT_DIR/bin/lcdb"
 SUBMODULE_DIR="data/leetcode-company-wise-problems"
 
 build_bin() {
-    echo "Building studyhub..."
+    echo "Building lcdb..."
     mkdir -p "$(dirname "$BIN")"
     (cd "$SRC_DIR" && go build -o "$BIN" .)
 }
@@ -27,27 +27,27 @@ ensure_bin() {
 
 usage() {
     cat <<'EOF'
-Usage: ./studyhub <command> [args]
+Usage: ./lcdb <command> [args]
 
 Workflow commands:
   init                 Initialize submodule (if needed), build, fetch metadata, and ingest DB
   update               Pull latest submodule CSVs, refresh LC metadata, and re-ingest DB
-  build                Force-rebuild bin/studyhub from tools/studyhub
+  build                Force-rebuild bin/lcdb from tools/lcdb
 
 Query & server commands:
-  <lc_number>          Shortcut for `lookup <lc_number>` (e.g. ./studyhub 153)
+  <lc_number>          Shortcut for `lookup <lc_number>` (e.g. ./lcdb 153)
   lookup [flags] <k>   Look up companies by LC# or slug (alias: l)
   serve [flags]        Start the local REST API server on :8080 (alias: s)
   sync-meta [flags]    Download/refresh data/lc_metadata.json
   ingest [flags]       Parse submodule CSVs into study.db
 
 Examples:
-  ./studyhub init
-  ./studyhub 153
-  ./studyhub lookup -tf 6m 153
-  ./studyhub lookup -tf 30d two-sum
-  ./studyhub serve -addr :8080
-  ./studyhub update
+  ./lcdb init
+  ./lcdb 153
+  ./lcdb lookup -tf 6m 153
+  ./lcdb lookup -tf 30d two-sum
+  ./lcdb serve -addr :8080
+  ./lcdb update
 EOF
 }
 
@@ -96,7 +96,7 @@ case "$cmd" in
         exec "$BIN" "$cmd" "$@"
         ;;
     *)
-        # Bare LC number shortcut: `./studyhub 153`
+        # Bare LC number shortcut: `./lcdb 153`
         if [[ "$cmd" =~ ^[0-9]+$ ]]; then
             ensure_bin
             exec "$BIN" lookup "$cmd" "$@"

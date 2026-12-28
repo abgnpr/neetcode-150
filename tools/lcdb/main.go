@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"text/tabwriter"
 
-	"studyhub/internal/db"
-	"studyhub/internal/ingest"
-	"studyhub/internal/server"
+	"lcdb/internal/db"
+	"lcdb/internal/ingest"
+	"lcdb/internal/server"
 )
 
 func main() {
@@ -62,7 +62,7 @@ func main() {
 		_ = fs.Parse(args)
 
 		if fs.NArg() < 1 {
-			log.Fatal("usage: studyhub lookup [-tf 6m] <lc_number_or_slug>")
+			log.Fatal("usage: lcdb lookup [-tf 6m] <lc_number_or_slug>")
 		}
 		key := fs.Arg(0)
 
@@ -111,7 +111,7 @@ func main() {
 		}
 		defer store.Close()
 
-		log.Printf("StudyHub API listening on http://localhost%s", *addr)
+		log.Printf("lcdb API listening on http://localhost%s", *addr)
 		log.Fatal(http.ListenAndServe(*addr, server.NewHandler(store)))
 
 	default:
@@ -121,5 +121,5 @@ func main() {
 }
 
 func usage() {
-	fmt.Println("Usage: studyhub <sync-meta|ingest|lookup|serve> [flags]")
+	fmt.Println("Usage: lcdb <sync-meta|ingest|lookup|serve> [flags]")
 }

@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"studyhub/internal/db"
+	"lcdb/internal/db"
 )
 
 func NewHandler(store *db.Store) http.Handler {

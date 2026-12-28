@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"studyhub/internal/db"
+	"lcdb/internal/db"
 )
 
 type Stats struct {
@@ -44,7 +44,7 @@ func SyncMetadata(metaPath string) error {
 	if err != nil {
 		return err
 	}
-	req.Header.Set("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) studyhub/1.0")
+	req.Header.Set("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) lcdb/1.0")
 
 	client := &http.Client{Timeout: 30 * time.Second}
 	resp, err := client.Do(req)
