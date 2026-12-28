@@ -2,9 +2,9 @@
 
 <div align="center">
 
-## `10 / 150` problems complete
+## `16 / 150` problems complete
 
-`██░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **7%**
+`███░░░░░░░░░░░░░░░░░░░░░░░░░░░` **11%**
 
 P1 · excludes bonus problems
 
@@ -12,10 +12,10 @@ P1 · excludes bonus problems
 
 ```text
 Arrays & Hashing       ██████████████████               9/9
-Two Pointers           ██░░░░░░░░                       1/5
-Sliding Window         ░░░░░░░░░░░░                     0/6
+Two Pointers           ████░░░░░░                       2/5
+Sliding Window         ██░░░░░░░░░░                     1/6
 Stack                  ░░░░░░░░░░░░░░                   0/7
-Binary Search          ░░░░░░░░░░░░░░                   0/7
+Binary Search          ████████░░░░░░                   4/7
 Linked List            ░░░░░░░░░░░░░░░░░░░░░░           0/11
 Trees                  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   0/15
 Heap / Priority Queue  ░░░░░░░░░░░░░░                   0/7
@@ -44,11 +44,11 @@ Patterns transfer between problems; this is how you find the patterns you keep m
 
 | Pass | Done |
 |------|------|
-| P1 | 10 / 150 (+1 bonus outside the 150: LC 659) |
+| P1 | 16 / 150 (+1 bonus outside the 150: LC 659) |
 | P2 | 0 / 150 |
 | P3 | 0 / 150 |
 
-Topics live one-notebook-per-topic. Started: **Arrays & Hashing**, **Two Pointers**, **Greedy** (bonus only).
+Topics live one-notebook-per-topic. Started: **Arrays & Hashing**, **Two Pointers**, **Sliding Window**, **Binary Search**, **Greedy** (bonus only).
 
 ## Arrays & Hashing
 
@@ -69,7 +69,7 @@ Topics live one-notebook-per-topic. Started: **Arrays & Hashing**, **Two Pointer
 | LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
 |-----|-------|----|----|----|---------|------|-------|------|------|
 | 125 | Valid Palindrome | ✅ | ⬜ | ⬜ | Two pointers, skip non-alphanumeric | Easy | | | Java |
-| 167 | Two Sum II Input Array Is Sorted | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 167 | Two Sum II Input Array Is Sorted | ✅ | ⬜ | ⬜ | Two pointers (opposite ends) | Medium | | | Java · variant (b) still todo |
 | 15 | 3Sum | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 11 | Container With Most Water | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 42 | Trapping Rain Water | ⬜ | ⬜ | ⬜ | | Hard | | | |
@@ -78,7 +78,7 @@ Topics live one-notebook-per-topic. Started: **Arrays & Hashing**, **Two Pointer
 
 | LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
 |-----|-------|----|----|----|---------|------|-------|------|------|
-| 121 | Best Time to Buy And Sell Stock | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 121 | Best Time to Buy And Sell Stock | ✅ | ⬜ | ⬜ | Running min / single pass | Easy | | | Java |
 | 3 | Longest Substring Without Repeating Characters | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 424 | Longest Repeating Character Replacement | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 567 | Permutation In String | ⬜ | ⬜ | ⬜ | | Medium | | | |
@@ -101,12 +101,12 @@ Topics live one-notebook-per-topic. Started: **Arrays & Hashing**, **Two Pointer
 
 | LC# | Title | P1 | P2 | P3 | Pattern | Diff | Solo? | Time | Note |
 |-----|-------|----|----|----|---------|------|-------|------|------|
-| 704 | Binary Search | ⬜ | ⬜ | ⬜ | | Easy | | | |
+| 704 | Binary Search | ✅ | ⬜ | ⬜ | Binary search (iterative + recursive) | Easy | | | Java |
 | 74 | Search a 2D Matrix | ⬜ | ⬜ | ⬜ | | Medium | | | |
 | 875 | Koko Eating Bananas | ⬜ | ⬜ | ⬜ | | Medium | | | |
-| 153 | Find Minimum In Rotated Sorted Array | ⬜ | ⬜ | ⬜ | | Medium | | | |
-| 33 | Search In Rotated Sorted Array | ⬜ | ⬜ | ⬜ | | Medium | | | |
-| 981 | Time Based Key Value Store | ⬜ | ⬜ | ⬜ | | Medium | | | |
+| 153 | Find Minimum In Rotated Sorted Array | ✅ | ⬜ | ⬜ | Binary search on rotated array | Medium | | | Java |
+| 33 | Search In Rotated Sorted Array | ✅ | ⬜ | ⬜ | Find pivot + binary search | Medium | | | Java |
+| 981 | Time Based Key Value Store | ✅ | ⬜ | ⬜ | HashMap + binary search on timestamp | Medium | | | Java |
 | 4 | Median of Two Sorted Arrays | ⬜ | ⬜ | ⬜ | | Hard | | | |
 
 ## Linked List

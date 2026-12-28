@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeetCode Activity Heatmap — neetcode-150</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1f252e;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #39d353;
+      --link: #58a6ff;
+      --lvl-0: #1b222c;
+      --lvl-1: #0e4429;
+      --lvl-2: #006d32;
+      --lvl-3: #26a641;
+      --lvl-4: #39d353;
+      --cell-outline: rgba(255, 255, 255, 0.05);
+      --uncommitted: #f0b72f;
+      --easy: #3fb950;
+      --easy-bg: rgba(63, 185, 80, 0.14);
+      --medium: #d29922;
+      --medium-bg: rgba(210, 153, 34, 0.15);
+      --hard: #f85149;
+      --hard-bg: rgba(248, 81, 73, 0.15);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-2: #f0f3f6;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #656d76;
+      --accent: #1a7f37;
+      --link: #0969da;
+      --lvl-0: #ebedf0;
+      --lvl-1: #9be9a8;
+      --lvl-2: #40c463;
+      --lvl-3: #30a14e;
+      --lvl-4: #216e39;
+      --cell-outline: rgba(31, 35, 40, 0.06);
+      --uncommitted: #bf8700;
+      --easy: #1a7f37;
+      --easy-bg: rgba(26, 127, 55, 0.1);
+      --medium: #9a6700;
+      --medium-bg: rgba(154, 103, 0, 0.1);
+      --hard: #cf222e;
+      --hard-bg: rgba(207, 34, 46, 0.1);
+      --shadow: 0 10px 28px rgba(31, 35, 40, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 20px 56px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button, .toggle-label {
+      appearance: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover, .toggle-label:hover {
+      background: var(--surface-2);
+    }
+
+    button.active {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      font-weight: 600;
+    }
+
+    .toggle-label input {
+      accent-color: var(--uncommitted);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-top: 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-detail {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pill {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+    }
+
+    .filter-pill.active {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .heatmap-scroll {
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .heatmap-grid-wrap {
+      display: inline-grid;
+      grid-template-columns: 34px auto;
+      gap: 6px;
+      align-items: start;
+      min-width: fit-content;
+    }
+
+    .months-row {
+      grid-column: 2;
+      position: relative;
+      height: 18px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .month-label {
+      position: absolute;
+      top: 0;
+      white-space: nowrap;
+    }
+
+    .day-labels {
+      display: grid;
+      grid-template-rows: repeat(7, var(--cell-size));
+      gap: var(--cell-gap);
+      font-size: 0.7rem;
+      color: var(--muted);
+      align-items: center;
+      text-align: right;
+      padding-right: 4px;
+    }
+
+    .weeks-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(7, var(--cell-size));
+      gap: var(--cell-gap);
+    }
+
+    .cell {
+      width: var(--cell-size);
+      height: var(--cell-size);
+      border-radius: 4px;
+      background: var(--lvl-0);
+      outline: 1px solid var(--cell-outline);
+      outline-offset: -1px;
+      cursor: pointer;
+      transition: transform 0.08s ease, outline-color 0.12s ease;
+    }
+
+    .cell.out-of-range {
+      background: transparent;
+      outline: none;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .cell.lvl-1 { background: var(--lvl-1); }
+    .cell.lvl-2 { background: var(--lvl-2); }
+    .cell.lvl-3 { background: var(--lvl-3); }
+    .cell.lvl-4 { background: var(--lvl-4); }
+
+    .cell.has-uncommitted {
+      outline: 2px dashed var(--uncommitted);
+      outline-offset: -1px;
+    }
+
+    .cell.selected {
+      outline: 2px solid var(--link);
+      outline-offset: 1px;
+      z-index: 2;
+    }
+
+    .cell:not(.out-of-range):hover {
+      transform: scale(1.12);
+      outline: 2px solid var(--text);
+      outline-offset: 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .heatmap-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      outline: 1px solid var(--cell-outline);
+      outline-offset: -1px;
+    }
+
+    .legend-swatch.uncommitted {
+      background: var(--lvl-1);
+      outline: 2px dashed var(--uncommitted);
+      outline-offset: -1px;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 145px 1fr 32px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .bar-name {
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      height: 9px;
+      background: var(--lvl-0);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--lvl-3);
+      transition: width 0.25s ease;
+    }
+
+    .bar-fill.easy { background: var(--easy); }
+    .bar-fill.medium { background: var(--medium); }
+    .bar-fill.hard { background: var(--hard); }
+
+    .bar-count {
+      text-align: right;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-2);
+    }
+
+    .lc-num {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-easy { color: var(--easy); background: var(--easy-bg); }
+    .badge-medium { color: var(--medium); background: var(--medium-bg); }
+    .badge-hard { color: var(--hard); background: var(--hard-bg); }
+    .badge-wip {
+      color: var(--uncommitted);
+      background: rgba(240, 183, 47, 0.14);
+      margin-left: 6px;
+    }
+
+    .badge-lang {
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: transparent;
+      font-weight: 500;
+    }
+
+    .note-text {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      max-width: 340px;
+      font-size: 0.8rem;
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.08s ease;
+    }
+
+    .tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tooltip-date {
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .tooltip-count {
+      color: var(--muted);
+      font-size: 0.76rem;
+      margin-bottom: 6px;
+    }
+
+    .tooltip-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tooltip-item {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      line-height: 1.35;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transform: translateY(-1px);
+    }
+
+    .dot.easy { background: var(--easy); }
+    .dot.medium { background: var(--medium); }
+    .dot.hard { background: var(--hard); }
+
+    footer {
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    .empty-row {
+      color: var(--muted);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .clear-btn {
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-color: var(--link);
+      color: var(--link);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>LeetCode Activity Heatmap</h1>
+        <p class="subtitle">Derived from <code>neetcode-150</code> git commit history (2026-06-16 to 2026-12-26)</p>
+      </div>
+      <div class="controls">
+        <button id="range-active" class="active" type="button">Jun–Dec 2026</button>
+        <button id="range-full" type="button">Full 2026</button>
+        <label class="toggle-label">
+          <input id="toggle-uncommitted" type="checkbox" checked>
+          Include uncommitted (LC 121)
+        </label>
+        <button id="toggle-theme" type="button" aria-label="Toggle light or dark theme">Light mode</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" id="stats-grid"></section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Daily solves</h2>
+        <div class="filter-row" style="margin-bottom: 0;" id="difficulty-filters"></div>
+      </div>
+      <div class="filter-row" id="topic-filters"></div>
+
+      <div class="heatmap-scroll">
+        <div class="heatmap-grid-wrap" id="heatmap-wrap"></div>
+      </div>
+
+      <div class="heatmap-footer">
+        <span>Hover any square for details. Click a day to filter the table below.</span>
+        <span class="legend">
+          <span>Less</span>
+          <span class="legend-swatch" style="background: var(--lvl-0);"></span>
+          <span class="legend-swatch" style="background: var(--lvl-1);" title="1 problem"></span>
+          <span class="legend-swatch" style="background: var(--lvl-2);" title="2 problems"></span>
+          <span class="legend-swatch" style="background: var(--lvl-3);" title="3 problems"></span>
+          <span class="legend-swatch" style="background: var(--lvl-4);" title="4+ problems"></span>
+          <span>More</span>
+          <span style="margin-left: 10px; display: inline-flex; align-items: center; gap: 5px;">
+            <span class="legend-swatch uncommitted"></span>
+            Uncommitted
+          </span>
+        </span>
+      </div>
+    </section>
+
+    <section class="split-grid">
+      <div class="card" style="margin-bottom: 0;">
+        <div class="card-header">
+          <h2 class="card-title">By topic</h2>
+        </div>
+        <div class="bar-list" id="topic-bars"></div>
+      </div>
+      <div class="card" style="margin-bottom: 0;">
+        <div class="card-header">
+          <h2 class="card-title">By difficulty &amp; month</h2>
+        </div>
+        <div class="bar-list" id="diff-bars" style="margin-bottom: 16px;"></div>
+        <div class="bar-list" id="month-bars"></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top: 18px;">
+      <div class="card-header">
+        <h2 class="card-title" id="table-title">Solved problems</h2>
+        <button id="clear-date" class="clear-btn" type="button" style="display: none;">Clear day filter</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Problem</th>
+              <th>Title</th>
+              <th>Difficulty</th>
+              <th>Topic</th>
+              <th>Lang</th>
+              <th>Date</th>
+              <th>Commit</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="problem-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Dates are commit dates (upper bounds on when a problem was actually solved, especially batched commits like <code>cc0cd17</code> on 2026-12-16).<br>
+      Excluded (TODO/WIP stubs only in git history): LC 11, 15, 42, 81, 154.
+    </footer>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+  <script>
+    const PROBLEMS = [
+      { lc: 1,    title: "Two Sum",                                    diff: "Easy",   topic: "Arrays & Hashing", lang: "Python", date: "2026-06-16", commit: "e171c7d", note: "Expanded to 3 approaches on 2026-06-18", committed: true },
+      { lc: 242,  title: "Valid Anagram",                              diff: "Easy",   topic: "Arrays & Hashing", lang: "Python", date: "2026-06-18", commit: "bd4ddd3", note: "5 approaches", committed: true },
+      { lc: 49,   title: "Group Anagrams",                             diff: "Medium", topic: "Arrays & Hashing", lang: "Python", date: "2026-06-19", commit: "70af7f9", note: "4 approaches", committed: true },
+      { lc: 347,  title: "Top K Frequent Elements",                    diff: "Medium", topic: "Arrays & Hashing", lang: "Python", date: "2026-06-23", commit: "8d396b6", note: "5 approaches", committed: true },
+      { lc: 271,  title: "Encode and Decode Strings",                  diff: "Medium", topic: "Arrays & Hashing", lang: "Python", date: "2026-06-25", commit: "bb714f0", note: "Updated 2026-09-11", committed: true },
+      { lc: 659,  title: "Split Array into Consecutive Subsequences",  diff: "Medium", topic: "Greedy (Bonus)",   lang: "Python", date: "2026-06-25", commit: "bb714f0", note: "Deep-dive logged 2026-06-24", committed: true },
+      { lc: 217,  title: "Contains Duplicate",                         diff: "Easy",   topic: "Arrays & Hashing", lang: "Java",   date: "2026-09-14", commit: "ee20528", note: "3 approaches", committed: true },
+      { lc: 238,  title: "Product of Array Except Self",               diff: "Medium", topic: "Arrays & Hashing", lang: "Java",   date: "2026-09-15", commit: "01c4cdb", note: "5 approaches", committed: true },
+      { lc: 36,   title: "Valid Sudoku",                               diff: "Medium", topic: "Arrays & Hashing", lang: "Java",   date: "2026-09-15", commit: "ff7e446", note: "9/9 passing", committed: true },
+      { lc: 128,  title: "Longest Consecutive Sequence",               diff: "Medium", topic: "Arrays & Hashing", lang: "Java",   date: "2026-09-16", commit: "bea182f", note: "2 approaches", committed: true },
+      { lc: 125,  title: "Valid Palindrome",                           diff: "Easy",   topic: "Two Pointers",     lang: "Java",   date: "2026-09-16", commit: "8da791b", note: "3 approaches", committed: true },
+      { lc: 167,  title: "Two Sum II - Input Array Is Sorted",         diff: "Medium", topic: "Two Pointers",     lang: "Java",   date: "2026-12-16", commit: "cc0cd17", note: "lc_167a passes 29/29; lc_167b TODO", committed: true },
+      { lc: 704,  title: "Binary Search",                              diff: "Easy",   topic: "Binary Search",    lang: "Java",   date: "2026-12-16", commit: "cc0cd17", note: "2 approaches", committed: true },
+      { lc: 367,  title: "Valid Perfect Square",                       diff: "Easy",   topic: "Binary Search",    lang: "Java",   date: "2026-12-16", commit: "cc0cd17", note: "11/11 passing", committed: true },
+      { lc: 153,  title: "Find Minimum in Rotated Sorted Array",       diff: "Medium", topic: "Binary Search",    lang: "Java",   date: "2026-12-16", commit: "cc0cd17", note: "11/11 passing", committed: true },
+      { lc: 33,   title: "Search in Rotated Sorted Array",             diff: "Medium", topic: "Binary Search",    lang: "Java",   date: "2026-12-21", commit: "957b7b1", note: "11/11 passing", committed: true },
+      { lc: 852,  title: "Peak Index in a Mountain Array",             diff: "Medium", topic: "Binary Search",    lang: "Java",   date: "2026-12-21", commit: "957b7b1", note: "8/8 passing", committed: true },
+      { lc: 162,  title: "Find Peak Element",                          diff: "Medium", topic: "Binary Search",    lang: "Java",   date: "2026-12-21", commit: "957b7b1", note: "10/10 passing", committed: true },
+      { lc: 540,  title: "Single Element in a Sorted Array",           diff: "Medium", topic: "Binary Search",    lang: "Java",   date: "2026-12-21", commit: "957b7b1", note: "2 approaches", committed: true },
+      { lc: 1095, title: "Find in Mountain Array",                     diff: "Hard",   topic: "Binary Search",    lang: "Java",   date: "2026-12-22", commit: "e7ccd5c", note: "10/10 passing", committed: true },
+      { lc: 981,  title: "Time Based Key-Value Store",                 diff: "Medium", topic: "Binary Search",    lang: "Java",   date: "2026-12-23", commit: "7513587", note: "Added 2026-12-22, fixed 2026-12-23", committed: true },
+      { lc: 121,  title: "Best Time to Buy and Sell Stock",            diff: "Easy",   topic: "Sliding Window",   lang: "Java",   date: "2026-12-26", commit: "working tree", note: "Uncommitted; 14/14 passing", committed: false }
+    ];
+
+    const state = {
+      range: "active", // "active" (Jun-Dec 2026) | "full" (Jan-Dec 2026)
+      includeUncommitted: true,
+      diffFilter: "All",
+      topicFilter: "All",
+      selectedDate: null
+    };
+
+    const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const DAYS_LONG = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const DAY_MS = 86400000;
+
+    function toISO(ms) {
+      const d = new Date(ms);
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+      const day = String(d.getUTCDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseISO(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return Date.UTC(y, m - 1, d);
+    }
+
+    function formatDisplayDate(iso) {
+      const d = new Date(parseISO(iso));
+      return `${DAYS_LONG[d.getUTCDay()]}, ${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+    }
+
+    function getFilteredProblems() {
+      return PROBLEMS.filter(p => {
+        if (!state.includeUncommitted && !p.committed) return false;
+        if (state.diffFilter !== "All" && p.diff !== state.diffFilter) return false;
+        if (state.topicFilter !== "All" && p.topic !== state.topicFilter) return false;
+        return true;
+      });
+    }
+
+    function levelForCount(n) {
+      if (n <= 0) return 0;
+      if (n === 1) return 1;
+      if (n === 2) return 2;
+      if (n === 3) return 3;
+      return 4;
+    }
+
+    function computeLongestStreak(sortedDates) {
+      if (sortedDates.length === 0) return { len: 0, start: null, end: null };
+      let bestLen = 1, bestStart = sortedDates[0], bestEnd = sortedDates[0];
+      let curLen = 1, curStart = sortedDates[0];
+      for (let i = 1; i < sortedDates.length; i++) {
+        const prev = parseISO(sortedDates[i - 1]);
+        const curr = parseISO(sortedDates[i]);
+        if (curr - prev === DAY_MS) {
+          curLen++;
+        } else {
+          curLen = 1;
+          curStart = sortedDates[i];
+        }
+        if (curLen >= bestLen) {
+          bestLen = curLen;
+          bestStart = curStart;
+          bestEnd = sortedDates[i];
+        }
+      }
+      return { len: bestLen, start: bestStart, end: bestEnd };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderFilters() {
+      const diffs = ["All", "Easy", "Medium", "Hard"];
+      const diffEl = document.getElementById("difficulty-filters");
+      diffEl.innerHTML = diffs.map(d =>
+        `<button type="button" class="filter-pill ${state.diffFilter === d ? "active" : ""}" data-diff="${d}">${d}</button>`
+      ).join("");
+      diffEl.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.diffFilter = btn.dataset.diff;
+          render();
+        });
+      });
+
+      const topics = ["All", ...new Set(PROBLEMS.map(p => p.topic))];
+      const topicEl = document.getElementById("topic-filters");
+      topicEl.innerHTML = topics.map(t =>
+        `<button type="button" class="filter-pill ${state.topicFilter === t ? "active" : ""}" data-topic="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+      ).join("");
+      topicEl.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.topicFilter = btn.dataset.topic;
+          render();
+        });
+      });
+    }
+
+    function renderStats(items, byDate) {
+      const activeDates = [...byDate.keys()].sort();
+      const total = items.length;
+      const uncommittedCount = items.filter(p => !p.committed).length;
+      const bestDay = activeDates.reduce((best, d) => {
+        const count = byDate.get(d).length;
+        if (!best || count > best.count) return { date: d, count };
+        return best;
+      }, null);
+      const bestDaysAll = bestDay
+        ? activeDates.filter(d => byDate.get(d).length === bestDay.count)
+        : [];
+      const streak = computeLongestStreak(activeDates);
+
+      const pyCount = items.filter(p => p.lang === "Python").length;
+      const javaCount = items.filter(p => p.lang === "Java").length;
+
+      document.getElementById("stats-grid").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Problems Solved</div>
+          <div class="stat-value">${total}</div>
+          <div class="stat-detail">${uncommittedCount ? `includes ${uncommittedCount} uncommitted` : "all committed"}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Days</div>
+          <div class="stat-value">${activeDates.length}</div>
+          <div class="stat-detail">${activeDates.length ? `${activeDates[0]} to ${activeDates[activeDates.length - 1]}` : "no matching days"}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Best Day</div>
+          <div class="stat-value">${bestDay ? bestDay.count : 0}</div>
+          <div class="stat-detail">${bestDaysAll.length ? bestDaysAll.map(d => d.slice(5)).join(", ") : "—"}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Longest Streak</div>
+          <div class="stat-value">${streak.len}${streak.len === 1 ? " day" : " days"}</div>
+          <div class="stat-detail">${streak.start ? `${streak.start.slice(5)} → ${streak.end.slice(5)}` : "—"}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Languages</div>
+          <div class="stat-value">${javaCount}J / ${pyCount}P</div>
+          <div class="stat-detail">Java ${javaCount} · Python ${pyCount}</div>
+        </div>
+      `;
+    }
+
+    function renderHeatmap(byDate) {
+      const wrap = document.getElementById("heatmap-wrap");
+      const isActiveRange = state.range === "active";
+      const cellSize = isActiveRange ? 24 : 14;
+      const cellGap = isActiveRange ? 5 : 4;
+      wrap.style.setProperty("--cell-size", `${cellSize}px`);
+      wrap.style.setProperty("--cell-gap", `${cellGap}px`);
+
+      const startMs = Date.UTC(2026, isActiveRange ? 5 : 0, 1);
+      const endMs = Date.UTC(2026, 11, 31);
+
+      const startDow = new Date(startMs).getUTCDay();
+      const gridStartMs = startMs - startDow * DAY_MS;
+      const endDow = new Date(endMs).getUTCDay();
+      const gridEndMs = endMs + (6 - endDow) * DAY_MS;
+
+      const totalDays = Math.round((gridEndMs - gridStartMs) / DAY_MS) + 1;
+      const numWeeks = Math.ceil(totalDays / 7);
+
+      const monthPositions = [];
+      let prevMonth = -1;
+      for (let w = 0; w < numWeeks; w++) {
+        for (let dow = 0; dow < 7; dow++) {
+          const ms = gridStartMs + (w * 7 + dow) * DAY_MS;
+          if (ms < startMs || ms > endMs) continue;
+          const m = new Date(ms).getUTCMonth();
+          if (m !== prevMonth && new Date(ms).getUTCDate() <= 7) {
+            monthPositions.push({ month: MONTHS[m], week: w });
+            prevMonth = m;
+          }
+          break;
+        }
+      }
+      // Ensure the very first visible month label is placed at week 0
+      if (monthPositions.length === 0 || monthPositions[0].week > 1) {
+        monthPositions.unshift({ month: MONTHS[new Date(startMs).getUTCMonth()], week: 0 });
+      }
+
+      const monthHtml = monthPositions.map(({ month, week }) =>
+        `<span class="month-label" style="left: ${week * (cellSize + cellGap)}px;">${month}</span>`
+      ).join("");
+
+      const dayLabelsHtml = ["", "Mon", "", "Wed", "", "Fri", ""]
+        .map(lbl => `<span>${lbl}</span>`).join("");
+
+      const cellsHtml = [];
+      for (let w = 0; w < numWeeks; w++) {
+        for (let dow = 0; dow < 7; dow++) {
+          const ms = gridStartMs + (w * 7 + dow) * DAY_MS;
+          if (ms < startMs || ms > endMs) {
+            cellsHtml.push(`<div class="cell out-of-range"></div>`);
+            continue;
+          }
+          const iso = toISO(ms);
+          const list = byDate.get(iso) || [];
+          const lvl = levelForCount(list.length);
+          const hasUncommitted = list.some(p => !p.committed);
+          const cls = [
+            "cell",
+            lvl ? `lvl-${lvl}` : "",
+            hasUncommitted ? "has-uncommitted" : "",
+            state.selectedDate === iso ? "selected" : ""
+          ].filter(Boolean).join(" ");
+          cellsHtml.push(`<div class="${cls}" data-date="${iso}" aria-label="${iso}: ${list.length} solved"></div>`);
+        }
+      }
+
+      wrap.innerHTML = `
+        <div class="months-row" style="width: ${numWeeks * (cellSize + cellGap) - cellGap}px;">${monthHtml}</div>
+        <div class="day-labels">${dayLabelsHtml}</div>
+        <div class="weeks-grid">${cellsHtml.join("")}</div>
+      `;
+
+      const tooltip = document.getElementById("tooltip");
+      wrap.querySelectorAll(".cell[data-date]").forEach(cell => {
+        const iso = cell.dataset.date;
+        cell.addEventListener("mouseenter", e => showTooltip(e, iso, byDate.get(iso) || []));
+        cell.addEventListener("mousemove", e => moveTooltip(e));
+        cell.addEventListener("mouseleave", () => tooltip.classList.remove("visible"));
+        cell.addEventListener("click", () => {
+          state.selectedDate = state.selectedDate === iso ? null : iso;
+          render();
+        });
+      });
+    }
+
+    function showTooltip(event, iso, list) {
+      const tooltip = document.getElementById("tooltip");
+      const countText = list.length === 0
+        ? "No problems solved"
+        : `${list.length} ${list.length === 1 ? "problem" : "problems"}`;
+      const itemsHtml = list.length === 0
+        ? ""
+        : `<ul class="tooltip-list">${list.map(p => `
+            <li class="tooltip-item">
+              <span class="dot ${p.diff.toLowerCase()}"></span>
+              <span>
+                <strong>LC ${p.lc}</strong> · ${escapeHtml(p.title)}
+                <span style="color: var(--muted);">(${p.lang}${p.committed ? "" : ", uncommitted"})</span>
+              </span>
+            </li>
+          `).join("")}</ul>`;
+      tooltip.innerHTML = `
+        <div class="tooltip-date">${formatDisplayDate(iso)}</div>
+        <div class="tooltip-count">${countText}</div>
+        ${itemsHtml}
+      `;
+      tooltip.classList.add("visible");
+      moveTooltip(event);
+    }
+
+    function moveTooltip(event) {
+      const tooltip = document.getElementById("tooltip");
+      const pad = 14;
+      const rect = tooltip.getBoundingClientRect();
+      let x = event.clientX + pad;
+      let y = event.clientY + pad;
+      if (x + rect.width > window.innerWidth - 10) {
+        x = event.clientX - rect.width - pad;
+      }
+      if (y + rect.height > window.innerHeight - 10) {
+        y = event.clientY - rect.height - pad;
+      }
+      tooltip.style.left = `${Math.max(8, x)}px`;
+      tooltip.style.top = `${Math.max(8, y)}px`;
+    }
+
+    function renderBars(items) {
+      const topicCounts = new Map();
+      for (const p of items) {
+        topicCounts.set(p.topic, (topicCounts.get(p.topic) || 0) + 1);
+      }
+      const topicEntries = [...topicCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const maxTopic = Math.max(1, ...topicEntries.map(e => e[1]));
+      document.getElementById("topic-bars").innerHTML = topicEntries.length
+        ? topicEntries.map(([name, count]) => `
+            <div class="bar-row">
+              <span class="bar-name" title="${escapeHtml(name)}">${escapeHtml(name)}</span>
+              <div class="bar-track"><div class="bar-fill" style="width: ${(count / maxTopic) * 100}%;"></div></div>
+              <span class="bar-count">${count}</span>
+            </div>
+          `).join("")
+        : `<div class="note-text">No matching problems.</div>`;
+
+      const diffs = ["Easy", "Medium", "Hard"];
+      const diffCounts = diffs.map(d => [d, items.filter(p => p.diff === d).length]);
+      const maxDiff = Math.max(1, ...diffCounts.map(e => e[1]));
+      document.getElementById("diff-bars").innerHTML = diffCounts.map(([name, count]) => `
+        <div class="bar-row">
+          <span class="bar-name">${name}</span>
+          <div class="bar-track"><div class="bar-fill ${name.toLowerCase()}" style="width: ${(count / maxDiff) * 100}%;"></div></div>
+          <span class="bar-count">${count}</span>
+        </div>
+      `).join("");
+
+      const monthKeys = ["2026-06", "2026-09", "2026-12"];
+      const monthNames = { "2026-06": "June 2026", "2026-09": "September 2026", "2026-12": "December 2026" };
+      const monthCounts = monthKeys.map(k => [monthNames[k], items.filter(p => p.date.startsWith(k)).length]);
+      const maxMonth = Math.max(1, ...monthCounts.map(e => e[1]));
+      document.getElementById("month-bars").innerHTML = monthCounts.map(([name, count]) => `
+        <div class="bar-row">
+          <span class="bar-name">${name}</span>
+          <div class="bar-track"><div class="bar-fill" style="width: ${(count / maxMonth) * 100}%;"></div></div>
+          <span class="bar-count">${count}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderTable(items) {
+      const titleEl = document.getElementById("table-title");
+      const clearBtn = document.getElementById("clear-date");
+      const rows = state.selectedDate
+        ? items.filter(p => p.date === state.selectedDate)
+        : items;
+
+      if (state.selectedDate) {
+        titleEl.textContent = `Solved on ${formatDisplayDate(state.selectedDate)} (${rows.length})`;
+        clearBtn.style.display = "inline-flex";
+      } else {
+        titleEl.textContent = `Solved problems (${rows.length})`;
+        clearBtn.style.display = "none";
+      }
+
+      const tbody = document.getElementById("problem-tbody");
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-row">No solved problems match this filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(p => `
+        <tr>
+          <td class="lc-num">LC ${p.lc}</td>
+          <td>${escapeHtml(p.title)}${p.committed ? "" : `<span class="badge badge-wip">Uncommitted</span>`}</td>
+          <td><span class="badge badge-${p.diff.toLowerCase()}">${p.diff}</span></td>
+          <td>${escapeHtml(p.topic)}</td>
+          <td><span class="badge badge-lang">${p.lang}</span></td>
+          <td class="mono">${p.date}</td>
+          <td class="mono">${escapeHtml(p.commit)}</td>
+          <td class="note-text">${escapeHtml(p.note)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function render() {
+      const items = getFilteredProblems();
+      const byDate = new Map();
+      for (const p of items) {
+        if (!byDate.has(p.date)) byDate.set(p.date, []);
+        byDate.get(p.date).push(p);
+      }
+      renderFilters();
+      renderStats(items, byDate);
+      renderHeatmap(byDate);
+      renderBars(items);
+      renderTable(items);
+    }
+
+    document.getElementById("range-active").addEventListener("click", () => {
+      state.range = "active";
+      document.getElementById("range-active").classList.add("active");
+      document.getElementById("range-full").classList.remove("active");
+      render();
+    });
+
+    document.getElementById("range-full").addEventListener("click", () => {
+      state.range = "full";
+      document.getElementById("range-full").classList.add("active");
+      document.getElementById("range-active").classList.remove("active");
+      render();
+    });
+
+    document.getElementById("toggle-uncommitted").addEventListener("change", e => {
+      state.includeUncommitted = e.target.checked;
+      render();
+    });
+
+    document.getElementById("clear-date").addEventListener("click", () => {
+      state.selectedDate = null;
+      render();
+    });
+
+    document.getElementById("toggle-theme").addEventListener("click", e => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      e.target.textContent = next === "dark" ? "Light mode" : "Dark mode";
+    });
+
+    render();
+  </script>
+</body>
+</html>
